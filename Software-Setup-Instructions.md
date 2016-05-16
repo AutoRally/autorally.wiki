@@ -125,6 +125,9 @@ To enable triggering, launch Coriander and set Trigger to "External" in the Serv
 
 
 ## 4. Setup on-board sensors
+
+**TODO: Do we need to do this on dev computers?**
+
 #### Install nct6775 driver
 Clone or download the latest version of the nct6775 driver from groeck's GitHub account.
 
