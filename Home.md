@@ -1,3 +1,3 @@
 Welcome to the Autorally wiki!
 
-* [Software Setup Instructions](Software Setup Instructions)
+* [Platform Configuration Instructions](Platform Configuration Instructions)
