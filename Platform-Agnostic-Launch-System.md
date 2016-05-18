@@ -2,7 +2,7 @@
 
 ### 1. Udev Rules
 
-`autorally/autorally_util/99-autoRally.rules` is a template for the udev rules used by the AutoRally project. You will need to follow the instructions in this file to fill in the necessary values for each device. If you are maintaining multiple platforms or spare components, you will need to duplicate some of the entries so that each device has its own entry.
+`autorally/autorally_util/99-autoRally.rules` is a template for the [udev](https://en.wikipedia.org/wiki/Udev) rules used by the AutoRally project. You will need to follow the instructions in this file to fill in the necessary values for each device. If you are maintaining multiple platforms or spare components, you will need to duplicate some of the entries so that each device has its own entry.
 
 Udev rules key off of properties associated with USB devices. To lookup the values of these properties for your devices, use the `udevadm` command.
 
