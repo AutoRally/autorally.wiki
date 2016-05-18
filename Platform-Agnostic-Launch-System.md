@@ -1,12 +1,3 @@
-## Contents
-1. System Description
-2. Configuration Instructions
-   1. Udev Rules
-   2. Environment Variables
-   3. Setup Scripts
-   
-## System Description
-
 ## Configuration Instructions
 
 ### 1. Udev Rules
@@ -57,12 +48,44 @@ The PointGrey Flea3 USB3 Cameras have an additional identifier called the _GUID_
 
 The easiest way to find the GUID of your camera is to use `coriander`. Running `sudo coriander` while a camera is connected to your computer should launch a GUI application for controlling the cameras. In this window, you will see information about the camera, including its GUID. For this project, you will only need the 14 characters starting with a lower-case 'b', without any non-alphanumeric characters. For example, in the highlighted screenshot below, the shown GUID is `0x00b09d-0100d70a0a`, which for this project should be recorded as `b09d0100d70a0a`.
 
-![](coriander.png)
+![alt text](coriander.png "Coriander screenshot")
 
 ### 2. Environment Variables
 
-Complete the setupEnvVariables.sh template.
+When launching the platform, you will source a setup script which will setup the necessary environment variables used by AutoRally. These setup scripts all rely on the `setupEnvVariables.sh` script found in `autorally/autorally_util`.
+
+The primary purpose of this script is to identify which chassis the compute box is mounted to (if you have built more than one), and which cameras are connected (if you keep more than one left/right pair). There are a few things you will need to edit in this file.
+
+* Chassis Identifiers
+   Each chassis has an Arduino Due mounted inside of the electronics box. Each Arduino Due has a unique serial number, so we can use this number to identify which chassis the compute box is mounted to.
+   
+   In line _29_, replace `ARDUINO_DUE_SERIAL_NUMBER` with the serial number of your Arduino Due. (Refer to [1. Udev Rules](#1-udev-rules) for instructions on how to find this serial number.)
+   
+   In line _31_, replace `CHASSIS_NAME` with a unique string identifier. (For example, we use "alpha" and "beta" to distinguish our two chassis.)
+   
+   If you have a second chassis, uncomment lines _32_ through _34_ and insert the serial number and identifier for the second chassis.
+   
+   If you have more than two chassis, simply duplicate lines _32_ through _34_ for each additional chassis.
+   
+* Camera Identifiers
+   In [1. Udev Rules](#1-udev-rules), you used udev rules to match a camera serial number to its GUID. In this step, we need to tell the system which cameras are mounted on the left side of the platform, and which cameras are on the right side.
+   
+   In line _44_, replace `GUID` in `arCamera_GUID` with the GUID of the right camera.
+   
+   In line _46_, replace `GUID` with the GUID of the right camera.
+   
+   If you have multiple compute boxes, or spare right cameras, uncomment lines _47_ through _49_ and fill in the GUID for the other camera. Similar to the chassis identifiers, duplicate and complete lines _47_ through _49_ for each additional camera.
+   
+   In line _56_, replace `GUID` in `arCamera_GUID` with the GUID of the left camera.
+   
+   In line _58_, replace `GUID` with the GUID of the left camera.
+   
+   Again, if you have multiple compute boxes or spare left cameras, uncomment and duplicate lines _59_ through _61_ for each additional camera.
 
 ### 3. Setup Scripts
 
-Complete and duplicate the setupEnvRemote.sh template for each chassis.
+ROS distributed launches establish one machine as the "master" machine, where rosmaster will run and coordinate ROS communication. Environment variables are used to tell ROS which host on the network should be used as master. We have condensed the necessary environment variable settings into a single setup script for each compute box, as well as one for running all nodes on your local host.
+
+The template for these setup scripts is `autorally/autorally_util/setupEnvRemote.sh`. You should duplicate this file and replace "Remote" with the a unique string identifier for each compute box.
+
+In each of these files, replace `COMPUTE_BOX_HOSTNAME` with the hostname (or static IP address) of the compute box. This value will need to be replaced on lines _4_ and _5_.
