@@ -1,8 +1,12 @@
 [note]: note_icon.png "Note"
 
+![alt text][note]  This document is a work-in-progress. While most sections are complete and accurate, some may change, move, or be deleted as our work continues.
+
 ## Introduction
 
-Words go here.
+When preparing an AutoRally platform, there is some configuration that must be done on the compute box and operator laptop. The following instructions will guide you through this process. Unless otherwise noted, each step should be completed on both the compute box and operator laptop.
+
+![alt text][note]  Before beginning these instructions, you should complete the software setup instructions found in `autorally/README.md`.
 
 ## Contents
 1. [Install Tools](#1-install-tools)
@@ -30,6 +34,8 @@ Run this command to install tools needed to setup the platform.
 ```sudo apt-get install arduino cutecom coriander```
 
 ## 2. Set roscore to auto start
+![alt text][note]  This step is only needed for AutoRally compute boxes.
+
 In our distributed launch setup, the compute box on the vehicle acts as the 'master' for the ROS distributed launch. This requires that `roscore` starts automatically, when the machine starts.
 
 In gnome-terminal, select Edit->Profiles... Add a new profile called "roscore" and set `Title and Command->When Command Exits` to `Hold Terminal Open.`
