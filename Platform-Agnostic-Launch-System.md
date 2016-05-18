@@ -89,3 +89,12 @@ ROS distributed launches establish one machine as the "master" machine, where ro
 The template for these setup scripts is `autorally/autorally_util/setupEnvRemote.sh`. You should duplicate this file and replace "Remote" with the a unique string identifier for each compute box.
 
 In each of these files, replace `COMPUTE_BOX_HOSTNAME` with the hostname (or static IP address) of the compute box. This value will need to be replaced on lines _4_ and _5_.
+
+**Setup Aliases**
+
+You may find it useful to make system-wide aliases for `source`-ing these setup scripts. To do so, add lines like the following to your `~/.bashrc` file.
+
+```
+alias Local="source <path to catkin workspace>/src/autorally/autorally_util/setupEnvLocal.sh"
+alias COMPUTE_BOX_NAME="source <path to catkin workspace>/src/autorally/autorally_util/setupEnvCOMPUTE_BOX_NAME.sh"
+```

@@ -22,10 +22,8 @@ When preparing an AutoRally platform, there is some configuration that must be d
 11. [Configure GPS](#11-configure-gps) *
 12. [Setup RunStop Arduino](#12-setup-runstop-arduino) *
 13. [Setup Compute Box Arduino](#13-setup-compute-box-arduino) *
-14. [Setup udev rules for USB devices](#14-setup-udev-rules-for-usb-devices)
-15. [Setup Platform Launch System](#15-setup-platform-launch-system)
-16. [Add Command Aliases](#16-add-command-aliases)
-17. [Setup Compute Box Data Drive](#17-setup-compute-box-data-drive)
+14. [Configure Platform-Agnostic Launch System](#14-configure-platform-agnostic-launch-system)
+15. [Setup Compute Box Data Drive](#15-setup-compute-box-data-drive)
 
 
 ## 1. Install Tools
@@ -407,44 +405,11 @@ $JSAVE
 ## 13. Setup Compute Box Arduino
 **Coming Soon**
 
-## 14. Setup udev rules for USB devices
-**TODO: Update to reflect new templates.**
-### Make and install rules file
-Make a file with the udev rules for your devices, following the format of ./auto_rally_sandbox/99-autoRally.rules. Copy this file to /etc/udev/rules.d/, and restart the udev service.
+## 14. Configure Platform-Agnostic Launch System
 
-```
-sudo cp 99-autoRally.rules /etc/udev/rules.d/
-sudo service udev restart
-```
+Follow the instructions [here](Platform Agnostic Launch System) to configure the Platform-Agnostic Launch System.
 
-### Tips for generating rules file
-On some systems, it may be necessary to add the user to the dialout group to allow read/write access to the serial ports:
-
-`sudo adduser [USERNAME] dialout`
-
-Or modify the permissions of the ports directly:
-
-`sudo chmod a+rw /dev/PORT`
-
-If the devices are not detected properly in /dev (when plugged in, new or broken hardware probably), you may have to find the new serial numbers. Do this by examining the output of the following command for the desired serial number (replacing /dev/ttyACM0 as needed):
-
-`udevadm info -a -p $(udevadm info -q path -n /dev/ttyACM0)`
-
-Then fill in the new serial number after the appropriate ATTRS{serial} attribute.
-
-## 15. Setup Platform Launch System
-**TODO: Setup Platform Launch System**
-
-## 16. Add Command Aliases
-**TODO: Update with agnostic launch changes & mark as optional.**
-
-All compuers should have this.  Add the following two lines to the bottom of .bashrc:
-```
-alias Alpha="source /home/muri/catkin_ws/src/autorally/autorally_sandbox/setupAlpha.sh"
-alias Beta="source /home/muri/catkin_ws/src/autorally/autorally_sandbox/setupBeta.sh"
-alias Local="source /home/muri/catkin_ws/src/autorally/autorally_sandbox/setupLocal.sh"
-```
-## 17. Setup Compute Box Data Drive
+## 15. Setup Compute Box Data Drive
 1. Use gparted to create a new MSDOS partition table on the drive with a single, primary ext4 partition.
 2. Add an entry to `/etc/fstab` to tell the OS to mount the data drive to `/media/data` when the machine starts, by running this command:
 
