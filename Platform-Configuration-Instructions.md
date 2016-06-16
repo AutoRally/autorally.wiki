@@ -4,7 +4,7 @@
 
 ## Introduction
 
-When preparing an AutoRally platform, there is some configuration that must be done on the compute box and operator control station laptop. The following instructions will guide you through this process. Unless otherwise noted, each step should be completed on both the compute box and operator laptop.
+When preparing an AutoRally platform, there is some configuration that must be done on the compute box and operator control station (OCS) laptop. The following instructions will guide you through this process. Unless otherwise noted, each step should be completed on both the compute box and OCS laptop.
 
 ![alt text][note]  Before beginning these instructions, you should complete the software setup instructions found in [`autorally/README.md`](https://github.com/AutoRally/autorally).
 
@@ -86,7 +86,7 @@ Add the following lines to /etc/rc.local. Make sure to update the location of th
 sudo chronyd -f <path to catkin workspace>/src/autorally/autorally_util/chronyServer.conf -r
 ```
 
-#### Operator Laptop (chrony client)
+#### Operator Control Station (OCS) Laptop (chrony client)
 Add the following lines to /etc/rc.local. Make sure to update the location of the chronyServer.conf file where required.
 ```
 sudo chronyd -f <path to catkin workspace>/src/autorally/autorally_util/chronyClient.conf -r
@@ -95,27 +95,27 @@ sudo chronyd -f <path to catkin workspace>/src/autorally/autorally_util/chronyCl
 ![alt text][note]  You will need to restart the computer to start chrony.
 
 ## 4. Configure IP adress and hosts/ssh
-For the ROS distributed launch system to work, your compute boxes and operator laptops will need to have static IP addresses assigned and be on the same network. We suggest assigning in the 192.168.XXX.XXX range, but this is not a requirement.
+For the ROS distributed launch system to work, your compute boxes and OCS laptops will need to have static IP addresses assigned and be on the same network. We suggest assigning in the 192.168.XXX.XXX range, but this is not a requirement.
 
 Once you have static IP addresses assigned, follow these steps to enable ROS to SSH between your devices without requiring login credentials.
 
-1. Add all other devices (compute boxes and operator laptops) to `/etc/hosts`. Each entry should look like this:
+1. Add all other devices (compute boxes and OCS laptops) to `/etc/hosts`. Each entry should look like this:
 
    ```192.168.<XXX>.<XXX> <hostname>```
 2. Create an SSH key for your computer, if you don't already have one.
 
    ```ssh-keygen -t rsa -C "<your_email@example.com>"```
-3. If you are setting up an AutoRally compute box, do the following for each operator laptop
-   1. SSH into the operator laptop
+3. If you are setting up an AutoRally compute box, do the following for each OCS laptop
+   1. SSH into the OCS laptop
       
       ```ssh <remote username>@<remote hostname>```
-   2. Copy your key to that operator laptop
+   2. Copy your key to that OCS laptop
    
       ```ssh-copy-id <your username>@<your hostname>```
-   3. SSH back into your compute box (from the operator laptop, via the SSH connection you already have open)
+   3. SSH back into your compute box (from the OCS laptop, via the SSH connection you already have open)
    
       ```ssh <your username>@<your hostname>```
-   4. Copy the operator laptop's key to your compute box
+   4. Copy the OCS laptop's key to your compute box
    
       ```ssh-copy-id <remote username>@<remote hostname>```
 
