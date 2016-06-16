@@ -13,7 +13,7 @@ The servoController allows any program to control any actuator by following the 
 
 ### ServoCommand Message Details
 
-The servoController will only accept the `autorally_msgs::ServoCommand` message that satisfies the following format:
+The servoController will only accept the [`autorally_msgs::ServoMSG`](https://github.com/AutoRally/autorally/blob/master/autorally_msgs/msg/servoMSG.msg) message that satisfies the following format:
 
 * Header `stamp` contains current timestamp (`msg->header.stamp = ros::Time::now()`)
 * Header `frame_id` is `YOUR_SERVO_COMMANDER`
