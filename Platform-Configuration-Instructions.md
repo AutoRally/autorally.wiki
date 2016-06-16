@@ -6,7 +6,7 @@
 
 When preparing an AutoRally platform, there is some configuration that must be done on the compute box and operator laptop. The following instructions will guide you through this process. Unless otherwise noted, each step should be completed on both the compute box and operator laptop.
 
-![alt text][note]  Before beginning these instructions, you should complete the software setup instructions found in `autorally/README.md`.
+![alt text][note]  Before beginning these instructions, you should complete the software setup instructions found in [`autorally/README.md`](https://github.com/AutoRally/autorally).
 
 ## Contents
 1. [Install Tools](#1-install-tools)
