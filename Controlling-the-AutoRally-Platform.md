@@ -2,16 +2,16 @@
 
 ### Introduction
 
-This tutorial describes how to control a physical or simulated AutoRally platform with your own controller. The AutoRally platform has 3 actuators, all of which are controlled by the same message:
+This tutorial describes how to control a physical or simulated AutoRally platform with your own controller. The AutoRally platform has 3 actuators, all controlled by the same message:
 * steering
 * throttle/rear brake
 * front brake
 
-The servoController allows any program to control any actuator by following the steps described below. At any one time, there can be many nodes publishing servoMSG messages. The servoController receives all of these messages and selects the highest priority valid command for each actuator. This design allows different programs to control different actuators at the same time (independent steering and throttle controllers, for example) as well as seamless switching between controllers according to their priorities. The servoController translates each actuator command to a PWM signal before sending to the servo or ESC.
+The servoController allows any program to control any actuator by following the steps described below. At any one time, there can be many nodes publishing servoMSG messages. The servoController receives all of these messages and selects the highest priority valid command for each actuator. This design allows different programs to control different actuators at the same time such as independent steering and throttle controllers. This structure supports seamless switching between controllers according to their priorities by having high priority controllers cede control to lower priority controllers as desired. The servoController translates each actuator command to a PWM signal before sending to the servo or ESC.
 
 ![alt text][note] You must choose a string name to refer to your controller. The easiest choice is the node name, but it really doesn't matter as long as it is unique. This string will be referred to as `YOUR_SERVO_COMMANDER` for the rest of the tutorial
 
-![alt text][note] The maximum control rate for all of the actuators is 50 hz, limited by the PWM period that the actuators accept. This is a results of using hobby-grade electronics for the build. There is no torque or position control available for the actuators for the same reason. If you send control commands faster than the maximum control rate, the most recent message received during the previous time window will be used, and all others will be ignored.
+![alt text][note] The maximum control rate for all of the actuators is 50 hz, limited by the PWM period that the hobby-grade actuators accept. There is no torque or position control available for the actuators for the same reason. If you send control commands faster than the maximum control rate, the most recent message received during the previous time window will be used, and all others will be ignored.
 
 ### ServoMSG Message Details
 
@@ -39,16 +39,14 @@ The servoController will only accept the [`autorally_msgs::ServoMSG`](https://gi
 ### How to Control the AutoRally Platform
 
 * Add `YOUR_SERVO_COMMANDER` with a unique priority number to your copy of [`autorally/autorally_util/config/servoCommandPrioritites.yaml`](https://github.com/AutoRally/autorally/blob/master/autorally_util/config/servoCommandPriorities.yaml). Valid priority values are unique, positive integers. Lower values have higher priority and 0 has the highest priority. Priority values do not have to be sequential.
-* Configure your controller to publish an `autorally_msgs::ServoMSG` message to the topic `/YOUR_SERVO_COMMANDER/servoMSG` at 10hz or greater with your desired actuator values, and header properly set
+* Configure your controller to publish an `autorally_msgs::ServoMSG` message to the topic `/YOUR_SERVO_COMMANDER/servoMSG` from 10GHz-50Hz or greater with your desired actuator values, and configured header
 * If you do not want to control an actuator, set it's respective command value in the servoMSG message to something outside the valid range (-5 is a good choice)
 * With the servoController (started as part of autorally.launch) and your controller are running, verify that servoController is subscribed to your servoMSG topic using `rqt_graph`.
-* SafeSpeed reported in the `servoStatus` topic by servoController and displayed in the OCS must be greater than 0 to enable throttle control. The safeSpeed in servoStatus is the minimum of all valid safeSpeed messages published.
+* SafeSpeed reported in the `/servoStatus` topic by servoController and displayed in the OCS must be greater than 0 to enable throttle control. The safeSpeed in `/servoStatus` is the minimum of all valid safeSpeed messages published.
 
 ### Tips
 * A simple example node that publishes a servoMSG message is the [autorally_control joystick node](https://github.com/AutoRally/autorally/blob/master/autorally_control/src/joystick/JoystickControl.cpp).
 * The physical and simulation platform are controlled by the same message.
-* For the lowest latency control, design your controller as a nodelet and load it into `autorally_core_manager` nodelet manager, which is the same nodelet manager the servoController nodelet loads into. Make sure to follow the [ROS Intraprocess Publishing instructions](http://wiki.ros.org/roscpp/Overview/Publishers%20and%20Subscribers) instructions for publishing servoMSG.
+* For the lowest latency control, design your controller as a nodelet and load it into `autorally_core_manager` nodelet manager, which is the same nodelet manager the servoController nodelet loads into. Make sure to follow the [ROS Intraprocess Publishing instructions](http://wiki.ros.org/roscpp/Overview/Publishers%20and%20Subscribers) instructions for publishing servoMSG. ![alt text][note] If your control nodelet loaded into the `autorally_core_manager` nodelet manager crashes, it will take down the servoController with it.
 
-![alt text][note] If your control nodelet loaded into the `autorally_core_manager` nodelet manager crashes, it will take down the servoController with it.
-
-* Refer to the Operating Procedures if you have questions about running core AutoRally software.
+* Refer to the [Operating Procedures](https://github.com/AutoRally/autorally_platform_instructions) if you have questions about running core AutoRally software.
