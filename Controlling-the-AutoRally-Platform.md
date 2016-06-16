@@ -47,6 +47,6 @@ The servoController will only accept the [`autorally_msgs::ServoMSG`](https://gi
 * SafeSpeed must be greater than 0 to be able to control the throttle
 * For the lowest latency control, design your controller as a nodelet and load it into `autorally_core_manager` nodelet manager, which is the same nodelet manager the servoController nodelet loads into. Make sure to follow the [ROS Intraprocess Publishing instructions](http://wiki.ros.org/roscpp/Overview/Publishers%20and%20Subscribers) instructions for publishing servoMSG.
 
-![alt text][note] If your control nodelet loaded into the `autorally_core_manager` nodelet manager crashes, it will take down the servoController with it, so never run a nodelet controller on the physical platform until it is well-tested.
+![alt text][note] If your control nodelet loaded into the `autorally_core_manager` nodelet manager crashes, it will take down the servoController with it.
 
 * Refer to the Operating Procedures if you have questions about running core AutoRally software
