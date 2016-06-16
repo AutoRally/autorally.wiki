@@ -19,14 +19,14 @@ The servoController will only accept the `autorally_msgs::ServoCommand` message 
 * Header `frame_id` is `YOUR_SERVO_COMMANDER`
 * Valid actuator values are [-1, 1], anything out of this range will be ignored
 * `steering`
-* * -1 is full left
+ ** -1 is full left
 * * 0 is straight
 * * 1 is full right
 * `throttle`
 * * -1 is full electronic brake
 * * 0 is no throttle (coast)
 * * 1 is full throttle
-
+ 
 ![alt text][note] Throttle and rear brake are part of the same signal (therefore cannot be controlled independently) because the electronic brake for the rear wheels is controlled by the ESC.
 
 * `frontBrake`
