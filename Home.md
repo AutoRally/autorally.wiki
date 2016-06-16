@@ -4,3 +4,5 @@ Welcome to the Autorally wiki!
 
 ### Tutorials
 * [Controlling the AutoRally Platform](Controlling the AutoRally Platform)
+* [Waypoint Following](Waypoint Following)
+* [Constant Speed](Constant Speed)
