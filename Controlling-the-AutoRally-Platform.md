@@ -1,0 +1,47 @@
+[note]: note_icon.png "Note"
+
+This tutorial describes how to control a physical or simulated AutoRally platform with your own controller. The AutoRally platform has 3 actuators, all of which are controlled by the same message:
+* steering
+* throttle/rear brake
+* front brake
+
+The servoController allows any program to control any actuator by following the steps described below. At any one time, there can be many nodes publishing servoCommand messages. The servoController receives all of these messages and selects the highest priority valid command for each actuator. This design allows different programs to control different actuators at the same time (independent steering and throttle controllers, for example) as well as seamless switching between controllers according to their priorities. The servoController translates each actuator command to a PWM signal before sending to the servo or ESC.
+
+![alt text][note] You must choose a string name to refer to your controller. The easiest choice is the node name, but it really doesn't matter as long as it is unique. This string will be referred to as `YOUR_SERVO_COMMANDER` for the rest of the tutorial
+
+![alt text][note] The maximum control rate for all of the actuators is 50 hz, limited by the PWM period that the actuators accept. This is a results of using hobby-grade electronics for the build. There is no torque or position control available for the actuators for the same reason. If you send control commands faster than the maximum control rate, the most recent message received during the previous time window will be used, and all others will be ignored.
+
+### ServoCommand Message Details
+
+The servoController will only accept the `autorally_msgs::ServoCommand` message that satisfies the following format:
+
+* Header `stamp` contains current timestamp (`msg->header.stamp = ros::Time::now()`)
+* Header `frame_id` is `YOUR_SERVO_COMMANDER`
+* Valid actuator values are [-1, 1], anything out of this range will be ignored
+* `steering`
+** -1 is full left
+** 0 is straight
+** 1 is full right
+* `throttle`
+** -1 is full electronic brake
+** 0 is no throttle (coast)
+** 1 is full throttle
+
+![alt text][note] Throttle and rear brake are part of the same signal (therefore cannot be controlled independently) because the electronic brake for the rear wheels is controlled by the ESC.
+
+* `frontBrake`
+** less than 0 is ignored
+** 0 is no brake
+** 1 is full front brake
+
+### How to Control the AutoRally Platform
+
+* Add `YOUR_SERVO_COMMANDER` with a unique priority number to the `servoCommandPrioritites.yaml` file located in `autorally_util/config/`. Valid priority values are unique, positive integers. Lower values have higher priority (0 has the highest priority). Priority values do not have to be sequential.
+* Publish an `autorally_msgs::ServoCommand` message to the topic `/YOUR_SERVO_COMMANDER/servoCommand` at 1hz or greater with your desired actuator values, and header properly set
+** If you do not want to control an actuator, set it's respective command value in the servoCommand message to something outside the valid range (-5 is a good choice)
+
+Tips:
+* A simple example node that publishes a servoCommand message is the autorally_control joystick node
+* The physical and simulation platform are controlled by the same message
+* SafeSpeed must be greater than 0 to be able to control the throttle
+* Refer to the Operating Procedures if you have questions about runnin core AutoRally software
