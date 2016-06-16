@@ -29,7 +29,7 @@ The servoController will only accept the [`autorally_msgs::ServoMSG`](https://gi
     * 0 is no throttle (coast)
     * 1 is full throttle
  
-![alt text][note] Throttle and rear brake are part of the same signal (therefore cannot be controlled independently) because the electronic brake for the rear wheels is controlled by the ESC.
+![alt text][note] Throttle and rear brake are part of the same signal and therefore cannot be controlled independently because the electronic brake for the rear wheels is controlled by the ESC.
 
 * `frontBrake`
     * less than 0 is ignored
@@ -38,15 +38,15 @@ The servoController will only accept the [`autorally_msgs::ServoMSG`](https://gi
 
 ### How to Control the AutoRally Platform
 
-* Add `YOUR_SERVO_COMMANDER` with a unique priority number to your copy of [`autorally/autorally_util/config/servoCommandPrioritites.yaml`](https://github.com/AutoRally/autorally/blob/master/autorally_util/config/servoCommandPriorities.yaml). Valid priority values are unique, positive integers. Lower values have higher priority (0 has the highest priority). Priority values do not have to be sequential.
-* Configure your controller to publish an `autorally_msgs::ServoMSG` message to the topic `/YOUR_SERVO_COMMANDER/servoMSG` at 1hz or greater with your desired actuator values, and header properly set
-** If you do not want to control an actuator, set it's respective command value in the servoMSG message to something outside the valid range (-5 is a good choice)
+* Add `YOUR_SERVO_COMMANDER` with a unique priority number to your copy of [`autorally/autorally_util/config/servoCommandPrioritites.yaml`](https://github.com/AutoRally/autorally/blob/master/autorally_util/config/servoCommandPriorities.yaml). Valid priority values are unique, positive integers. Lower values have higher priority and 0 has the highest priority. Priority values do not have to be sequential.
+* Configure your controller to publish an `autorally_msgs::ServoMSG` message to the topic `/YOUR_SERVO_COMMANDER/servoMSG` at 10hz or greater with your desired actuator values, and header properly set
+* If you do not want to control an actuator, set it's respective command value in the servoMSG message to something outside the valid range (-5 is a good choice)
 * With the servoController (started as part of autorally.launch) and your controller are running, verify that servoController is subscribed to your servoMSG topic using `rqt_graph`.
+* SafeSpeed reported in the `servoStatus` topic by servoController and displayed in the OCS must be greater than 0 to enable throttle control. The safeSpeed in servoStatus is the minimum of all valid safeSpeed messages published.
 
 ### Tips
 * A simple example node that publishes a servoMSG message is the [autorally_control joystick node](https://github.com/AutoRally/autorally/blob/master/autorally_control/src/joystick/JoystickControl.cpp).
 * The physical and simulation platform are controlled by the same message.
-* SafeSpeed must be greater than 0 to be able to control the throttle.
 * For the lowest latency control, design your controller as a nodelet and load it into `autorally_core_manager` nodelet manager, which is the same nodelet manager the servoController nodelet loads into. Make sure to follow the [ROS Intraprocess Publishing instructions](http://wiki.ros.org/roscpp/Overview/Publishers%20and%20Subscribers) instructions for publishing servoMSG.
 
 ![alt text][note] If your control nodelet loaded into the `autorally_core_manager` nodelet manager crashes, it will take down the servoController with it.
