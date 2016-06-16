@@ -1,6 +1,6 @@
 Welcome to the Autorally wiki!
 
-* [Platform Configuration Instructions](Platform Configuration Instructions) - for configuring a physical platform
+* [Platform Configuration Instructions](Platform Configuration Instructions) for configuring a physical AutoRally platform
 
 ### Tutorials
 * [Controlling the AutoRally Platform](Controlling the AutoRally Platform)
