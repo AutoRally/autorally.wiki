@@ -38,7 +38,7 @@ The servoController will only accept the [`autorally_msgs::ServoMSG`](https://gi
 
 ### How to Control the AutoRally Platform
 
-* Add `YOUR_SERVO_COMMANDER` with a unique priority number to the file [`autorally/autorally_util/config/servoCommandPrioritites.yaml`](https://github.com/AutoRally/autorally/blob/master/autorally_util/config/servoCommandPriorities.yaml). Valid priority values are unique, positive integers. Lower values have higher priority (0 has the highest priority). Priority values do not have to be sequential.
+* Add `YOUR_SERVO_COMMANDER` with a unique priority number to your copy of [`autorally/autorally_util/config/servoCommandPrioritites.yaml`](https://github.com/AutoRally/autorally/blob/master/autorally_util/config/servoCommandPriorities.yaml). Valid priority values are unique, positive integers. Lower values have higher priority (0 has the highest priority). Priority values do not have to be sequential.
 * Configure your controller to publish an `autorally_msgs::ServoMSG` message to the topic `/YOUR_SERVO_COMMANDER/servoMSG` at 1hz or greater with your desired actuator values, and header properly set
 ** If you do not want to control an actuator, set it's respective command value in the servoMSG message to something outside the valid range (-5 is a good choice)
 * With the servoController (started as part of autorally.launch) and your controller are running, verify that servoController is subscribed to the servoCommand from your controller using `rqt_graph`.
