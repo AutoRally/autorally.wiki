@@ -58,12 +58,12 @@ In `autorally/autorally_util/`, you will find two chrony configuration templates
       * Add one of these lines, with the correct hostname, for each AutoRally compute box.
    * `initstepslew 10 AUTORALLY_COMPUTE_BOX_HOSTNAME` (_line 159_)
       * Add one of these lines, with the correct hostname, for each AutoRally compute box.
-   * cmdallow (_line 260_)
+   * `cmdallow 192.168/16` (_line 260_)
       * Make sure the partial IP address shown on this line matches the IP addresses on your local network.
 2. chronyServer.conf
-   * allow (_line 181_)
-      * Make sure the partial IP address shown on this line matches the IP addresses on your local network. This allows client access from the local network.
-   * cmdallow (_line 253_)
+   * `allow 192.168/16` (_line 181_)
+      * Make sure the partial IP address shown on this line matches the IP addresses on your local network. This allows client to access this instance of chrony from the local network for time synchronization.
+   * `cmdallow 192.168/16` (_line 253_)
       * Make sure the partial IP address shown on this line matches the IP addresses on your local network.
 
 ### Configure chrony to start using the correct .conf file on startup
