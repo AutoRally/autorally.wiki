@@ -45,34 +45,25 @@ Command: gnome-terminal --tab-with-profile roscore -x (path to catkin workspace)
 ```
 
 ## 3. Clock synchronization setup (chrony)
-We use chrony to synchronize the clocks on all computers within a distributed ROS system. The robot acts as an NTP server, and all external machines synchronize their clocks to the robot's. Using gpsd, the chrony server can synchronize its clock to the reported GPS time coupled with the GPSs pps signal. The GPS is a stratum 0 clock, so the chrony server onboard the robot is configured as a stratum 1 clock.
+We use chrony to synchronize the clocks on all computers within a distributed ROS system. The robot acts as an NTP server, and all external machines synchronize their clocks to the robot's. Using gpsd, chrony on the robot synchronizes its clock to the reported GPS time coupled with the GPSs PPS signal. The GPS is a stratum 0 clock, so the chrony server on the robot is configured as a stratum 1 clock.
 
 [Chrony](http://chrony.tuxfamily.org) should alreayd be installed.
 
 ### Complete Configuration Templates
 
-In `autorally/autorally_util/`, you will find three chrony configuration templates. The following list shows the lines you will need to complete to make these files valid.
+In `autorally/autorally_util/`, you will find two chrony configuration templates. The following list shows the lines you will need to complete to make these files valid.
 
-1. chrony.keys
-   * PASSWORD (_line 14_)
-      * This is the admin password for your chrony server. You can leave it as the default or change it as you like.
-2. chronyClient.conf
-   * AUTORALLY_COMPUTE_BOX_HOSTNAME (_line 46_)
+1. chronyClient.conf
+   * `server AUTORALLY_COMPUTE_BOX_HOSTNAME` (_line 47_)
       * Add one of these lines, with the correct hostname, for each AutoRally compute box.
-   * ABSOLUTE_PATH/chrony.keys (_line 112_)
-      * Replace `ABSOLUTE_PATH` with the absolute path to the folder containing the chrony.keys file. (ie. <path to catkin workspace>/src/autorally/autorally_util/).
-   * AUTORALLY_COMPUTE_BOX_HOSTNAME (_line 157_)
+   * `initstepslew 10 AUTORALLY_COMPUTE_BOX_HOSTNAME` (_line 159_)
       * Add one of these lines, with the correct hostname, for each AutoRally compute box.
-   * cmdallow (_line 258_)
+   * cmdallow (_line 260_)
       * Make sure the partial IP address shown on this line matches the IP addresses on your local network.
-3. chronyServer.conf
-   * peer OTHER_COMPUTE_BOX_HOSTNAME (_line 71_)
-      * Add an entry, with the correct hostname, for each AutoRally compute box.
-   * ABSOLUTE_PATH/chrony.keys (_line 108_)
-      * Replace `ABSOLUTE_PATH` with the absolute path to the folder containing the chrony.keys file. (ie. <path to catkin workspace>/src/autorally/autorally_util/).
-   * allow (_line 182_)
-      * Make sure the partial IP address shown on this line matches the IP addresses on your local network.
-   * cmdallow (_line 254_)
+2. chronyServer.conf
+   * allow (_line 181_)
+      * Make sure the partial IP address shown on this line matches the IP addresses on your local network. This allows client access from the local network.
+   * cmdallow (_line 253_)
       * Make sure the partial IP address shown on this line matches the IP addresses on your local network.
 
 ### Configure chrony to start using the correct .conf file on startup
