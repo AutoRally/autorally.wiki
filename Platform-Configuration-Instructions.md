@@ -47,10 +47,7 @@ Command: gnome-terminal --tab-with-profile roscore -x (path to catkin workspace)
 ## 3. Clock synchronization setup (chrony)
 We use chrony to synchronize the clocks on all computers within a distributed ROS system. The robot acts as an NTP server, and all external machines synchronize their clocks to the robot's. Using gpsd, the chrony server can synchronize its clock to the reported GPS time coupled with the GPSs pps signal. The GPS is a stratum 0 clock, so the chrony server onboard the robot is configured as a stratum 1 clock.
 
-### Install Chrony
-Install [chrony](http://chrony.tuxfamily.org) using the following command.
-
-```sudo apt-get install chrony```
+[Chrony](http://chrony.tuxfamily.org) should alreayd be installed.
 
 ### Complete Configuration Templates
 
