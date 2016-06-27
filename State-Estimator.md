@@ -8,4 +8,6 @@ Conceptually, this integration is similar the job performed by a Kalman filter i
 
 ### Operation
 
-In simulation, you simply need to run the stateEstimator.launch file in autorally_core.  This file is configured to read simulated GPS and IMU messages and publish a state estimate.
+In simulation, you simply need to run the stateEstimator.launch file in autorally_core.  This file is configured to read simulated GPS and IMU messages and publish a state estimate.  A position and velocity estimate is published to /pose_estimate as nav_msgs/Odometry message.  This estimate includes x, y, z position, orientation, body frame rotation rates and global frame velocity.
+
+In order for the estimator to converge, acceleration is required.  Accelerating forward and braking, as well as cornering, give the estimator information about global orientation that cannot be obtained while sitting still or driving at a constant speed.  For this reason, if the vehicle is stationary for a long period of time, the heading is likely to drift.
