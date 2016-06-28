@@ -2,7 +2,9 @@
 
 ### Introduction
 
-This tutorial describes how to control a physical or simulated AutoRally platform with your own controller. The AutoRally platform has 3 actuators, all controlled by the same message:
+This tutorial describes how to control a physical or simulated AutoRally platform with your own controller.
+
+The AutoRally platform has 3 actuators, all controlled by the same message:
 * steering
 * throttle/rear brake
 * front brake
