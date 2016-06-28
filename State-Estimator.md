@@ -14,7 +14,7 @@ In simulation, launch the `stateEstimator` with the following command:
 
     roslaunch autorally_core stateEstimator.launch
 
-This file is configured to read simulated GPS and IMU messages and publish a state estimate. Position and velocity estimate are published to `/pose_estimate` as [`nav_msgs/Odometry`](http://docs.ros.org/api/nav_msgs/html/msg/Odometry.html) messages.
+This file is configured to read simulated GPS and IMU messages and publish a state estimate. Position and velocity estimate are published to the topic `/pose_estimate` as [`nav_msgs/Odometry`](http://docs.ros.org/api/nav_msgs/html/msg/Odometry.html) messages.
 
 The state estimator creates a local Cartesian coordinate system centered at the GPS location of the car when the estimator is started.  The origin of this coordinate system (East North Up convention [Wikipedia](https://en.wikipedia.org/wiki/Axes_conventions)) is the GPS point first recorded when the state estimator is run.
 
