@@ -14,13 +14,13 @@ In simulation, launch the `stateEstimator` with the following command:
 
     roslaunch autorally_core stateEstimator.launch
 
-This file is configured to read simulated GPS and IMU messages and publish a state estimate. A position and velocity estimate is published to `/pose_estimate` as [`nav_msgs/Odometry`](http://docs.ros.org/api/nav_msgs/html/msg/Odometry.html) messages.
+This file is configured to read simulated GPS and IMU messages and publish a state estimate. Position and velocity estimate are published to `/pose_estimate` as [`nav_msgs/Odometry`](http://docs.ros.org/api/nav_msgs/html/msg/Odometry.html) messages.
 
-The state estimator creates a local cartesian coordinate system centered at the GPS location of the car when the estimator is first started.  The origin of this coordinate system (East North Up convention [Wikipedia](https://en.wikipedia.org/wiki/Axes_conventions)) is the GPS point first recorded when the state estimator is run.
+The state estimator creates a local Cartesian coordinate system centered at the GPS location of the car when the estimator is started.  The origin of this coordinate system (East North Up convention [Wikipedia](https://en.wikipedia.org/wiki/Axes_conventions)) is the GPS point first recorded when the state estimator is run.
 
-Acceleration is required for the estimator to converge. Accelerating forward, braking, and cornering give the estimator information about global orientation that cannot be obtained while sitting still or driving at a constant speed.
+After starting, the estimator needs the vehicle to accelerate for the estimator to converge. Accelerating forward, braking, and cornering give the estimator information about global orientation that cannot be obtained while sitting still or driving at a constant speed.
 
-![alt text][note] If the vehicle is stationary for a long period of time, the heading is likely to drift.
+![alt text][note] If the vehicle is stationary for a long period of time, the heading is likely to drift, and you will have to manually accelerate, brake, and turn the vehicle for the estimate to reconverge.
 
 ### Debugging
 Use Rviz to visualize the `nav_msgs/Odometry` output from the `stateEstimator` on the `/pose_estimate` topic. In Rviz, set the global reference frame for RViz to `odom` (currently the frame published in the odometry message).  
