@@ -10,7 +10,11 @@ Conceptually, this combination is similar to a Kalman filter in an INS.  The IMU
 
 ### Operation
 
-In simulation, you simply need to run the `stateEstimator.launch` file in autorally_core. This file is configured to read simulated GPS and IMU messages and publish a state estimate. A position and velocity estimate is published to `/pose_estimate` as [`nav_msgs/Odometry`](http://docs.ros.org/api/nav_msgs/html/msg/Odometry.html) messages.
+In simulation, launch the `stateEstimator` with the following command:
+
+    roslaunch autorally_core stateEstimator.launch
+
+This file is configured to read simulated GPS and IMU messages and publish a state estimate. A position and velocity estimate is published to `/pose_estimate` as [`nav_msgs/Odometry`](http://docs.ros.org/api/nav_msgs/html/msg/Odometry.html) messages.
 
 The state estimator creates a local cartesian coordinate system centered at the GPS location of the car when the estimator is first started.  The origin of this coordinate system (East North Up convention [Wikipedia](https://en.wikipedia.org/wiki/Axes_conventions)) is the GPS point first recorded when the state estimator is run.
 
