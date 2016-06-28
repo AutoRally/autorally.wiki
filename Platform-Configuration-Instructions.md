@@ -1,6 +1,6 @@
 [note]: note_icon.png "Note"
 
-![alt text][note]  This document is a work-in-progress. While most sections are complete and accurate, some may change, move, or be deleted as our work continues.
+![alt text][note]  This document is a work-in-progress. While most sections are complete and accurate, some may change, move, or be deleted as our work continues. If you have any questions, please open an issue.
 
 ## Introduction
 
