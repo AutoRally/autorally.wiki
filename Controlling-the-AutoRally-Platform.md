@@ -9,9 +9,9 @@ This tutorial describes how to control a physical or simulated AutoRally platfor
 
 The `servoController` nodelet allows any program to control any actuator by following the steps described below. At any one time, there can be many nodes publishing `autorally_msgs::servoMSG` messages to their own `servoCommand` topics. The `servoController` receives all of these messages and selects the highest priority valid command for each actuator. This design allows different programs to control different actuators at the same time such as independent steering and throttle controllers. This structure supports seamless, automatic switching between controllers according to their priorities by having high priority controllers cede control to lower priority controllers as desired. The `servoController` translates each actuator command to a PWM signal taking into consideration the arChassisConfig chassis calibration .yaml file and sends them to the actuators.
 
-![alt text][note] You must choose a string name to refer to your controller. The easiest choice is the node name, but it really doesn't matter as long as it is unique. This string will be referred to as `YOUR_SERVO_COMMANDER` for the rest of the tutorial
+![alt text][note] You must choose a string name to refer to your controller. The easiest choice is the node name, but it really doesn't matter as long as it is unique. This string will be referred to as `YOUR_SERVO_COMMANDER` for the rest of the tutorial.
 
-![alt text][note] The maximum control rate for all of the actuators is 50 hz, limited by the PWM period that the hobby-grade actuators accept. There is no torque or position control available for the actuators for the same reason. If you send control commands faster than the maximum control rate, the most recent message received during the previous time window will be used, and all others will be ignored.
+![alt text][note] The maximum control rate for all of the actuators is 50 hz, limited by the PWM period that the actuators accept. There is no torque or position control available through the `servoCOntroller` for the same reason. If you send control commands faster than the maximum control rate, the most recent message received during the previous time window will be used, and all others will be ignored.
 
 ### ServoMSG Message Details
 
@@ -19,7 +19,7 @@ The servoController will only accept the [`autorally_msgs::ServoMSG`](https://gi
 
 * Header `stamp` contains current timestamp (`msg->header.stamp = ros::Time::now()`)
 * Header `frame_id` is `YOUR_SERVO_COMMANDER`
-* Valid actuator values are [-1, 1], anything out of this range will be ignored
+* Valid actuator values are [-1, 1], anything out of this range signals to the `servoController` you do not want to control the actuator
 * `steering`
     * -1 is full left
     * 0 is straight
@@ -29,17 +29,19 @@ The servoController will only accept the [`autorally_msgs::ServoMSG`](https://gi
     * 0 is no throttle (coast)
     * 1 is full throttle
  
-![alt text][note] Throttle and rear brake are part of the same signal and therefore cannot be controlled independently because the electronic brake for the rear wheels is controlled by the ESC.
+![alt text][note] Throttle and rear brake are part of the same signal and therefore cannot be controlled independently.
 
 * `frontBrake`
     * less than 0 is ignored
     * 0 is no brake
     * 1 is full front brake
 
-### How to Control the AutoRally Platform
+* `backBrake` is no longer used
+
+### How to Control the AutoRally Platform with your `autorally_msgs::ServoMSG` mesage
 
 * Add `YOUR_SERVO_COMMANDER` with a unique priority number to your copy of [`autorally/autorally_util/config/servoCommandPrioritites.yaml`](https://github.com/AutoRally/autorally/blob/master/autorally_util/config/servoCommandPriorities.yaml). Valid priority values are unique, positive integers. Lower values have higher priority and 0 has the highest priority. Priority values do not have to be sequential.
-* Configure your controller to publish an `autorally_msgs::ServoMSG` message to the topic `/YOUR_SERVO_COMMANDER/servoMSG` from 10GHz-50Hz or greater with your desired actuator values, and configured header
+* Configure your controller to publish an `autorally_msgs::ServoMSG` message to the topic `/YOUR_SERVO_COMMANDER/servoMSG` at a rate between 10GHz-50Hz with your desired actuator values and configured header
 * If you do not want to control an actuator, set it's respective command value in the servoMSG message to something outside the valid range (-5 is a good choice)
 * With the servoController (started as part of autorally.launch) and your controller are running, verify that servoController is subscribed to your servoMSG topic using `rqt_graph`.
 * SafeSpeed reported in the `/servoStatus` topic by servoController and displayed in the OCS must be greater than 0 to enable throttle control. The safeSpeed in `/servoStatus` is the minimum of all valid safeSpeed messages published.
@@ -47,6 +49,6 @@ The servoController will only accept the [`autorally_msgs::ServoMSG`](https://gi
 ### Tips
 * A simple example node that publishes a servoMSG message is the [autorally_control joystick node](https://github.com/AutoRally/autorally/blob/master/autorally_control/src/joystick/JoystickControl.cpp).
 * The physical and simulation platform are controlled by the same message.
-* For the lowest latency control, design your controller as a nodelet and load it into `autorally_core_manager` nodelet manager, which is the same nodelet manager the servoController nodelet loads into. Make sure to follow the [ROS Intraprocess Publishing instructions](http://wiki.ros.org/roscpp/Overview/Publishers%20and%20Subscribers) instructions for publishing servoMSG. ![alt text][note] If your control nodelet loaded into the `autorally_core_manager` nodelet manager crashes, it will take down the servoController with it.
+* For the lowest latency control, design your controller as a nodelet and load it into `autorally_core_manager` nodelet manager, which is the same nodelet manager the `servoController` nodelet loads into. Make sure to follow the [ROS Intraprocess Publishing instructions](http://wiki.ros.org/roscpp/Overview/Publishers%20and%20Subscribers) instructions for publishing servoMSG. ![alt text][note] If your control nodelet loaded into the `autorally_core_manager` nodelet manager crashes, it will take down the `servoController` with it.
 
 * Refer to the [Operating Procedures](https://github.com/AutoRally/autorally_platform_instructions) if you have questions about running core AutoRally software.
