@@ -1,6 +1,6 @@
 [note]: note_icon.png "Note"
 
-### Introduction
+## Introduction
 
 This tutorial describes how to control a physical or simulated AutoRally platform with your own controller.
 
@@ -15,7 +15,7 @@ The `servoController` nodelet allows any program to control any actuator by foll
 
 ![alt text][note] The maximum control rate for all of the actuators is 50 hz, limited by the PWM period that the actuators accept. There is no torque or position control available through the `servoCOntroller` for the same reason. If you send control commands faster than the maximum control rate, the most recent message received during the previous time window will be used, and all others will be ignored.
 
-### ServoMSG Message Details
+## ServoMSG Message Details
 
 The servoController will only accept the [`autorally_msgs/ServoMSG`](https://github.com/AutoRally/autorally/blob/master/autorally_msgs/msg/servoMSG.msg) message that satisfies the following format:
 
@@ -40,7 +40,7 @@ The servoController will only accept the [`autorally_msgs/ServoMSG`](https://git
 
 * `backBrake` is no longer used
 
-### How to Control the AutoRally Platform
+## How to Control the AutoRally Platform
 
 * Add `YOUR_SERVO_COMMANDER` with a unique priority number to your copy of [`autorally/autorally_util/config/servoCommandPrioritites.yaml`](https://github.com/AutoRally/autorally/blob/master/autorally_util/config/servoCommandPriorities.yaml). Valid priority values are unique, positive integers. Lower values have higher priority and 0 has the highest priority. Priority values do not have to be sequential.
 * Configure your controller to publish an `autorally_msgs/ServoMSG` message to the topic `/YOUR_SERVO_COMMANDER/servoMSG` at a rate between 10GHz-50Hz with your desired actuator values and configured header
