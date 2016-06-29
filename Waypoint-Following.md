@@ -10,9 +10,7 @@ We provide an example [waypoints file](https://github.com/AutoRally/autorally/bl
 * Drive the AutoRally platform to the start of the waypoints. For the default waypoints in simulation this is the spawn location of the platform.
 * Launch the waypoint follower
 
-
-      roslaunch autorally_control waypointFollower.launch
-
+    > roslaunch autorally_control waypointFollower.launch
 
 ![alt text][note] The `waypointFollower` does not control the throttle. You can control the throttle manually, run the provided [Constant Speed controller](Constant-Speed), or [use your own controller](Controlling-the-AutoRally-Platform).
 
