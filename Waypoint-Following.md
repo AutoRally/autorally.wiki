@@ -5,7 +5,7 @@ The `waypointFollower` controller steers the AutoRally platform between successi
 ### Waypoint Follower
 We provide an example [waypoints file](https://github.com/AutoRally/autorally/blob/devel/autorally_control/launch/waypoints) recorded in the simulation track. The `waypointFollower` loads the provided `waypoints` file by default, but can be changed in the launch file.
 
-Launch the `waypointFollower` to steer the AutoRally platform around a track with the following procedure:
+Launch the `waypointFollower` to steer the AutoRally platform with the following procedure:
 * Run some method to control the platform (gamepad in simulation or transmitter in the real world)
 * Run the [`stateEstimator`](State-Estimator) and ensure it has converged
 * Drive the AutoRally platform to the start of the waypoints. For the provided `waypoints` from simulation this is the spawn location of the platform.
