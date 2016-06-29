@@ -16,21 +16,22 @@ Launch the `waypointFollower` to steer the AutoRally platform around a track wit
 ![alt text][note] The `waypointFollower` does not control the throttle. You can control the throttle manually, run the provided [Constant Speed controller](Constant-Speed), or [use your own controller](Controlling-the-AutoRally-Platform).
 
 #### Some waypoint details
-
-The waypoint follower reads in the waypoints file as an ordered list. Once all waypoints in the file have been reached, the waypoint follower will automatically begin again at the first waypoint.
+On startup the `waypointFollower` reads in the waypoints file as an ordered list, and steers toward the first waypoint in the list. When proximity conditions are satisfied for a waypoint, the controller moved on to the next waypoint in the list. The `waypointFollower` loops back to the first waypoint once the proximity conditions for the last waypoint in the list are satisfied.
 
 Launch parameters `WaypointRadius` and `HeadingP` can be tuned to change the reaction speed of the steering and how close you must get to a waypoint before switching to the next waypoint.
 
 ### Recording Waypoints
-Record your own set of waypoints with the following process:
+![alt text][note] The waypoint follower automatically loops back to the first waypoint after the last is reached. We recommended set the first waypoint at the end of a straight and the last waypoint at the beginning of the same straight. This produces much more reliable waypoint following and smooth transitions from the last waypoint in the list back to the first.
 
-![alt text][note] The waypoint follower automatically switches back to the first waypoint after the last is reached, it is recommended to place the first waypoint at the end of a straight and the final waypoint at the beginning of the same straight.  If the car is going straight after the first waypoint, and in the same direction when the last waypoint is recorded, the waypoint follower will operate more reliably.  
+![alt text][note] By default the waypoint recorder will overwrite the provided `waypoints` file. This behavior can be changed in the waypoint recorder launch file. Remember to update the `waypointFollower` launch file with your new waypoints file location before running.
+
+Record your own set of waypoints (coordinates in the x-y plane) with the following process:
 * Run some method to control the platform (gamepad in simulation or transmitter in the real world)
 * Run the `stateEstimator` and ensure it has converged
 * Record waypoints as you drive with the command:
 
         roslaunch autorally_control recordWpts.launch
 
-to record a set of coordinates (in the x-y plane). The parameter `WaypointDistance` controls the distance that must be traveled before a new waypoint is recorded.
+The parameter `WaypointDistance` controls the distance between recorded waypoints.
 
 * Stop the `recordWpts` node once you have recorded your desired trajectory to stop waypoint recording.
