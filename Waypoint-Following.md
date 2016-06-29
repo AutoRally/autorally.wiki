@@ -32,6 +32,7 @@ Record your own set of waypoints (coordinates in the x-y plane) with the followi
 
         roslaunch autorally_control recordWpts.launch
 
-The parameter `WaypointDistance` controls the distance between recorded waypoints.
-
 * Stop the `recordWpts` node once you have recorded your desired trajectory to stop waypoint recording.
+
+#### Some waypoint recording details
+The parameter `WaypointDistance` controls the distance between recorded waypoints.
