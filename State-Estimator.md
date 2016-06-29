@@ -1,6 +1,6 @@
 [note]: note_icon.png "Note"
 
-### Introduction
+## Introduction
 
 This tutorial describes how to run the state estimator released for the AutoRally platform.
 
@@ -8,7 +8,7 @@ The `stateEstimator` node subscribes to GPS location and IMU measurements (linea
 
 Conceptually, this combination is similar to a Kalman filter in an INS.  The IMU provides very high rate information about the change in velocity and orientation which must be integrated over time. Used in isolation for state estimation, an IMU-based estimate will quickly drift from reality because the sensors are effected by noise and a time-varying bias component. GPS provides long-term, drift-free position information, but is slow to update and provides no orientation information.
 
-### Operation
+## Operation
 
 ![alt text][note] The state estimator requires the GPS and IMU messages to be correctly timestamped with respect to the system clock. The timesync procedure for the physical AutoRally platform can be found in the [AutoRally Operating Procedures](https://github.com/AutoRally/autorally_platform_instructions) document. Before starting the state estimator on a physical platform verify proper timesync by inspecting timing information in ChronyStatus, IMU, and GPS diagnostic messages using the OCS. In general, the messages should be green if the synchronization is working correctly. If timesync is not working correctly, refer to the Operating Procedures for further debugging information.
 
@@ -24,7 +24,7 @@ After starting, the estimator needs data from the vehicle with accelerations for
 
 ![alt text][note] If the vehicle is stationary for a long period of time, the heading will likely drift. To get the estimate to reconverge you will have to manually accelerate, brake, and turn the vehicle just like you did when the state estimator was started.
 
-### Debugging
+## Debugging
 Use Rviz to visualize the `nav_msgs/Odometry` output from the `stateEstimator` on the `/pose_estimate` topic. In Rviz, set the global reference frame for RViz to `odom` (currently the frame published in the odometry message).  
 
 During normal operation, you should see small arrows graphed, following the track you are driving with the vehicle, and point in the direction your vehicle is facing.  Sometimes the estimator finds an incorrect local minimum, or diverges for some other reason.  In this case, the estimator should be restarted.
