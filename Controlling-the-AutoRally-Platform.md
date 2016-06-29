@@ -48,7 +48,7 @@ The servoController will only accept the [`autorally_msgs/ServoMSG`](https://git
 * With the servoController (started as part of autorally.launch) and your controller are running, verify that servoController is subscribed to your servoMSG topic using `rqt_graph`.
 * SafeSpeed reported in the `/servoStatus` topic by servoController and displayed in the OCS must be greater than 0 to enable throttle control. The safeSpeed in `/servoStatus` is the minimum of all valid safeSpeed messages published.
 
-### Tips
+## Tips
 * A simple example node that publishes a servoMSG message is the [autorally_control joystick node](https://github.com/AutoRally/autorally/blob/master/autorally_control/src/joystick/JoystickControl.cpp).
 * The physical and simulation platform are controlled by the same message.
 * For the lowest latency control, design your controller as a nodelet and load it into `autorally_core_manager` nodelet manager, which is the same nodelet manager the `servoController` nodelet loads into. Make sure to follow the [ROS Intraprocess Publishing instructions](http://wiki.ros.org/roscpp/Overview/Publishers%20and%20Subscribers) instructions for publishing servoMSG.
