@@ -9,6 +9,7 @@ Launch the `waypointFollower` to steer the AutoRally platform around a track wit
 * Run some method to control the platform (gamepad in simulation or transmitter in the real world)
 * Run the [`stateEstimator`](State-Estimator) and ensure it has converged
 * Drive the AutoRally platform to the start of the waypoints. For the provided `waypoints` from simulation this is the spawn location of the platform.
+* If running on a physical AutoRally platform, make sure the platform is set to autonomous control and autonomous motion is enabled. If you are unsure what that means, refer to the [AutoRally Operating Procedures](https://github.com/AutoRally/autorally_platform_instructions)
 * Launch the waypoint follower with the platform stationary
 
         roslaunch autorally_control waypointFollower.launch
