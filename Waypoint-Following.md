@@ -14,8 +14,6 @@ We provide an example [waypoints file](https://github.com/AutoRally/autorally/bl
 
 ![alt text][note] The `waypointFollower` does not control the throttle. You can control the throttle manually, run the provided [Constant Speed controller](Constant-Speed), or [use your own controller](Controlling-the-AutoRally-Platform).
 
-    roslaunch autorally_control waypointFollower.launch
-
 #### Some details
 
 The waypoint follower reads in the waypoints file as an ordered list. Once all waypoints in the file have been reached, the waypoint follower will automatically begin again at the first waypoint.
@@ -31,7 +29,7 @@ Record your own set of waypoints with the following process:
 * Run the `stateEstimator` and ensure it has converged
 * Record waypoints as you drive with the command:
 
-    roslaunch autorally_control recordWpts.launch
+        roslaunch autorally_control recordWpts.launch
 
 to record a set of coordinates (in the x-y plane). The parameter `WaypointDistance` controls the distance that must be traveled before a new waypoint is recorded.
 
