@@ -25,7 +25,7 @@ Record your own set of waypoints with the following process:
 
 ![alt text][note] The waypoint follower automatically switches back to the first waypoint after the last is reached, it is recommended to place the first waypoint at the end of a straight and the final waypoint at the beginning of the same straight.  If the car is going straight after the first waypoint, and in the same direction when the last waypoint is recorded, the waypoint follower will operate more reliably.  
 
-* Run some method to control the platform (gamepad in simulation or transmitter in the real world for manual control)
+* Run some method to control the platform (gamepad in simulation or transmitter in the real world)
 * Run the `stateEstimator` and ensure it has converged
 * Record waypoints as you drive with the command:
 
