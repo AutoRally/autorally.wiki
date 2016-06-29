@@ -20,7 +20,7 @@ On startup the `waypointFollower` reads in the waypoints file as an ordered list
 
 Launch parameters `WaypointRadius` and `HeadingP` can be tuned to change the reaction speed of the steering and how close you must get to a waypoint before switching to the next waypoint.
 
-### Recording Waypoints
+### Record Waypoints
 ![alt text][note] The waypoint follower automatically loops back to the first waypoint after the last is reached. We recommended set the first waypoint at the end of a straight and the last waypoint at the beginning of the same straight. This produces much more reliable waypoint following and smooth transitions from the last waypoint in the list back to the first.
 
 ![alt text][note] By default the waypoint recorder will overwrite the provided `waypoints` file. This behavior can be changed in the waypoint recorder launch file. Remember to update the `waypointFollower` launch file with your new waypoints file location before running.
