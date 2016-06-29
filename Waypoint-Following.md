@@ -2,7 +2,7 @@
 
 The `waypointFollower` controller steers the AutoRally platform between successive waypoints that are defined in the global coordinate frame used by the state estimator.
 
-### Waypoint Follower
+## Waypoint Follower
 We provide an example [waypoints file](https://github.com/AutoRally/autorally/blob/devel/autorally_control/launch/waypoints) recorded in the simulation track. The `waypointFollower` loads the provided `waypoints` file by default, but can be changed in the launch file.
 
 Launch the `waypointFollower` to steer the AutoRally platform with the following procedure:
@@ -21,7 +21,7 @@ On startup the `waypointFollower` reads in the waypoints file as an ordered list
 
 Launch parameters `WaypointRadius` and `HeadingP` can be tuned to change the reaction speed of the steering and how close you must get to a waypoint before switching to the next waypoint.
 
-### Record Waypoints
+## Record Waypoints
 ![alt text][note] The waypoint follower automatically loops back to the first waypoint in the list after the last is reached. To produce the most reliable waypoint following behavior we recommended you set the first waypoint at the end of a straight and the last waypoint at the beginning of the same straight.
 
 ![alt text][note] By default the waypoint recorder will overwrite the provided `waypoints` file. This behavior can be changed in the waypoint recorder launch file. Remember to update the `waypointFollower` launch file with your new waypoints file location before running.
