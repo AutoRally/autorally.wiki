@@ -9,7 +9,7 @@ Launch the `waypointFollower` to steer the AutoRally platform around a track wit
 * Run some method to control the platform (gamepad in simulation or transmitter in the real world)
 * Run the [`stateEstimator`](State-Estimator) and ensure it has converged
 * Drive the AutoRally platform to the start of the waypoints. For the provided `waypoints` from simulation this is the spawn location of the platform.
-* Launch the waypoint follower
+* Launch the waypoint follower with the platform stationary
 
         roslaunch autorally_control waypointFollower.launch
 
@@ -21,18 +21,18 @@ On startup the `waypointFollower` reads in the waypoints file as an ordered list
 Launch parameters `WaypointRadius` and `HeadingP` can be tuned to change the reaction speed of the steering and how close you must get to a waypoint before switching to the next waypoint.
 
 ### Record Waypoints
-![alt text][note] The waypoint follower automatically loops back to the first waypoint after the last is reached. We recommended set the first waypoint at the end of a straight and the last waypoint at the beginning of the same straight. This produces much more reliable waypoint following and smooth transitions from the last waypoint in the list back to the first.
+![alt text][note] The waypoint follower automatically loops back to the first waypoint in the list after the last is reached. To produce the most reliable waypoint following behavior we recommended you set the first waypoint at the end of a straight and the last waypoint at the beginning of the same straight.
 
 ![alt text][note] By default the waypoint recorder will overwrite the provided `waypoints` file. This behavior can be changed in the waypoint recorder launch file. Remember to update the `waypointFollower` launch file with your new waypoints file location before running.
 
 Record your own set of waypoints (coordinates in the x-y plane) with the following process:
 * Run some method to control the platform (gamepad in simulation or transmitter in the real world)
 * Run the `stateEstimator` and ensure it has converged
-* Record waypoints as you drive with the command:
+* Start recording waypoints with the command:
 
         roslaunch autorally_control recordWpts.launch
-
-* Stop the `recordWpts` node once you have recorded your desired trajectory to stop waypoint recording.
+* Drive the desired trajectory
+* Stop the `recordWpts` node once you have recorded the desired trajectory to stop waypoint recording.
 
 #### Some waypoint recording details
 The parameter `WaypointDistance` controls the distance between recorded waypoints.
