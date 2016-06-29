@@ -2,7 +2,7 @@
 
 The `waypointFollower` controller steers the AutoRally platform between successive waypoints that are defined in the global coordinate frame used by the state estimator.
 
-### Following Waypoints
+### Waypoint Follower
 We provide an example [waypoints file](https://github.com/AutoRally/autorally/blob/devel/autorally_control/launch/waypoints) recorded in the simulation track. The `waypointFollower` loads the provided `waypoints` file by default, but can be changed in the launch file.
 
 Launch the `waypointFollower` to steer the AutoRally platform around a track with the following procedure:
