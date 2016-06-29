@@ -4,7 +4,6 @@ The `waypointFollower` controller steers the AutoRally platform between successi
 
 ### Following Waypoints
 We provide an example [waypoints file](https://github.com/AutoRally/autorally/blob/devel/autorally_control/launch/waypoints) recorded in the simulation track. You can launch the `waypointFollower`, which loads the provided `waypoints` file by default, to steer the AutoRally platform around a track with the following procedure:
-
 * Run some method to control the platform (gamepad in simulation or transmitter in the real world)
 * Run the [`stateEstimator`](State-Estimator) and ensure it has converged
 * Drive the AutoRally platform to the start of the waypoints. For the default waypoints in simulation this is the spawn location of the platform.
@@ -14,7 +13,7 @@ We provide an example [waypoints file](https://github.com/AutoRally/autorally/bl
 
 ![alt text][note] The `waypointFollower` does not control the throttle. You can control the throttle manually, run the provided [Constant Speed controller](Constant-Speed), or [use your own controller](Controlling-the-AutoRally-Platform).
 
-#### Some details
+#### Some waypoint details
 
 The waypoint follower reads in the waypoints file as an ordered list. Once all waypoints in the file have been reached, the waypoint follower will automatically begin again at the first waypoint.
 
@@ -24,7 +23,6 @@ Launch parameters `WaypointRadius` and `HeadingP` can be tuned to change the rea
 Record your own set of waypoints with the following process:
 
 ![alt text][note] The waypoint follower automatically switches back to the first waypoint after the last is reached, it is recommended to place the first waypoint at the end of a straight and the final waypoint at the beginning of the same straight.  If the car is going straight after the first waypoint, and in the same direction when the last waypoint is recorded, the waypoint follower will operate more reliably.  
-
 * Run some method to control the platform (gamepad in simulation or transmitter in the real world)
 * Run the `stateEstimator` and ensure it has converged
 * Record waypoints as you drive with the command:
