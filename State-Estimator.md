@@ -16,7 +16,7 @@ Launch the `stateEstimator` while the platform is stationary at your track origi
 
     roslaunch autorally_core stateEstimator.launch
 
-This file is configured to read simulated GPS and IMU messages and publish a state estimate. Position and velocity estimate are published to the topic `/pose_estimate` as [`nav_msgs/Odometry`](http://docs.ros.org/api/nav_msgs/html/msg/Odometry.html) messages.
+This launch file is configured to read GPS and IMU messages and publish a state estimate. Position and velocity estimate are published to the topic `/pose_estimate` as [`nav_msgs/Odometry`](http://docs.ros.org/api/nav_msgs/html/msg/Odometry.html) messages.
 
 The state estimator creates a local Cartesian coordinate system centered at the GPS location of the car when the estimator is started. The origin of this coordinate system (East North Up convention [Wikipedia](https://en.wikipedia.org/wiki/Axes_conventions)) is the GPS point first recorded when the state estimator is run.
 
@@ -24,7 +24,7 @@ After starting, the estimator needs data from the vehicle with accelerations for
 
 ![alt text][note] If the vehicle is stationary for a long period of time, the heading will likely drift. To get the estimate to reconverge you will have to manually accelerate, brake, and turn the vehicle just like you did when the state estimator was started.
 
-## Debugging
+## Debugging/Visualization
 Use Rviz to visualize the `nav_msgs/Odometry` output from the `stateEstimator` on the `/pose_estimate` topic. In Rviz, set the global reference frame for RViz to `odom` (currently the frame published in the odometry message).  
 
 During normal operation, you should see small arrows graphed, following the track you are driving with the vehicle, and point in the direction your vehicle is facing.  Sometimes the estimator finds an incorrect local minimum, or diverges for some other reason.  In this case, the estimator should be restarted.
