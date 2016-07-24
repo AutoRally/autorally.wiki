@@ -27,9 +27,9 @@ When preparing an AutoRally platform, there is some configuration that must be d
 
 
 ## 1. Install Tools
-Run this command to install tools needed to setup the platform.
+Install tools needed to setup the platform.
 
-```sudo apt-get install arduino cutecom coriander```
+```sudo apt-get install arduino cutecom coriander lm-sensors acpi chrony gpsd-clients```
 
 ## 2. Set roscore to auto start
 ![alt text][note]  This step is only needed for AutoRally compute boxes.
