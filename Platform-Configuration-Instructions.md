@@ -31,18 +31,31 @@ Install tools needed to setup the platform.
 
 ```sudo apt-get install arduino cutecom coriander lm-sensors acpi chrony gpsd-clients```
 
-## 2. Set roscore to auto start
-![alt text][note]  This step is only needed for AutoRally compute boxes.
+## 2. Configure IP adress and hosts/ssh
+For the ROS distributed launch system to work, your compute boxes and OCS laptops will need to have static IP addresses assigned and be on the same network. We suggest assigning in the 192.168.XXX.XXX range, but this is not a requirement.
 
-In our distributed launch setup, the compute box on the vehicle acts as the 'master' for the ROS distributed launch. This requires that `roscore` starts automatically, when the machine starts.
+Once you have static IP addresses assigned, follow these steps to enable ROS to SSH between your devices without requiring login credentials.
 
-In gnome-terminal, select Edit->Profiles... Add a new profile called "roscore" and set `Title and Command->When Command Exits` to `Hold Terminal Open.`
+1. Add all other devices (compute boxes and OCS laptops) to `/etc/hosts`. Each entry should look like this:
 
-In Ubuntu, open "Startup Applications" and go to `Startup Applications->Add` and enter:
-```
-Name: roscoreAutostart
-Command: gnome-terminal --tab-with-profile roscore -x (path to catkin workspace)/src/autorally/autorally_util/roscoreAutostart.sh
-```
+   ```192.168.<XXX>.<XXX> <hostname>```
+2. Create an SSH key for your computer, if you don't already have one.
+
+   ```ssh-keygen -t rsa -C "<your_email@example.com>"```
+3. If you are setting up an AutoRally compute box, do the following for each OCS laptop
+   1. SSH into the OCS laptop
+      
+      ```ssh <remote username>@<remote hostname>```
+   2. Copy your key to that OCS laptop
+   
+      ```ssh-copy-id <your username>@<your hostname>```
+   3. SSH back into your compute box (from the OCS laptop, via the SSH connection you already have open)
+   
+      ```ssh <your username>@<your hostname>```
+   4. Copy the OCS laptop's key to your compute box
+   
+      ```ssh-copy-id <remote username>@<remote hostname>```
+
 
 ## 3. Clock synchronization setup (chrony)
 We use chrony to synchronize the clocks on all computers within a distributed ROS system. The robot acts as an NTP server, and all external machines synchronize their clocks to the robot's. Using gpsd, chrony on the robot synchronizes its clock to the reported GPS time coupled with the GPSs PPS signal. The GPS is a stratum 0 clock, so the chrony server on the robot is configured as a stratum 1 clock.
@@ -82,32 +95,40 @@ sudo chronyd -f <path to catkin workspace>/src/autorally/autorally_util/chronyCl
 
 ![alt text][note]  You will need to restart the computer to start chrony.
 
-## 4. Configure IP adress and hosts/ssh
-For the ROS distributed launch system to work, your compute boxes and OCS laptops will need to have static IP addresses assigned and be on the same network. We suggest assigning in the 192.168.XXX.XXX range, but this is not a requirement.
+## 4. Set roscore to auto start
+![alt text][note]  This step is only needed for AutoRally compute boxes.
 
-Once you have static IP addresses assigned, follow these steps to enable ROS to SSH between your devices without requiring login credentials.
+In our distributed launch setup, the compute box on the vehicle acts as the 'master' for the ROS distributed launch. This requires that `roscore` starts automatically, when the machine starts.
 
-1. Add all other devices (compute boxes and OCS laptops) to `/etc/hosts`. Each entry should look like this:
+In gnome-terminal, select Edit->Profiles... Add a new profile called "roscore" and set `Title and Command->When Command Exits` to `Hold Terminal Open.`
 
-   ```192.168.<XXX>.<XXX> <hostname>```
-2. Create an SSH key for your computer, if you don't already have one.
+In Ubuntu, open "Startup Applications" and go to `Startup Applications->Add` and enter:
+```
+Name: roscoreAutostart
+Command: gnome-terminal --tab-with-profile roscore -x (path to catkin workspace)/src/autorally/autorally_util/roscoreAutostart.sh
+```
 
-   ```ssh-keygen -t rsa -C "<your_email@example.com>"```
-3. If you are setting up an AutoRally compute box, do the following for each OCS laptop
-   1. SSH into the OCS laptop
-      
-      ```ssh <remote username>@<remote hostname>```
-   2. Copy your key to that OCS laptop
+## 5. Setup Compute Box Data Drive
+![alt text][note]  This step is only needed for AutoRally compute boxes.
+
+1. Use gparted to create a new MSDOS partition table on the drive with a single, primary ext4 partition.
+2. Add an entry to `/etc/fstab` to tell the OS to mount the data drive to `/media/data` when the machine starts, by running this command:
+
+   ```sudo echo "[partition path]    /media/data   ext4    defaults     0        2" >> /etc/fstab```
    
-      ```ssh-copy-id <your username>@<your hostname>```
-   3. SSH back into your compute box (from the OCS laptop, via the SSH connection you already have open)
-   
-      ```ssh <your username>@<your hostname>```
-   4. Copy the OCS laptop's key to your compute box
-   
-      ```ssh-copy-id <remote username>@<remote hostname>```
+3. Give your user access to the data drive by running this command:
 
-## 5. Setup on-board sensors
+   ```sudo chown -R <username>:<username> /media/data```
+
+## 6. Change Power Button Behavior
+
+![alt text][note]  This step is only needed for AutoRally compute boxes.
+
+Run the following command to change the power button's behavior to shutdown the computer without a dialog prompt.
+
+`gsettings set org.gnome.settings-daemon.plugins.power button-power shutdown`
+
+## 7. Setup on-board sensors
 
 ![alt text][note]  This step is only needed for AutoRally compute boxes.
 
@@ -140,7 +161,7 @@ If you run the `sensors` command, you should see an entry for coretemp-isa-#### 
 
 `<username> ALL=(root) NOPASSWD: /sbin/iwconfig`
 
-## 6. Install M4api
+## 8. Install M4api
 
 ![alt text][note]  This step is only needed for AutoRally compute boxes.
 
@@ -165,51 +186,6 @@ To setup access to the M4-ATX powersupply, you'll need to install the M4API from
 
 ![](m4api-usb.JPG)
 
-## 7. Change Power Button Behavior
-![alt text][note]  This step is only needed for AutoRally compute boxes.
-
-Run the following command to change the power button's behavior to shutdown the computer without a dialog prompt.
-
-`gsettings set org.gnome.settings-daemon.plugins.power button-power shutdown`
-
-## 8. GPU Configuration
-![alt text][note]  This step is only needed for AutoRally compute boxes.
-
-Install the NVIDIA driver
-```
-sudo apt-get install nvidia-340
-```
-
-Retrieve the CUDA repository package for Ubuntu 14.04 from the [CUDA download site] (https://developer.nvidia.com/cuda-downloads) and install it in the terminal.
-
-```
-sudo dpkg -i cuda-repo-ubuntu1404_6.5-14_amd64.deb 
-sudo apt-get update
-sudo apt-get install cuda
-```
-
-Add the path to the `~/.bashrc` file
-```
-export CUDA_HOME=/usr/local/cuda-6.5 
-export LD_LIBRARY_PATH=${CUDA_HOME}/lib64 
- 
-PATH=${CUDA_HOME}/bin:${PATH} 
-export PATH
-```
-
-Restart the computer now and make sure everything works when the hdmi cable is plugged into the NVIDIA GPU.
-
-Switch the hdmi cable to i-GPU. If you get a black screen with a ‘x’ cursor, then run these commands:
-```
-sudo apt-get install ppa-purge
-sudo ppa-purge ppa:unity-team/staging
-
-sudo apt-get update
-sudo apt-get install --reinstall ubuntu-desktop
-sudo apt-get install unity
-```
-
-Finally, reboot the compute box.
 
 ## 9. Setup Camera
 
@@ -346,15 +322,15 @@ $JSAVE
 ```
 
 ### Rover
-Power is supplied to the rover by a 3.3V supply, and antenna power is provided by a separate 5V power supply. All power and data into and out of the rover goes through the 20pin interface cable.
+Power is supplied to the rover and antenna by a 3.3V supply. All power and data into and out of the rover goes through the 12pin GPS interface cable connected between the GPS box and the compute box.
 
-The rover outputs data on 2 USB ports, arGPSRoverPortA, arGPSRoverPortB, and has one port dedicated to RTK input, arGPSRoverPortD, connected to ports A, B, and D, respectively, of the GPS, with appropriate definitions in the udev rules file. Port A is used to get position information from the base station as NMEA0183 messages, port B is used by gpsd, and port D is used to relay RTK corrections received from the base station to the rover. For gpsd to have the highest accuracy, the pps output form the rover is connected to the DCD pine of the port b serial to USB interface board, along with a 10kohm resistor from pps line to ground. This configuration was taken from [here](http://atoomnet.net/time-server-using-1pps-gps-receiver/).
+The rover outputs data on 2 USB ports, arGPSRoverPortA and arGPSRoverPortB. Another port is dedicated to RTK input, arGPSRoverPortD. Each port shoudl have an correcponding entry in the udev rules file. Port A is used to get position information from the base station as NMEA0183 messages, port B is used by gpsd for time synchronization, and port D is used to relay RTK corrections received from the base station to the rover. For gpsd to have the highest accuracy, the pps output form the rover is connected to the DCD pine of the port b serial to USB interface board along with a 10kohm resistor from pps line to ground. This configuration was taken from [here](http://atoomnet.net/time-server-using-1pps-gps-receiver/).
 
-To configure the rover, connect via your program of choice to ports on the GPS device (cutecom is easy to use), and enter the following commands, with cr,lf line endings (configuration of port D on the rover is fixed):
+![alt text][note]  The default baud rate for ports A and B, 19200, and 9600 for port D. Once you change the baud of a port, such as using the command `$JBAUD,115200`, the device will immediately switch to the new baud rate. To send the rest of the configuration commands, and save the configuration, you will need to close your connection and reopen with the new baud rate.
 
-![alt text][note]  The default baud rate for ports A, B, and C is 19200. Once you send `$JBAUD,115200`, the device will immediately switch to baud rate 115200. You will need to close your connection and reopen with baud rate 115200 to send the rest of the configuration commands.
+To configure the rover, connect a serial terminal program of choice to ports on the GPS device (cutecom is easy to use), and enter the following commands, with `cr,lf` line endings:
 
-Port A: arGPSRoverPortA
+#### Port A: arGPSRoverPortA
 ```
 $JBAUD,115200
 $JDIFF,BEACON
@@ -375,7 +351,7 @@ To confirm the desired messages are being output, verify the response to `$JSHOW
 $>JSHOW,GP,GNS,20.0,GSV,1.0,GST,1.0,GNGSA,1.0,GLGSV,1.0
 ```
 
-Port B: arGPSRoverPortB
+#### Port B: arGPSRoverPortB
 ```
 $JBAUD,115200
 $JASC,GPGGA,1
@@ -387,24 +363,85 @@ $JASC,GPZDA,1
 $JSAVE
 ```
 
-## 12. Setup RunStop Arduino
-**Coming Soon**
+#### Port B: arGPSRoverPortD
+```
+$JMODE,BASE,YES
+$JASC,RTCM3,1
+$JASC,PSAT,RTKPROG,1
+$JASC,PSAT,RTKSTAT,1
+$JRTK,5,1
+$JMODE,GLOFIX,YES
+$JMODE,GPSONLY,NO
+$JSAVE
+```
+
+## 12. Setup Chassis Arduino
+Connect the USB cable from the chassis electronics box to your computer
+
+Using the Arduino IDE:
+
+- Select the Due board and the appropriate port.
+- Compile and upload the file `autorallt_core/src/autorally_chassis/autorally_chassis/autorally_chassis.ino` to the chassis
 
 ## 13. Setup Compute Box Arduino
-**Coming Soon**
+Using the Arduino IDE:
 
-## 14. Configure Platform-Agnostic Launch System
+- Select the Micro board and the appropriate port.
+- Compile and upload the file `autorallt_core/src/cameraTrigger/cameraTrigger.ino` to the chassis
+
+
+
+## 14. Setup RunStop Arduino
+Connect the Arduino in the runtop box to your computer
+
+Using the Arduino IDE:
+
+- Select the Uno board and the appropriate port.
+- Compile and upload the file `autorallt_core/src/RunStop/RunStop/RunStop.ino` to the runstop Arduino
+
+
+## 15. GPU Configuration
+![alt text][note]  This step is only needed for AutoRally compute boxes.
+
+Install the NVIDIA driver
+```
+sudo apt-get install nvidia-340
+```
+
+Retrieve the CUDA repository package for Ubuntu 14.04 from the [CUDA download site] (https://developer.nvidia.com/cuda-downloads) and install it in the terminal.
+
+```
+sudo dpkg -i cuda-repo-ubuntu1404_6.5-14_amd64.deb 
+sudo apt-get update
+sudo apt-get install cuda
+```
+
+Add the path to the `~/.bashrc` file
+```
+export CUDA_HOME=/usr/local/cuda-6.5 
+export LD_LIBRARY_PATH=${CUDA_HOME}/lib64 
+ 
+PATH=${CUDA_HOME}/bin:${PATH} 
+export PATH
+```
+
+Restart the computer now and make sure everything works when the hdmi cable is plugged into the NVIDIA GPU.
+
+Switch the hdmi cable to i-GPU. If you get a black screen with a ‘x’ cursor, then run these commands:
+```
+sudo apt-get install ppa-purge
+sudo ppa-purge ppa:unity-team/staging
+
+sudo apt-get update
+sudo apt-get install --reinstall ubuntu-desktop
+sudo apt-get install unity
+```
+
+Finally, reboot the compute box.
+
+
+## 16. Configure Platform-Agnostic Launch System
 
 Follow the instructions [here](Platform Agnostic Launch System) to configure the Platform-Agnostic Launch System.
-
-## 15. Setup Compute Box Data Drive
-1. Use gparted to create a new MSDOS partition table on the drive with a single, primary ext4 partition.
-2. Add an entry to `/etc/fstab` to tell the OS to mount the data drive to `/media/data` when the machine starts, by running this command:
-
-   ```sudo echo "[partition path]    /media/data   ext4    defaults     0        2" >> /etc/fstab```
-   
-3. Give your user access to the data drive by running this command:
-
-   ```sudo chown -R <username>:<username> /media/data```
 
 
