@@ -1,115 +1,115 @@
 [note]: note_icon.png "Note"
 
-![alt text][note]  This document is a work-in-progress. While most sections are complete and accurate, some may change, move, or be deleted as our work continues. If you have any questions, please open an issue.
+![alt text][note]  This document is a work-in-progress, so there are likely typos and sections that aren't very lcear. If you have any questions, or something doesn't make sense, or if you have a suggestion, please open an issue or shoot us an email.
 
 ## Introduction
 
-When preparing an AutoRally platform, there is some configuration that must be done on the compute box and operator control station (OCS) laptop. The following instructions will guide you through this process. Unless otherwise noted, each step should be completed on both the compute box and OCS laptop.
+When preparing an AutoRally platform, there is some configuration that must be done on the compute box and operator control station (OCS) laptop so that all of the devices can communicate. The following instructions will guide you through this process. As noted at the beginning of each step, the first few steps are for both the compute box and the OCS laptop, and the later steps are only necessary for the the compute box.
 
-![alt text][note]  Before beginning these instructions, you should complete the software setup instructions found in [`autorally/README.md`](https://github.com/AutoRally/autorally).
+![alt text][note]  These instructions assume you have an AutoRally chassis and compute box constructed, and have completed the software setup instructions found in [`autorally/README.md`](https://github.com/AutoRally/autorally).
 
 ## Contents
 1. [Install Tools](#1-install-tools)
-2. [Set roscore to auto start](#2-set-roscore-to-auto-start)
+2. [Configure IP adress and hosts/ssh](#2-configure-ip-adress-and-hostsssh)
 3. [Clock synchronization setup (chrony)](#3-clock-synchronization-setup-chrony)
-4. [Configure IP adress and hosts/ssh](#4-configure-ip-adress-and-hostsssh)
-5. [Setup on-board sensors](#5-setup-on-board-sensors)
-6. [Install M4api](#6-install-m4api)
-7. [Change Power Button Behavior](#7-change-power-button-behavior)
-8. [GPU Configuration](#8-gpu-configuration)
-9. [Setup Camera](#9-setup-camera)
-10. [Configure XBees](#10-configure-xbees) *
-11. [Configure GPS](#11-configure-gps) *
-12. [Setup RunStop Arduino](#12-setup-runstop-arduino) *
-13. [Setup Compute Box Arduino](#13-setup-compute-box-arduino) *
-14. [Configure Platform-Agnostic Launch System](#14-configure-platform-agnostic-launch-system)
-15. [Setup Compute Box Data Drive](#15-setup-compute-box-data-drive)
+4. [Set roscore to auto start](#4-set-roscore-to-auto-start)
+5. [Setup Compute Box Data Drive](#5-setup-compute-box-data-drive)
+6. [Change Power Button Behavior](#6-change-power-button-behavior)
+7. [Setup on-board sensors](#7-setup-on-board-sensors)
+8. [Install M4api](#9-install-m4api)
+9. [Setup Cameras](#9-setup-cameras)
+10. [Configure XBees](#10-configure-xbees)
+11. [Configure GPS](#11-configure-gps)
+12. [Configure Chassis Arduino](#13-configure-chassis-arduino)
+13. [Configure RunStop Arduino](#13-configure-runstop-arduino)
+14. [Configure Compute Box Arduino](#14-configure-compute-box-arduino)
+15. [Configure GPU](#15-configure-gpu)
+16. [Configure Platform-Agnostic Launch System](#16-configure-platform-agnostic-launch-system)
 
 
 ## 1. Install Tools
-Install tools needed to setup the platform.
+Install tools and software needed:
 
-```sudo apt-get install arduino cutecom coriander lm-sensors acpi chrony gpsd-clients```
+```sudo apt-get install arduino chrony gpsd-clients cutecom coriander lm-sensors acpi```
 
-## 2. Configure IP adress and hosts/ssh
+## 2. Configure IP addresses and hosts/ssh
 For the ROS distributed launch system to work, your compute boxes and OCS laptops will need to have static IP addresses assigned and be on the same network. We suggest assigning in the 192.168.XXX.XXX range, but this is not a requirement.
 
 Once you have static IP addresses assigned, follow these steps to enable ROS to SSH between your devices without requiring login credentials.
 
-1. Add all other devices (compute boxes and OCS laptops) to `/etc/hosts`. Each entry should look like this:
+1. Add all other devices (compute boxes and OCS laptops) to `/etc/hosts` on each computer. Each entry should look like this:
 
    ```192.168.<XXX>.<XXX> <hostname>```
-2. Create an SSH key for your computer, if you don't already have one.
+2. Create an SSH key for your computer, if you don't already have one:
 
    ```ssh-keygen -t rsa -C "<your_email@example.com>"```
 3. If you are setting up an AutoRally compute box, do the following for each OCS laptop
-   1. SSH into the OCS laptop
+   1. SSH into the OCS laptop:
       
       ```ssh <remote username>@<remote hostname>```
-   2. Copy your key to that OCS laptop
+   2. Copy your key to that OCS laptop:
    
       ```ssh-copy-id <your username>@<your hostname>```
-   3. SSH back into your compute box (from the OCS laptop, via the SSH connection you already have open)
+   3. SSH back into your compute box (from the OCS laptop, via the SSH connection you already have open):
    
       ```ssh <your username>@<your hostname>```
-   4. Copy the OCS laptop's key to your compute box
+   4. Copy the OCS laptop's key to your compute box:
    
       ```ssh-copy-id <remote username>@<remote hostname>```
 
-
 ## 3. Clock synchronization setup (chrony)
-We use chrony to synchronize the clocks on all computers within a distributed ROS system. The robot acts as an NTP server, and all external machines synchronize their clocks to the robot's. Using gpsd, chrony on the robot synchronizes its clock to the reported GPS time coupled with the GPSs PPS signal. The GPS is a stratum 0 clock, so the chrony server on the robot is configured as a stratum 1 clock.
+We use chrony to synchronize the clocks on all computers within a distributed ROS system. The robot acts as an NTP server, and all external machines synchronize their clocks to the robot's. The compute box on the robot synchronizes its clock to the reported GPS time coupled with the GPSs PPS signal using chrony and gpsd. GPS satellites are is a stratum 0 clock, so the chrony server on the robot is configured as a stratum 1 clock.
 
 [Chrony](http://chrony.tuxfamily.org) should already be installed.
 
 ### Complete Configuration Templates
 
-In `autorally/autorally_util/`, you will find two chrony configuration templates. The following list shows the lines you will need to complete to make these files valid.
+In `autorally/autorally_util/`, you will find two chrony configuration templates. The following list shows the lines you will need to complete to use these files:
 
-1. chronyClient.conf
+1. chronyClient.conf - this is the configuration file for OCS machines and any other computers in the system
    * `server AUTORALLY_COMPUTE_BOX_HOSTNAME` (_line 47_)
-      * Add one of these lines, with the correct hostname, for each AutoRally compute box.
+      * Add one of these lines, uncommented, with the correct hostname, for each AutoRally compute box.
    * `initstepslew 10 AUTORALLY_COMPUTE_BOX_HOSTNAME` (_line 159_)
       * Add one of these lines, with the correct hostname, for each AutoRally compute box.
    * `cmdallow 192.168/16` (_line 260_)
       * Make sure the partial IP address shown on this line matches the IP addresses on your local network.
-2. chronyServer.conf
+2. chronyServer.conf - this is the configuration file for compute boxes
    * `allow 192.168/16` (_line 181_)
       * Make sure the partial IP address shown on this line matches the IP addresses on your local network. This allows client to access this instance of chrony from the local network for time synchronization.
    * `cmdallow 192.168/16` (_line 253_)
       * Make sure the partial IP address shown on this line matches the IP addresses on your local network.
 
-### Configure chrony to start using the correct .conf file on startup
+### Configure chrony to start using the appropriate .conf file on startup
 
-#### Compute Box (chrony server)
+#### Compute Box (chronyServer.conf)
 Add the following lines to /etc/rc.local. Make sure to update the location of the chronyServer.conf file where required.
 ```
 sudo chronyd -f <path to catkin workspace>/src/autorally/autorally_util/chronyServer.conf -r
 ```
 
-#### Operator Control Station (OCS) Laptop (chrony client)
-Add the following lines to /etc/rc.local. Make sure to update the location of the chronyServer.conf file where required.
+#### Operator Control Station (OCS) Laptop (chronyClient.conf)
+Add the following lines to /etc/rc.local. Make sure to update the location of the chronyClient.conf file where required.
 ```
 sudo chronyd -f <path to catkin workspace>/src/autorally/autorally_util/chronyClient.conf -r
 ```
 
-![alt text][note]  You will need to restart the computer to start chrony.
+![alt text][note]  You will need to restart the computer to start chrony with the new configuration.
 
 ## 4. Set roscore to auto start
 ![alt text][note]  This step is only needed for AutoRally compute boxes.
 
-In our distributed launch setup, the compute box on the vehicle acts as the 'master' for the ROS distributed launch. This requires that `roscore` starts automatically, when the machine starts.
+In our distributed launch setup, the compute box on the vehicle acts as the 'master' for the ROS distributed launch. Automatically starting `roscore` when the machine starts automates a startup step.
 
-In gnome-terminal, select Edit->Profiles... Add a new profile called "roscore" and set `Title and Command->When Command Exits` to `Hold Terminal Open.`
+Create a new profile in gnome-terminal by selecting Edit->Profiles... Create a new profile, name it "roscore" and set `Title and Command->When Command Exits` to `Hold Terminal Open.`
 
-In Ubuntu, open "Startup Applications" and go to `Startup Applications->Add` and enter:
+Open "Startup Applications" and go to `Startup Applications->Add` and enter:
 ```
 Name: roscoreAutostart
 Command: gnome-terminal --tab-with-profile roscore -x (path to catkin workspace)/src/autorally/autorally_util/roscoreAutostart.sh
 ```
 
 ## 5. Setup Compute Box Data Drive
-![alt text][note]  This step is only needed for AutoRally compute boxes.
+![alt text][note]  This step is only needed for AutoRally compute boxes if multiple drives are installed.
 
 1. Use gparted to create a new MSDOS partition table on the drive with a single, primary ext4 partition.
 2. Add an entry to `/etc/fstab` to tell the OS to mount the data drive to `/media/data` when the machine starts, by running this command:
@@ -132,7 +132,7 @@ Run the following command to change the power button's behavior to shutdown the 
 
 ![alt text][note]  This step is only needed for AutoRally compute boxes.
 
-### Install nct6775 driver
+### Install nct6775 driver for the Noctua CPU fan
 Clone or download the latest version of the nct6775 driver from groeck's GitHub account.
 
 `git clone https://github.com/groeck/nct6775.git ~/nct6675`
@@ -157,13 +157,13 @@ Scan system for sensors, answer yes to all questions
 If you run the `sensors` command, you should see an entry for coretemp-isa-#### and an entry for nxt6791-isa-####
 
 ### Setup iwconfig permissions
-`iwconfig` only shows link quality measures to the root user. In order for our software to get this information, we must allow `sudo iwconfig` to be run without requiring the sudoers password. To do this, add the following line to /etc/sudoers through the `sudo visudo` editor.
+`iwconfig` only shows link quality measures to the root user. In order for our software to get this information automatically, we must allow `sudo iwconfig` to be run without requiring the sudoers password. To do this, add the following line to /etc/sudoers through the `sudo visudo` editor.
 
 `<username> ALL=(root) NOPASSWD: /sbin/iwconfig`
 
 ## 8. Install M4api
 
-![alt text][note]  This step is only needed for AutoRally compute boxes.
+![alt text][note]  This step is only needed for AutoRally compute boxes with the Mini-Box M4-ATX power supply.
 
 To setup access to the M4-ATX powersupply, you'll need to install the M4API from mini-box.com
 
@@ -182,12 +182,13 @@ To setup access to the M4-ATX powersupply, you'll need to install the M4API from
 
         muri ALL=(root) NOPASSWD: /usr/bin/m4ctl
 
-![alt text][note]  It is suspected, though not thoroughly confirmed, that m4api will work with the ASUS Z87I-Deluxe motherboards _ONLY_ when plugged into the lowest port of the 4-port USB-3.0 tower. See highlight in the image below.
+![alt text][note]  It is suspected, though not thoroughly verified, that m4api will work with the ASUS Z87I-Deluxe motherboards _ONLY_ when plugged into the lowest port of the 4-port USB-3.0 tower. See highlight in the image below.
 
 ![](m4api-usb.JPG)
 
 
-## 9. Setup Camera
+## 9. Setup Cameras
+![alt text][note]  This step is for AutoRally compute boxes with Point Grey cameras.
 
 #### Install FlyCapture
 Install FlyCapture's dependencies with the following command:
@@ -375,15 +376,16 @@ $JMODE,GPSONLY,NO
 $JSAVE
 ```
 
-## 12. Setup Chassis Arduino
+## 12. Configure Chassis Arduino
 Connect the USB cable from the chassis electronics box to your computer
 
 Using the Arduino IDE:
 
+- Refer to the [Getting Started with the Arduino Due]{https://www.arduino.cc/en/Guide/ArduinoDue} to install the Sam boards core in the Arduino IDE.
 - Select the Due board and the appropriate port.
 - Compile and upload the file `autorallt_core/src/autorally_chassis/autorally_chassis/autorally_chassis.ino` to the chassis
 
-## 13. Setup Compute Box Arduino
+## 13. Configure Compute Box Arduino
 Using the Arduino IDE:
 
 - Select the Micro board and the appropriate port.
@@ -391,7 +393,7 @@ Using the Arduino IDE:
 
 
 
-## 14. Setup RunStop Arduino
+## 14. Configure RunStop Arduino
 Connect the Arduino in the runtop box to your computer
 
 Using the Arduino IDE:
@@ -400,8 +402,8 @@ Using the Arduino IDE:
 - Compile and upload the file `autorallt_core/src/RunStop/RunStop/RunStop.ino` to the runstop Arduino
 
 
-## 15. GPU Configuration
-![alt text][note]  This step is only needed for AutoRally compute boxes.
+## 15. Configure GPU
+![alt text][note]  This step is only needed for AutoRally compute boxes with an Nvidia GPU.
 
 Install the NVIDIA driver
 ```
@@ -442,6 +444,6 @@ Finally, reboot the compute box.
 
 ## 16. Configure Platform-Agnostic Launch System
 
-Follow the instructions [here](Platform Agnostic Launch System) to configure the Platform-Agnostic Launch System.
+Follow the instructions [here](Platform Agnostic Launch System) to configure the Platform-Agnostic Launch System using the serial number of the devices plugged into the compute box that were recorded during the compute box build.
 
 
