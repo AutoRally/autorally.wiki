@@ -10,7 +10,7 @@ When preparing an AutoRally platform, there is some configuration that must be d
 
 ## Contents
 1. [Install Tools](#1-install-tools)
-2. [Configure IP addresses and hosts/ssh](#2-configure-ip-address-and-hosts/ssh)
+2. [Configure IP addresses and hosts/ssh](#2-configure-ip-address,-hosts,-and-ssh)
 3. [Clock synchronization setup (chrony)](#3-clock-synchronization-setup-chrony)
 4. [Set roscore to auto start](#4-set-roscore-to-auto-start)
 5. [Setup Compute Box Data Drive](#5-setup-compute-box-data-drive)
@@ -32,7 +32,7 @@ Install tools and software needed:
 
 ```sudo apt-get install arduino chrony gpsd-clients cutecom coriander lm-sensors acpi```
 
-## 2. Configure IP addresses and hosts/ssh
+## 2. Configure IP addresses, hosts, and ssh
 For the ROS distributed launch system to work, your compute boxes and OCS laptops will need to have static IP addresses assigned and be on the same network. We suggest assigning in the 192.168.XXX.XXX range, but this is not a requirement.
 
 Once you have static IP addresses assigned, follow these steps to enable ROS to SSH between your devices without requiring login credentials.
