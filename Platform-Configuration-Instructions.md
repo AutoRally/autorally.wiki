@@ -10,7 +10,7 @@ When preparing an AutoRally platform, there is some configuration that must be d
 
 ## Contents
 1. [Install Tools](#1-install-tools)
-2. [Configure IP addresses and hosts/ssh](#2-configure-ip-address-and-hostsssh)
+2. [Configure IP addresses and hosts/ssh](#2-configure-ip-address-and-hosts/ssh)
 3. [Clock synchronization setup (chrony)](#3-clock-synchronization-setup-chrony)
 4. [Set roscore to auto start](#4-set-roscore-to-auto-start)
 5. [Setup Compute Box Data Drive](#5-setup-compute-box-data-drive)
