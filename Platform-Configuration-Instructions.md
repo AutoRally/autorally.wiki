@@ -45,20 +45,20 @@ Once you have static IP addresses assigned, follow these steps to enable ROS to 
    ```ssh-keygen -t rsa -C "<your_email@example.com>"```
 3. If you are setting up an AutoRally compute box, do the following for each OCS laptop
    1. SSH into the OCS laptop:
-      
+
       ```ssh <remote username>@<remote hostname>```
    2. Copy your key to that OCS laptop:
-   
+
       ```ssh-copy-id <your username>@<your hostname>```
    3. SSH back into your compute box (from the OCS laptop, via the SSH connection you already have open):
-   
+
       ```ssh <your username>@<your hostname>```
    4. Copy the OCS laptop's key to your compute box:
-   
+
       ```ssh-copy-id <remote username>@<remote hostname>```
 
 ## 3. Clock synchronization setup (chrony)
-We use chrony to synchronize the clocks on all computers within a distributed ROS system. The robot acts as an NTP server, and all external machines synchronize their clocks to the robot's. The compute box on the robot synchronizes its clock to the reported GPS time coupled with the GPSs PPS signal using chrony and gpsd. GPS satellites are is a stratum 0 clock, so the chrony server on the robot is configured as a stratum 1 clock.
+We use chrony to synchronize the clocks on all computers within a distributed ROS system. The robot acts as an NTP server, and all external machines synchronize their clocks to the robot's. The compute box on the robot synchronizes its clock to the reported GPS time coupled with the GPSs PPS signal using chrony and gpsd. GPS satellites are a stratum 0 clock, so the chrony server on the robot is configured as a stratum 1 clock.
 
 [Chrony](http://chrony.tuxfamily.org) should already be installed.
 
@@ -115,7 +115,7 @@ Command: gnome-terminal --tab-with-profile roscore -x (path to catkin workspace)
 2. Add an entry to `/etc/fstab` to tell the OS to mount the data drive to `/media/data` when the machine starts, by running this command:
 
    ```sudo echo "[partition path]    /media/data   ext4    defaults     0        2" >> /etc/fstab```
-   
+
 3. Give your user access to the data drive by running this command:
 
    ```sudo chown -R <username>:<username> /media/data```
@@ -135,7 +135,7 @@ Run the following command to change the power button's behavior to shutdown the 
 ### Install nct6775 driver for the Noctua CPU fan
 Clone or download the latest version of the nct6775 driver from groeck's GitHub account.
 
-`git clone https://github.com/groeck/nct6775.git ~/nct6675`
+`git clone https://github.com/groeck/nct6775.git ~/nct6775`
 
 Build and install this driver.
 
@@ -180,7 +180,7 @@ To setup access to the M4-ATX powersupply, you'll need to install the M4API from
         sudo make install
 6. Add the following line to the end of the sudoers file by running `sudo visudo`
 
-        muri ALL=(root) NOPASSWD: /usr/bin/m4ctl
+        <username> ALL=(root) NOPASSWD: /usr/bin/m4ctl
 
 ![alt text][note]  It is suspected, though not thoroughly verified, that m4api will work with the ASUS Z87I-Deluxe motherboards _ONLY_ when plugged into the lowest port of the 4-port USB-3.0 tower. See highlight in the image below.
 
@@ -206,7 +206,7 @@ You should now be able to connect a PointGrey camera into the machine and view i
 #### Build and install dc1394 drivers
 While libdc1394 was automatically installed by ROS, the available binaries do not work with the USB3 Flea3 cameras. Thus, we need to reinstall from source.
 
-1. First, [download](http://sourceforge.net/projects/libdc1394/files/) the latest libdc1394 driver (2.2.4 as of this writing). Extract the folder to somewhere where you can work with the files. 
+1. First, [download](http://sourceforge.net/projects/libdc1394/files/) the latest libdc1394 driver (2.2.4 as of this writing). Extract the folder to somewhere where you can work with the files.
 2. In `/dc1394/usb/capture.c`, edit the method `usb_capture_setup`. Find the call to `libusb_fill_bulk_transfer`. Replace the fifth parameter with `f->frame.image_bytes`.
 3. In the libdc1394 folder, run `./configure` followed by `make && sudo make install && sudo ldconfig`
 
@@ -222,12 +222,12 @@ To set the maximum usbfs memory limit permanently:
 1. Open the /etc/default/grub file in any text editor. Find and replace:
 
    ```GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"```
-   
+
    with this:
-   
+
    ```GRUB_CMDLINE_LINUX_DEFAULT="quiet splash usbcore.usbfs_memory_mb=1000"```
 2. Update grub with these settings:
-   
+
    ```sudo update-grub```
 3. Reboot and test a USB 3.0 camera.
 
@@ -241,12 +241,12 @@ Coriander will show us the GUID, no need for guid.out
 2. If a launch file does not exist, create a new launch file in vision/launch. This launch file should reference the .yaml file where the camera GUID is referenced.
 3. Take ownership of the USB bus by running `sudo chmod -R 777 /dev/bus/usb/`. Later, we will tell the computer to run this automatically on startup.
 4. The camera should be working now. To test it, you can run `coriander`.
- 
+
 Troubleshooting:
 
 ERROR: Cannot get device config ROM. Resolution: Make sure you have changed the /dev/usb permissions. You can verify this by running lsusb. This will output information on all the USB devices, including a string similar to "BUS 00X DEVICE 00Y". Run ls -l /dev/bus/00X/00Y. If the permissions are not crwxrwxrwx, ROS cannot use the camera
 detect
-ERROR: Checkered/flickering/incomplete images. RESOLUTION: If your images are corrupted, check that you 
+ERROR: Checkered/flickering/incomplete images. RESOLUTION: If your images are corrupted, check that you
 made the patch from step 3. This patch adjusts the size of the data buffer and, if not performed, can cause problems such as buffer overflow which contribute to corrupted images.
 
 #### Setup automatic permissions
@@ -359,8 +359,8 @@ $JASC,GPGGA,1
 $JASC,GPGLL,1
 $JASC,GPGSA,1
 $JASC,GPGST,1  
-$JASC,GPVTG,1 
-$JASC,GPZDA,1 
+$JASC,GPVTG,1
+$JASC,GPZDA,1
 $JSAVE
 ```
 
@@ -445,5 +445,3 @@ Finally, reboot the compute box.
 ## 16. Configure Platform-Agnostic Launch System
 
 Follow the instructions [here](Platform Agnostic Launch System) to configure the Platform-Agnostic Launch System using the serial number of the devices plugged into the compute box that were recorded during the compute box build.
-
-
