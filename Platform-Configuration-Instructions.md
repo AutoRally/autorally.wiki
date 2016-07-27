@@ -273,7 +273,7 @@ Cmnd_Alias ARCAMSET = /bin/chmod -R 777 /dev/bus/usb/
 
    **Xbee Coordinator settings** (sits on same machine as run stop box)
    * NI (Node Identifier) - XBEECOORDINATOR1
-   * NO (Node Discovery Options) - 5
+   * NO (Node Discovery Options) - 0
    * DD (Device Type Identifier) - 70000
    * BD (Baud Rate) - 230400 \[8\]
    * AP (Api Enable) - API Without Escapes \[1\]
