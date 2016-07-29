@@ -13,7 +13,7 @@ The `autorally_chassis` nodelet allows any program to control any actuator by fo
 
 ![alt text][note] You must choose a string name to refer to your controller. The easiest choice is the node name, but it really doesn't matter as long as it is unique. This string will be referred to as `YOUR_SERVO_COMMANDER` for the rest of the tutorial.
 
-![alt text][note] The maximum control rate for all of the actuators is 50 hz, limited by the PWM period that the actuators accept. There is no torque or position control available through the `autorally_chassis` for the same reason. If you send control commands faster than the maximum control rate, the most recent message received during the previous time window will be used, and all others will be ignored.
+![alt text][note] The maximum meaningful control rate for all of the actuators is 50 hz, limited by the PWM period that the actuators accept. There is no torque or position control available through the `autorally_chassis` for the same reason. If you send control commands faster than the maximum control rate, the most recent message received during the previous time window will be used, and all others will be ignored.
 
 ## ChassiCommand Message Details
 
