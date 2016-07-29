@@ -43,8 +43,8 @@ The autorally_chassis will only accept the [`autorally_msgs/chassisCommand`](htt
 * Add `YOUR_SERVO_COMMANDER` with a unique priority number to your copy of [`autorally/autorally_util/config/servoCommandPrioritites.yaml`](https://github.com/AutoRally/autorally/blob/master/autorally_util/config/servoCommandPriorities.yaml). Valid priority values are unique, positive integers. Lower values have higher priority and 0 has the highest priority. Priority values do not have to be sequential.
 * Configure your controller to publish an `autorally_msgs/chassisCommand` message to the topic `/YOUR_SERVO_COMMANDER/chassisCommand` at a rate between 10Hz-50Hz with your desired actuator values and configured header
 * If you do not want to control an actuator, set it's respective command value in the chassisCommand message to something outside the valid range (-5 is a good choice)
-* With the autorally_chassis (started as part of autorally.launch) and your controller are running, verify that autorally_chassis is subscribed to your chassisCommand topic using `rqt_graph`.
-* RunstopMotionEnabled reported in the `/chassisState` topic by autorally_chassis and displayed in the OCS must be 1 to enable throttle control. The runstopMotionEnabled in `/chassisState` an _or_ of all valid runstop messages received.
+* With the `autorally_chassis` (started as part of autorally.launch) or `autorally_controller` (started as part of the simulation) and your controller running, verify the chassis interface is subscribed to your chassisCommand topic using `rqt_graph`.
+* runstopMotionEnabled in the `/chassisState` topic by autorally_chassis and displayed in the OCS must be 1 to enable autonomous throttle control. The runstopMotionEnabled in `/chassisState` is an _or_ of all valid runstop messages received. The OCS and joystick nodes both publish runstop messages.
 
 ## Tips
 * A simple example node that publishes a chassisCommand message is the [autorally_control joystick node](https://github.com/AutoRally/autorally/blob/master/autorally_control/src/joystick/JoystickControl.cpp).
