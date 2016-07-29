@@ -15,7 +15,7 @@ The `autorally_chassis` nodelet allows any program to control any actuator by fo
 
 ![alt text][note] The maximum meaningful control rate for all of the actuators is 50 hz, limited by the PWM period that the actuators accept. There is no torque or position control available through the `autorally_chassis` for the same reason. If you send control commands faster than the maximum control rate, the most recent message received during the previous time window will be used, and all others will be ignored.
 
-## ChassiCommand Message Details
+## ChassisCommand Message Details
 
 The autorally_chassis will only accept the [`autorally_msgs/chassisCommand`](https://github.com/AutoRally/autorally/blob/master/autorally_msgs/msg/chassisCommand.msg) message that satisfies the following format:
 
