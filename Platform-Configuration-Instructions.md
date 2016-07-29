@@ -382,6 +382,7 @@ Connect the USB cable from the chassis electronics box to your computer
 Using the Arduino IDE:
 
 - Refer to the [Getting Started with the Arduino Due]{https://www.arduino.cc/en/Guide/ArduinoDue} to install the Sam boards core in the Arduino IDE.
+- Install the [tc_lib library](https://github.com/antodom/tc_lib) in the Arduino IDE libraries folder
 - Select the Due board and the appropriate port.
 - Compile and upload the file `autorallt_core/src/autorally_chassis/autorally_chassis/autorally_chassis.ino` to the chassis
 
