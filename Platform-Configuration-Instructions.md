@@ -384,13 +384,13 @@ Using the Arduino IDE:
 - Refer to the [Getting Started with the Arduino Due]{https://www.arduino.cc/en/Guide/ArduinoDue} to install the Sam boards core in the Arduino IDE.
 - Install the [tc_lib library](https://github.com/antodom/tc_lib) in the Arduino IDE libraries folder
 - Select the Due board and the appropriate port.
-- Compile and upload the file `autorallt_core/src/autorally_chassis/autorally_chassis/autorally_chassis.ino` to the chassis
+- Compile and upload the file `autorally_core/src/autorally_chassis/autorally_chassis/autorally_chassis.ino` to the chassis
 
 ## 13. Configure Compute Box Arduino
 Using the Arduino IDE:
 
 - Select the Micro board and the appropriate port.
-- Compile and upload the file `autorallt_core/src/cameraTrigger/cameraTrigger.ino` to the chassis
+- Compile and upload the file `autorally_core/src/camera_trigger/camera_trigger.ino` to the chassis
 
 
 
@@ -400,7 +400,7 @@ Connect the Arduino in the runtop box to your computer
 Using the Arduino IDE:
 
 - Select the Uno board and the appropriate port.
-- Compile and upload the file `autorallt_core/src/RunStop/RunStop/RunStop.ino` to the runstop Arduino
+- Compile and upload the file `autorally_core/src/RunStop/RunStop/RunStop.ino` to the runstop Arduino
 
 
 ## 15. Configure GPU
