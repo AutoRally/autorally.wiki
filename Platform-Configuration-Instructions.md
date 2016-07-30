@@ -390,7 +390,7 @@ Using the Arduino IDE:
 Using the Arduino IDE:
 
 - Select the Micro board and the appropriate port.
-- Compile and upload the file `autorally_core/src/camera_trigger/camera_trigger.ino` to the chassis
+- Compile and upload the file `autorally_core/src/camera_trigger/camera_trigger/camera_trigger.ino` to the chassis
 
 
 
