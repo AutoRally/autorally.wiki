@@ -381,7 +381,7 @@ Connect the USB cable from the chassis electronics box to your computer
 
 Using the Arduino IDE:
 
-- Refer to the [Getting Started with the Arduino Due]{https://www.arduino.cc/en/Guide/ArduinoDue} to install the Sam boards core in the Arduino IDE.
+- Refer to the [Getting Started with the Arduino Due](https://www.arduino.cc/en/Guide/ArduinoDue) to install the Sam boards core in the Arduino IDE.
 - Install the [tc_lib library](https://github.com/antodom/tc_lib) in the Arduino IDE libraries folder
 - Select the Due board and the appropriate port.
 - Compile and upload the file `autorally_core/src/autorally_chassis/autorally_chassis/autorally_chassis.ino` to the chassis
@@ -390,12 +390,12 @@ Using the Arduino IDE:
 Using the Arduino IDE:
 
 - Select the Micro board and the appropriate port.
-- Compile and upload the file `autorally_core/src/camera_trigger/camera_trigger/camera_trigger.ino` to the chassis
+- Compile and upload the file `autorally_core/src/camera_trigger/camera_trigger/camera_trigger.ino` to the Micro.
 
 
 
 ## 14. Configure RunStop Arduino
-Connect the Arduino in the runtop box to your computer
+Connect the Arduino in the runstop box to your computer
 
 Using the Arduino IDE:
 
