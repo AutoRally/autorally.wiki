@@ -15,6 +15,7 @@ Conceptually, this combination is similar to a Kalman filter in an INS.  The IMU
 In simulation, you must change the following parameters in the launch file to the values given:
 - `InvertY = false`
 - `InvertZ = false`
+
 and set a parameter on the parameter server:
 
     rosparam set /gps_imu/FixedInitialPose true
