@@ -19,7 +19,7 @@ and set a parameter on the parameter server:
 
     rosparam set /gps_imu/FixedInitialPose true
 
-**Launch the `stateEstimator`** while the platform is stationary at your track origin with the following command:
+**Launch the `stateEstimator` while the platform is stationary at your track origin with the following command:**
 
     roslaunch autorally_core stateEstimator.launch
 
