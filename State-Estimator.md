@@ -12,6 +12,12 @@ Conceptually, this combination is similar to a Kalman filter in an INS.  The IMU
 
 ![alt text][note] The state estimator requires the GPS and IMU messages to be correctly timestamped with respect to the system clock. The timesync procedure for the physical AutoRally platform can be found in the [AutoRally Operating Procedures](https://github.com/AutoRally/autorally_platform_instructions) document. Before starting the state estimator on a physical platform verify proper timesync by inspecting timing information in ChronyStatus, IMU, and GPS diagnostic messages using the OCS. In general, the messages should be green if the synchronization is working correctly. If timesync is not working correctly, refer to the Operating Procedures for further debugging information.
 
+In simulation, you must change the following parameters in the launch file to the values given:
+- `InvertY = false`
+- `InvertZ = false`
+
+and set a parameter on the parameter serverm: `rosparam set /gps_imu/FixedInitialPose true`
+
 Launch the `stateEstimator` while the platform is stationary at your track origin with the following command:
 
     roslaunch autorally_core stateEstimator.launch
