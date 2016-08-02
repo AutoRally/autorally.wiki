@@ -422,7 +422,7 @@ sudo apt-get install cuda
 Add the path to the `~/.bashrc` file
 ```
 export CUDA_HOME=/usr/local/cuda-6.5 
-export LD_LIBRARY_PATH=${CUDA_HOME}/lib64 
+export LD_LIBRARY_PATH=${CUDA_HOME}/lib64:$LD_LIBRARY_PATH
  
 PATH=${CUDA_HOME}/bin:${PATH} 
 export PATH
