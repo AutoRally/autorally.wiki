@@ -30,7 +30,7 @@ When preparing an AutoRally platform, there is some configuration that must be d
 ## 1. Install Tools
 Install tools and software needed:
 
-```sudo apt-get install arduino chrony gpsd-clients cutecom coriander lm-sensors acpi```
+```sudo apt-get install arduino chrony gpsd-clients cutecom lm-sensors acpi```
 
 ## 2. Configure IP addresses and ssh permissions
 For the ROS distributed launch system to work, your compute boxes and OCS laptops will need to have static IP addresses assigned and be on the same network. We suggest assigning in the 192.168.XXX.XXX range, but this is not a requirement.
@@ -203,13 +203,6 @@ sudo apt-get install libglademm-2.4-1c2a libgtkmm-2.4-1c2a libatkmm-1.6-dev libc
 
 You should now be able to connect a PointGrey camera into the machine and view it by running `flycap`.
 
-#### Build and install dc1394 drivers
-While libdc1394 was automatically installed by ROS, the available binaries do not work with the USB3 Flea3 cameras. Thus, we need to reinstall from source.
-
-1. First, [download](http://sourceforge.net/projects/libdc1394/files/) the latest libdc1394 driver (2.2.4 as of this writing). Extract the folder to somewhere where you can work with the files.
-2. In `/dc1394/usb/capture.c`, edit the method `usb_capture_setup`. Find the call to `libusb_fill_bulk_transfer`. Replace the fifth parameter with `f->frame.image_bytes`.
-3. In the libdc1394 folder, run `./configure` followed by `make && sudo make install && sudo ldconfig`
-
 #### Expand allowable USB packet size
 _From PointGrey's Technical Application Note, [Using Linux with USB 3.0](https://www.ptgrey.com/tan/10685)_
 
@@ -229,25 +222,7 @@ To set the maximum usbfs memory limit permanently:
 2. Update grub with these settings:
 
    ```sudo update-grub```
-3. Reboot and test a USB 3.0 camera.
-
-#### Add GUIDs to launch system
-
-**TODO**
-
-Coriander will show us the GUID, no need for guid.out
-
-1. In our auto_rally_sandbox folder, find and run sudo ./guid.out. This will print the GUIDs of any currently connected cameras. Copy this GUID and place it in the appropriate .yaml file under camera_name: .
-2. If a launch file does not exist, create a new launch file in vision/launch. This launch file should reference the .yaml file where the camera GUID is referenced.
-3. Take ownership of the USB bus by running `sudo chmod -R 777 /dev/bus/usb/`. Later, we will tell the computer to run this automatically on startup.
-4. The camera should be working now. To test it, you can run `coriander`.
-
-Troubleshooting:
-
-ERROR: Cannot get device config ROM. Resolution: Make sure you have changed the /dev/usb permissions. You can verify this by running lsusb. This will output information on all the USB devices, including a string similar to "BUS 00X DEVICE 00Y". Run ls -l /dev/bus/00X/00Y. If the permissions are not crwxrwxrwx, ROS cannot use the camera
-detect
-ERROR: Checkered/flickering/incomplete images. RESOLUTION: If your images are corrupted, check that you
-made the patch from step 3. This patch adjusts the size of the data buffer and, if not performed, can cause problems such as buffer overflow which contribute to corrupted images.
+3. Reboot and test a USB 3.0 camera using flycapture.
 
 #### Setup automatic permissions
 * Open the sudoers editor with `sudo visudo`. Add the following lines to the end of the file.
