@@ -222,7 +222,7 @@ To set the maximum usbfs memory limit permanently:
 2. Update grub with these settings:
 
    ```sudo update-grub```
-3. Reboot and test a USB 3.0 camera using flycapture.
+3. Reboot and test a USB 3.0 camera using FlyCapture.
 
 #### Setup automatic permissions
 * Open the sudoers editor with `sudo visudo`. Add the following lines to the end of the file.
