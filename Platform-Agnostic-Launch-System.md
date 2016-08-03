@@ -46,14 +46,6 @@ USEC_INITIALIZED=4904433
 
 Here I can see device information such as vendor, product, and serial number. Most devices in the udev rules template only need you to fill in the serial number, listed in these results as `ID_SERIAL_SHORT`.
 
-**Cameras**
-
-The PointGrey Flea3 USB3 Cameras have an additional identifier called the _GUID_. The camera's serial number is actually a combination of this GUID and other information. While udev will only key off of the camera's serial number, most of ROS and the AutoRally system use the GUID to uniquely identify cameras. For this reason, you will need to enter the GUIDs of your cameras in a few places during this configuration process, including this udev rules template.
-
-The easiest way to find the GUID of your camera is to use `coriander`. Running `sudo coriander` while a camera is connected to your computer should launch a GUI application for controlling the cameras. In this window, you will see information about the camera, including its GUID. For this project, you will only need the 14 characters starting with a lower-case 'b', without any non-alphanumeric characters. For example, in the highlighted screenshot below, the shown GUID is `0x00b09d-0100d70a0a`, which for this project should be recorded as `b09d0100d70a0a`.
-
-![alt text](coriander.png "Coriander screenshot")
-
 ### 2. Environment Variables
 
 When launching the platform, you will source a setup script which will setup the necessary environment variables used by AutoRally. These setup scripts all rely on the `setupEnvVariables.sh` script found in `autorally/autorally_util`.
@@ -63,28 +55,24 @@ The primary purpose of this script is to identify which chassis the compute box 
 * Chassis Identifiers
    Each chassis has an Arduino Due mounted inside of the electronics box. Each Arduino Due has a unique serial number, so we can use this number to identify which chassis the compute box is mounted to.
    
-   In line _29_, replace `ARDUINO_DUE_SERIAL_NUMBER` with the serial number of your Arduino Due. (Refer to [1. Udev Rules](#1-udev-rules) for instructions on how to find this serial number.)
+   In line _38_, replace `ARDUINO_DUE_SERIAL_NUMBER` with the serial number of your Arduino Due. (Refer to [1. Udev Rules](#1-udev-rules) for instructions on how to find this serial number.)
    
-   In line _31_, replace `CHASSIS_NAME` with a unique string identifier. (For example, we use "alpha" and "beta" to distinguish our two chassis.)
+   In line _40_, replace `CHASSIS_NAME` with a unique string identifier. (For example, we use "alpha" and "beta" to distinguish our two chassis.)
    
-   If you have a second chassis, uncomment lines _32_ through _34_ and insert the serial number and identifier for the second chassis.
+   If you have a second chassis, uncomment lines _41_ through _43_ and insert the serial number and identifier for the second chassis.
    
-   If you have more than two chassis, simply duplicate lines _32_ through _34_ for each additional chassis.
+   If you have more than two chassis, simply duplicate lines _41_ through _43_ for each additional chassis.
    
 * Camera Identifiers
-   In [1. Udev Rules](#1-udev-rules), you used udev rules to match a camera serial number to its GUID. In this step, we need to tell the system which cameras are mounted on the left side of the platform, and which cameras are on the right side.
-   
-   In line _44_, replace `GUID` in `arCamera_GUID` with the GUID of the right camera.
-   
-   In line _46_, replace `GUID` with the GUID of the right camera.
-   
-   If you have multiple compute boxes, or spare right cameras, uncomment lines _47_ through _49_ and fill in the GUID for the other camera. Similar to the chassis identifiers, duplicate and complete lines _47_ through _49_ for each additional camera.
-   
-   In line _56_, replace `GUID` in `arCamera_GUID` with the GUID of the left camera.
-   
-   In line _58_, replace `GUID` with the GUID of the left camera.
-   
-   Again, if you have multiple compute boxes or spare left cameras, uncomment and duplicate lines _59_ through _61_ for each additional camera.
+   The ROS PointGrey Camera Driver identifies cameras by their serial number, so our launch system needs to know which cameras are connected and whether or not each camera is mounted on the left or right side of the car. We have simplified this process to two arrays in the script.
+
+   In line _53_, populate the array of serial numbers with the serial numbers for all cameras which are mounted on the right side of a platform. For example, a populated array might look like the following:
+
+   ```
+   rightSerials=("14092823" "15290005" "14092828")
+   ```
+
+   In line _54_, populate the array of serial numbers with the serial numbers for all cameras which are mounted on the left side of a platform.
 
 ### 3. Setup Scripts
 
