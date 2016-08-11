@@ -32,7 +32,11 @@ When preparing an AutoRally platform, there is some configuration that must be d
 ## 1. Install Tools
 Install tools and software needed:
 
-```sudo apt-get install arduino chrony gpsd-clients cutecom lm-sensors acpi```
+    sudo apt-get install arduino chrony gpsd-clients cutecom lm-sensors acpi
+
+Clone the IMU software into the same catkin workspace as the AutoRally repository (if you are using the Micrstrain IMU):
+
+    git clone https://github.com/AutoRally/imu_3dm_gx4.git
 
 ## 2. Configure IP addresses and ssh permissions
 For the ROS distributed launch system to work, your compute boxes and OCS laptops will need to have static IP addresses assigned and be on the same network. We suggest assigning in the 192.168.XXX.XXX range, but this is not a requirement.
