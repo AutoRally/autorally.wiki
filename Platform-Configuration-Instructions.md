@@ -1,6 +1,6 @@
 [note]: note_icon.png "Note"
 
-![alt text][note]  This document is a work-in-progress, so there are likely typos and sections that aren't very lcear. If you have any questions, or something doesn't make sense, or if you have a suggestion, please open an issue or shoot us an email.
+![alt text][note]  This document is a work-in-progress, so there are likely typos and sections that aren't very clear. If you have any questions, or something doesn't make sense, or if you have a suggestion, please open an issue or shoot us an email.
 
 ## Introduction
 
@@ -15,17 +15,19 @@ When preparing an AutoRally platform, there is some configuration that must be d
 4. [Set roscore to auto start](#4-set-roscore-to-auto-start)
 5. [Setup Compute Box Data Drive](#5-setup-compute-box-data-drive)
 6. [Change Power Button Behavior](#6-change-power-button-behavior)
-7. [Setup on-board sensors](#7-setup-on-board-sensors)
-8. [Install M4api](#8-install-m4api)
-9. [Setup Cameras](#9-setup-cameras)
-10. [Configure XBees](#10-configure-xbees)
-11. [Configure GPS](#11-configure-gps)
-12. [Configure Chassis Arduino](#12-configure-chassis-arduino)
-13. [Configure Compute Box Arduino](#13-configure-compute-box-arduino)
-14. [Configure RunStop Arduino](#14-configure-runstop-arduino)
-15. [Configure GPU](#15-configure-gpu)
-16. [Configure Platform-Agnostic Launch System](#16-configure-platform-agnostic-launch-system)
-
+7. [Disable Login and Lock Screen Password Prompts](#7-disable-login-and-lockscreen-password-prompts)
+8. [Setup on-board sensors](#8-setup-on-board-sensors)
+9. [Install M4api](#9-install-m4api)
+10. [Setup Cameras](#10-setup-cameras)
+11. [Configure XBees](#11-configure-xbees)
+12. [Configure GPS](#12-configure-gps)
+13. [Configure Chassis Arduino](#13-configure-chassis-arduino)
+14. [Configure Compute Box Arduino](#14-configure-compute-box-arduino)
+15. [Configure RunStop Arduino](#15-configure-runstop-arduino)
+16. [Configure GPU](#16-configure-gpu)
+17. [Configure Platform-Agnostic Launch System](#17-configure-platform-agnostic-launch-system)
+18. [Verification](#18-verification)
+19. [Troubleshooting](#19-troubleshooting)
 
 ## 1. Install Tools
 Install tools and software needed:
@@ -128,7 +130,21 @@ Run the following command to change the power button's behavior to shutdown the 
 
 `gsettings set org.gnome.settings-daemon.plugins.power button-power shutdown`
 
-## 7. Setup on-board sensors
+## 7. Disable Login and Lock Screen Password Prompts
+### Enable automatic login.
+
+1. Open System Settings
+2. Click the User Accounts button
+3. Click the Unlock button and enter your password when requested.
+4. Turn ON automatic login
+
+### Disable lock screen password prompt.
+1. Open System Settings
+2. Click the Brightness and Lock button
+3. Turn Lock off
+4. Uncheck "Require my password when waking from suspend."
+
+## 8. Setup on-board sensors
 
 ![alt text][note]  This step is only needed for AutoRally compute boxes.
 
@@ -161,7 +177,7 @@ If you run the `sensors` command, you should see an entry for coretemp-isa-#### 
 
 `<username> ALL=(root) NOPASSWD: /sbin/iwconfig`
 
-## 8. Install M4api
+## 9. Install M4api
 
 ![alt text][note]  This step is only needed for AutoRally compute boxes with the Mini-Box M4-ATX power supply.
 
@@ -187,7 +203,7 @@ To setup access to the M4-ATX powersupply, you'll need to install the M4API from
 ![](m4api-usb.JPG)
 
 
-## 9. Setup Cameras
+## 10. Setup Cameras
 ![alt text][note]  This step is for AutoRally compute boxes with Point Grey cameras.
 
 #### Install FlyCapture
@@ -239,7 +255,7 @@ Cmnd_Alias ARCAMSET = /bin/chmod -R 777 /dev/bus/usb/
 ```
 * Click "Save" and close Startup Applications Preferences. You are done. Permissions will now be set when you log in.
 
-## 10. Configure XBees
+## 11. Configure XBees
 1. Download and install [XCTU](http://www.digi.com/products/wireless-wired-embedded-solutions/zigbee-rf-modules/xctu) (This is a Windows tool.)
 
 2. Connect each XBee to the computer and open the XBee's settings in XCTU.
@@ -261,7 +277,7 @@ Cmnd_Alias ARCAMSET = /bin/chmod -R 777 /dev/bus/usb/
 
    ![alt text][note]  Each XBee needs to have a unique Node Identifier (NI) (ie. XBEECOORDINATOR1, XBEECOORDINATOR2, XBEEPLATFORM1, XBEEPLATFORM2, etc...)
 
-## 11. Configure GPS
+## 12. Configure GPS
 Configuration instructions for the hemisphere Hemisphere R320 base station and Eclipse P303 rover.
 
 ### RTK Base Station
@@ -386,7 +402,7 @@ $>JSHOW,THISPORT,PORTB
 $>JSHOW,MODES,BASE,GLOFIX,SURETRACK
 ```
 
-## 12. Configure Chassis Arduino
+## 13. Configure Chassis Arduino
 Connect the USB cable from the chassis electronics box to your computer
 
 Using the Arduino IDE:
@@ -396,7 +412,7 @@ Using the Arduino IDE:
 - Select the Due board and the appropriate port.
 - Compile and upload the file `autorally_core/src/autorally_chassis/autorally_chassis/autorally_chassis.ino` to the chassis
 
-## 13. Configure Compute Box Arduino
+## 14. Configure Compute Box Arduino
 Using the Arduino IDE:
 
 - Select the Micro board and the appropriate port.
@@ -404,7 +420,7 @@ Using the Arduino IDE:
 
 
 
-## 14. Configure RunStop Arduino
+## 15. Configure RunStop Arduino
 Connect the Arduino in the runstop box to your computer
 
 Using the Arduino IDE:
@@ -413,7 +429,7 @@ Using the Arduino IDE:
 - Compile and upload the file `autorally_core/src/RunStop/RunStop/RunStop.ino` to the runstop Arduino
 
 
-## 15. Configure GPU
+## 16. Configure GPU
 ![alt text][note]  This step is only needed for AutoRally compute boxes with an Nvidia GPU.
 
 Install the NVIDIA driver
@@ -453,6 +469,66 @@ sudo apt-get install unity
 Finally, reboot the compute box.
 
 
-## 16. Configure Platform-Agnostic Launch System
+## 17. Configure Platform-Agnostic Launch System
 
 Follow the instructions [here](Platform Agnostic Launch System) to configure the Platform-Agnostic Launch System using the serial number of the devices plugged into the compute box that were recorded during the compute box build.
+
+
+## 18. Verification
+
+### Cameras
+
+The alias `Local` was configured in [17. Configure Platform-Agnostic Launch System](#17-configure-platform-agnostic-launch-system).  Type `Local` and verify that the cameras are connected and that the left and right cameras are correctly detected.
+You should see the messages
+
+```
+AR_RIGHTCAM_CONNECTED=true
+AR_LEFTCAM_CONNECTED=true
+```
+
+You should also see the expected serial numbers for the left and right cameras.  If these are incorrect or any of the expected messages are not shown, verify that Step [10. Setup Cameras](#10-setup-cameras) and Step [17. Configure Platform-Agnostic Launch System](#17-configure-platform-agnostic-launch-system) were followed correctly.
+
+### Detected Devices
+
+Connect the run-stop box to an available USB port.  If a GPS base station is available and has been set up, connect that as well.  Ensure that all devices are receiving power and then run `ls /dev`.  The following devices should be among those listed.
+
+* arChassis
+* arComputeBoxArduino
+* arLordIMU
+* arRunStop
+* arXbeeNode
+* arXbeeCoordinator
+* arGPSroverPortA
+* arGPSroverPortB
+* arGPSRoverPortD
+
+If the base station is connected the following should also be listed.
+
+* arGPSbasePortA
+* arGPSbasePortB
+
+If these devices are not detected, verify that the configuration and setup instructions have been followed exactly as written.  Also review the build instructions relating to the undetected devices as well as the troubleshooting steps listed at the end of this set of instructions.
+
+If all these devices are listed, open three terminals and run the following commands (one per terminal).  Note that the third command is needed only if a GPS base station is available.
+
+1. `roslaunch autorally_core autorally.launch`
+2. `roslaunch autorally_core cameras.launch`
+3. `roslaunch autorally_core baseStation.launch`
+
+Ensure that no error messages are shown.  The first command will launch the AutoRally OCS GUI.  Some of the items listed in the GUI will be shown in red, indicating errors.  This is normal for some nodes, particularly during indoor testing; for example, GPS (rover) data will likely not be received from GPS satellites during indoor testing.  Similarly, some IMU nodes may show up in red, as will the chassis node when no RF signal from the transmitter are being received.
+
+## 19. Troubleshooting
+
+### GPS
+
+Three GPS cables were made during construction of the chassis and the compute box.  These are:
+
+1. The ribbon-cable to female HR-30 connector inside the GPS box on the chassis.
+2. The male-to-male HR-30 cable connecting the chassis to the compute box.
+3. The GPS breakout cable for the compute box.
+
+The HR-30 GPS connections are especially difficult to make correctly.  In particular, using the hand tools listed, even a well-made crimp will not shape the back of the pin correctly.  We found that it was necessary to shape the back of each pin -- male and female -- manually using pliers into a shape that was compact enough to fit into the holes on the HR-30 connectors.  A properly shaped pin will slide into the hole with a small amount of resistance, will slide **completely** into the hole, and will result in a barely audible click when inserted correctly.  When inserted correctly no part of the back of the pin will be sticking out of the connector housing.  The Hemisphere GPS unit and the fan in the GPS box should both power on when the shore power cable is inserted into the compute box.
+
+### USB and Serial Devices
+
+Ensure that all data connections are correct.  In particular, serial devices are connected TX to RX and vice versa while USB devices are connected D+ to D+ and D- to D-.
