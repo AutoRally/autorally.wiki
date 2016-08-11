@@ -131,8 +131,11 @@ Run the following command to change the power button's behavior to shutdown the 
 `gsettings set org.gnome.settings-daemon.plugins.power button-power shutdown`
 
 ## 7. Disable Login and Lock Screen Password Prompts
-### Enable automatic login.
 
+![alt text][note]  This step is only needed for AutoRally compute boxes.
+
+### Enable automatic login.
+![alt text][note]  This step is only needed for AutoRally compute boxes.
 1. Open System Settings
 2. Click the User Accounts button
 3. Click the Unlock button and enter your password when requested.
@@ -204,7 +207,7 @@ To setup access to the M4-ATX powersupply, you'll need to install the M4API from
 
 
 ## 10. Setup Cameras
-![alt text][note]  This step is for AutoRally compute boxes with Point Grey cameras.
+![alt text][note]  This step is for AutoRally compute boxes with USB3.0 cameras.
 
 #### Install FlyCapture
 Install FlyCapture's dependencies with the following command:
@@ -413,6 +416,8 @@ Using the Arduino IDE:
 - Compile and upload the file `autorally_core/src/autorally_chassis/autorally_chassis/autorally_chassis.ino` to the chassis
 
 ## 14. Configure Compute Box Arduino
+![alt text][note]  This step is only needed for AutoRally compute boxes.
+
 Using the Arduino IDE:
 
 - Select the Micro board and the appropriate port.
@@ -488,34 +493,37 @@ AR_LEFTCAM_CONNECTED=true
 
 You should also see the expected serial numbers for the left and right cameras.  If these are incorrect or any of the expected messages are not shown, verify that Step [10. Setup Cameras](#10-setup-cameras) and Step [17. Configure Platform-Agnostic Launch System](#17-configure-platform-agnostic-launch-system) were followed correctly.
 
-### Detected Devices
+### Configured Devices
 
-Connect the run-stop box to an available USB port.  If a GPS base station is available and has been set up, connect that as well.  Ensure that all devices are receiving power and then run `ls /dev`.  The following devices should be among those listed.
+Connect the runstop box USB cables to the compute box. If you use a USB hub, make sure the hub is externally powered because of the high current draw of the XBee. If you have a base station GPS, connect that as well. Run `ls /dev/`. The following devices should be among those listed.
 
 * arChassis
 * arComputeBoxArduino
+* arGPSroverPortA
+* arGPSroverPortB
+* arGPSRoverPortD
+* arGPSbasePortA (if you have base station GPS)
+* arGPSbasePortB (if you have base station GPS)
 * arLordIMU
 * arRunStop
 * arXbeeNode
 * arXbeeCoordinator
-* arGPSroverPortA
-* arGPSroverPortB
-* arGPSRoverPortD
 
-If the base station is connected the following should also be listed.
+If any devices are not visible, verify that the configuration and setup instructions have been followed exactly and the device is powered. Also review the build instructions relating to the undetected devices and the troubleshooting steps listed below.
 
-* arGPSbasePortA
-* arGPSbasePortB
+### AutoRally Software Launch
 
-If these devices are not detected, verify that the configuration and setup instructions have been followed exactly as written.  Also review the build instructions relating to the undetected devices as well as the troubleshooting steps listed at the end of this set of instructions.
-
-If all these devices are listed, open three terminals and run the following commands (one per terminal).  Note that the third command is needed only if a GPS base station is available.
+Open three terminals, source the proper configuration file (just type in `Local` if you setup aliases in your `.bashrc` before), and run the following commands to start up the core AutoRally system (one per terminal).
 
 1. `roslaunch autorally_core autorally.launch`
 2. `roslaunch autorally_core cameras.launch`
 3. `roslaunch autorally_core baseStation.launch`
 
-Ensure that no error messages are shown.  The first command will launch the AutoRally OCS GUI.  Some of the items listed in the GUI will be shown in red, indicating errors.  This is normal for some nodes, particularly during indoor testing; for example, GPS (rover) data will likely not be received from GPS satellites during indoor testing.  Similarly, some IMU nodes may show up in red, as will the chassis node when no RF signal from the transmitter are being received.
+The first command will launch the AutoRally OCS GUI and core software that runs on the platform. Some of the items listed in the GUI will be shown in red, indicating errors. This is normal for some nodes, particularly during indoor testing. For example, GPS (rover) will have no signal, and the IMU will complain about time synchronization.  Similarly, the chassis node will be red  when the chassis not powered because it can't communicate with the ESC and it can't read the RC servo signals.
+
+To perform a distributed launch (launch everything from an OCS laptop when the OCS and platform are on the same network) you launch use the terminal alias configured for your platform and then launch the same 3 .launch files. The setup script run by the alias sets up all needed environment variables if configured correctly.
+
+**You now have a full comfigured AutoRally platform ready to run!** The next step is to work through the [Operating Procedures](https://github.com/AutoRally/autorally_platform_instructions) for complete platform operation instructions.
 
 ## 19. Troubleshooting
 
@@ -524,10 +532,10 @@ Ensure that no error messages are shown.  The first command will launch the Auto
 Three GPS cables were made during construction of the chassis and the compute box.  These are:
 
 1. The ribbon-cable to female HR-30 connector inside the GPS box on the chassis.
-2. The male-to-male HR-30 cable connecting the chassis to the compute box.
-3. The GPS breakout cable for the compute box.
+2. The male-to-male HR-30 cable connecting the GPS box to the compute box.
+3. The GPS breakout cable inside the compute box.
 
-The HR-30 GPS connections are especially difficult to make correctly.  In particular, using the hand tools listed, even a well-made crimp will not shape the back of the pin correctly.  We found that it was necessary to shape the back of each pin -- male and female -- manually using pliers into a shape that was compact enough to fit into the holes on the HR-30 connectors.  A properly shaped pin will slide into the hole with a small amount of resistance, will slide **completely** into the hole, and will result in a barely audible click when inserted correctly.  When inserted correctly no part of the back of the pin will be sticking out of the connector housing.  The Hemisphere GPS unit and the fan in the GPS box should both power on when the shore power cable is inserted into the compute box.
+The HR-30 GPS connections are especially difficult to make correctly.  In particular, using the hand tools listed, even a well-made crimp will not shape the back of the pin correctly.  We found that it was necessary to shape the back of each pin -- male and female -- manually using pliers into a shape that was compact enough to fit into the holes on the HR-30 connectors.  A properly shaped pin will slide into the hole with a little resistance, will slide **completely** into the hole, and will result in a barely audible click when inserted correctly.  When inserted correctly no part of the back of the pin will be sticking out of the connector housing.  The Hemisphere GPS unit and the fan in the GPS box should both power on when the shore power cable is inserted into the compute box.
 
 ### USB and Serial Devices
 
