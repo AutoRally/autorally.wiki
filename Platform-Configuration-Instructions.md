@@ -102,12 +102,12 @@ sudo chronyd -f <path to catkin workspace>/src/autorally/autorally_util/chronyCl
 
 In our distributed launch setup, the compute box on the vehicle acts as the 'master' for the ROS distributed launch. Automatically starting `roscore` when the machine starts automates a startup step.
 
-Create a new profile in gnome-terminal by selecting Edit->Profiles... Create a new profile, name it "roscore" and set `Title and Command->When Command Exits` to `Hold Terminal Open.`
+Edit the /etc/rc.local file, and change the first line to: `#!/bin/bash`. Then, at the bottom of the file (before the line `exit 0`), add the following lines, substituting the paths for the specific compute box.
 
-Open "Startup Applications" and go to `Startup Applications->Add` and enter:
 ```
-Name: roscoreAutostart
-Command: gnome-terminal --tab-with-profile roscore -x (path to catkin workspace)/src/autorally/autorally_util/roscoreAutostart.sh
+source /opt/ros/indigo/setup.bash
+source <path to catkin workspace>/devel/setup.bash
+roscore
 ```
 
 ## 5. Setup Compute Box Data Drive
