@@ -102,7 +102,7 @@ sudo chronyd -f <path to catkin workspace>/src/autorally/autorally_util/chronyCl
 
 In our distributed launch setup, the compute box on the vehicle acts as the 'master' for the ROS distributed launch. Automatically starting `roscore` when the machine starts automates a startup step.
 
-Edit the /etc/rc.local file, and change the first line to: `#!/bin/bash`. Then, at the bottom of the file (before the line `exit 0`), add the following lines, substituting the paths for the specific compute box.
+Edit the /etc/rc.local file, and change the first line to: `#!/bin/bash -e`. Then, at the bottom of the file (before the line `exit 0`), add the following lines, substituting the paths for the specific compute box.
 
 ```
 source /opt/ros/indigo/setup.bash
