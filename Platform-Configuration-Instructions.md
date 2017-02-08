@@ -273,6 +273,7 @@ Cmnd_Alias ARCAMSET = /bin/chmod -R 777 /dev/bus/usb/
    * AP (Api Enable) - API Without Escapes \[1\]
 
    **Xbee Node** (on robot)
+   * CE (Routing/Messaging Mode) - Non-Routing Module \[2\]
    * NI (Node Identifier) - XBEEPLATFORM1
    * DD (Device Type Identifier) - 70000
    * BD (Baud Rate) - 230400 \[8\]
