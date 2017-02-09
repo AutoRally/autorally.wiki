@@ -90,3 +90,22 @@ You may find it useful to make system-wide aliases for `source`-ing these setup 
 alias Local="source <path to catkin workspace>/src/autorally/autorally_util/setupEnvLocal.sh"
 alias COMPUTE_BOX_NAME="source <path to catkin workspace>/src/autorally/autorally_util/setupEnvCOMPUTE_BOX_NAME.sh"
 ```
+
+### 4. Chassis Actuator Configuration
+Every chassis has slight variations in mechanical alignment so we provide a configuration file used by the AutoRally Chassis interface, `autorally_chassis`, to calibrate away these differences in software. When this file is properly configured, commanding a steering value of 0 will make any AutoRally chassis drive in a straight line and allow consistent behavior across platforms for throttle and front brake response.
+
+A configuration template file filled out with default values is located at `autorally_util/config/arChassisConfig_CHASSIS_NAME.yaml`
+
+* Copy the file into the same folder and replace `CHASSIS_NAME` with the name of your chassis previously chosen (for example, if your chassis name is `alpha`, the new file name should be `arChassisConfig_alpha.yaml`)
+* Throttle min, center, max - enter the throttle calibration values you saved from the ESC calibration. **When copying the calibration, remove the decimal. For example 1.496ms should be entered into the chassis config file as 1496.** If you didn't save these values you can read the values using Castle Link software:
+    * Connect ESC to computer using Castle Link USB Adapter as described in Tuning with Castle Link section of the Castle Creations Driver's Ed Guide
+    * Open Castle Link software and connect to ESC
+    * Navigate to the Advanced tab and locate the Transmitter Calibration at the bottom of the tab
+    * In the config file, set `throttle->center` to Neutral value
+    * In the config file, set `throttle->min` to Full Reverse value
+    * In the config file, set `throttle->max` to Full Forward value
+* Steering min, center, max - power the chassis according to the Operating Procedures, connect the chassis USB cable to a computer with a USB extension cable, open the Arduino IDE, select the appropriate board (Due) and port, and run the Serial Monitor to view the data coming from the chassis.
+    * Using the transmitter in manual mode, slowly drive the vehicle back and forth and nude the `DT.1` button until the platform drives in a straight line. Look at the steering pulse width in the data coming from the chassis. This value is `steering->center`. Reset the transmitter to 0 throttle bias using the `DT.1` button.
+    * Move the steering as far left as the mechanical linkage will allow and record the steering pulse value in the Serial Monitor. This value is `steering->min`.
+    * Move the steering as far right as the mechanical linkage will allow and record the steering pulse value in the Serial Monitor. This value is `steering->max`.
+* Front Brake min, center, max (if installed) - set `center` and `min` to the same value, which should apply no brake. Set `max` so that the brake is fully actuated, but be careful to not set to the maximum past the mechanical limits of the system to avoid damaging the brake components.
