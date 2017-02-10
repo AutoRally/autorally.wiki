@@ -17,7 +17,7 @@ When preparing an AutoRally platform, there is some configuration that must be d
 6. [Change Power Button Behavior](#6-change-power-button-behavior)
 7. [Disable Login and Lock Screen Password Prompts](#7-disable-login-and-lockscreen-password-prompts)
 8. [Setup on-board sensors](#8-setup-on-board-sensors)
-9. [Install M4api](#9-install-m4api)
+9. [Install M4api and Configure Cutoff Voltage](#9-install-m4api-and-configure-cutoff-voltage)
 10. [Setup Cameras](#10-setup-cameras)
 11. [Configure XBees](#11-configure-xbees)
 12. [Configure GPS](#12-configure-gps)
@@ -180,7 +180,7 @@ If you run the `sensors` command, you should see an entry for coretemp-isa-#### 
 
 `<username> ALL=(root) NOPASSWD: /sbin/iwconfig`
 
-## 9. Install M4api and COnfigure Cutoff Voltage
+## 9. Install M4api and Configure Cutoff Voltage
 
 ![alt text][note]  This step is only needed for AutoRally compute boxes with the Mini-Box M4-ATX power supply.
 
