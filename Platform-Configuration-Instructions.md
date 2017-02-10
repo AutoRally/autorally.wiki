@@ -180,7 +180,7 @@ If you run the `sensors` command, you should see an entry for coretemp-isa-#### 
 
 `<username> ALL=(root) NOPASSWD: /sbin/iwconfig`
 
-## 9. Install M4api
+## 9. Install M4api and COnfigure Cutoff Voltage
 
 ![alt text][note]  This step is only needed for AutoRally compute boxes with the Mini-Box M4-ATX power supply.
 
@@ -205,6 +205,14 @@ To setup access to the M4-ATX powersupply, you'll need to install the M4API from
 
 ![](m4api-usb.JPG)
 
+
+7. With the power supply USB connected to the computer, run the following command to configure the cutoff voltage of the power supply using the m4ctl software that was just installed:
+
+    m4ctl -config VIN_MIN_ON 18.5
+
+Confirm the settings were saved:
+
+    m4ctl -config VMIN_MIN_ON
 
 ## 10. Setup Cameras
 ![alt text][note]  This step is for AutoRally compute boxes with USB3.0 cameras.
