@@ -201,18 +201,18 @@ To setup access to the M4-ATX powersupply, you'll need to install the M4API from
 
         <username> ALL=(root) NOPASSWD: /usr/bin/m4ctl
 
-![alt text][note]  It is suspected, though not thoroughly verified, that m4api will work with the ASUS Z87I-Deluxe motherboards _ONLY_ when plugged into the lowest port of the 4-port USB-3.0 tower. See highlight in the image below.
-
-![](m4api-usb.JPG)
-
-
 7. With the power supply USB connected to the computer, run the following command to configure the cutoff voltage of the power supply using the m4ctl software that was just installed:
 
     m4ctl -config VIN_MIN_ON 18.5
 
-Confirm the settings were saved:
+8. Confirm the settings were saved:
 
     m4ctl -config VMIN_MIN_ON
+
+
+![alt text][note]  It is suspected, though not thoroughly verified, that m4api will work with the ASUS Z87I-Deluxe motherboards _ONLY_ when plugged into the lowest port of the 4-port USB-3.0 tower. See highlight in the image below.
+
+![](m4api-usb.JPG)
 
 ## 10. Setup Cameras
 ![alt text][note]  This step is for AutoRally compute boxes with USB3.0 cameras.
