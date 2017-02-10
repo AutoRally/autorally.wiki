@@ -64,6 +64,23 @@ We use chrony to synchronize the clocks on all computers within a distributed RO
 
 [Chrony](http://chrony.tuxfamily.org) should already be installed.
 
+### Disabling chronyd default autostart 
+
+By default, chronyd will start automatically on boot. This must first be disabled so that the correct configuration can be used.
+
+#### Install sysv-rc-conf
+Install sysv-rc-conf with the following command:
+
+`sudo apt-get install sysv-rc-conf`
+
+#### Disable autostart
+Launch sysv-rc-conf with the following command:
+
+`sudo sysv-rc-conf`
+
+Find "chrony" in the "service" column and toggle the service off for every RunLevel. Each column represents a RunLevel and an "X" indicates that the service is enabled at that RunLevel.
+
+
 ### Complete Configuration Templates
 
 In `autorally/autorally_util/`, you will find two chrony configuration templates. The following list shows the lines you will need to complete to use these files:
