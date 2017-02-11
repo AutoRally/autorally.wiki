@@ -32,7 +32,7 @@ When preparing an AutoRally platform, there is some configuration that must be d
 ## 1. Install Tools
 Install tools and software needed:
 
-    sudo apt-get install arduino chrony gpsd-clients cutecom lm-sensors acpi
+    sudo apt-get install arduino chrony gpsd-clients cutecom lm-sensors acpi sysv-rc-conf
 
 ## 2. Configure IP addresses and ssh permissions
 For the ROS distributed launch system to work, your compute boxes and OCS laptops will need to have static IP addresses assigned and be on the same network. We suggest assigning in the 192.168.XXX.XXX range, but this is not a requirement.
@@ -59,26 +59,22 @@ Once you have static IP addresses assigned, follow these steps to enable ROS to 
 
       ```ssh-copy-id <remote username>@<remote hostname>```
 
-## 3. Clock synchronization setup (chrony)
+## 3. Clock synchronization setup (chrony and gpsd)
 We use chrony to synchronize the clocks on all computers within a distributed ROS system. The robot acts as an NTP server, and all external machines synchronize their clocks to the robot's. The compute box on the robot synchronizes its clock to the reported GPS time coupled with the GPSs PPS signal using chrony and gpsd. GPS satellites are a stratum 0 clock, so the chrony server on the robot is configured as a stratum 1 clock.
 
-[Chrony](http://chrony.tuxfamily.org) should already be installed.
+[Chrony](http://chrony.tuxfamily.org) and gpsd should already be installed.
 
-### Disabling chronyd default autostart 
+### Disabling chronyd and gpsd default autostart 
 
-By default, chronyd will start automatically on boot. This must first be disabled so that the correct configuration can be used.
+By default, chronyd and gpsd will start automatically on boot. This must first be disabled so that the correct configuration can be used.
 
-#### Install sysv-rc-conf
-Install sysv-rc-conf with the following command:
-
-`sudo apt-get install sysv-rc-conf`
 
 #### Disable autostart
 Launch sysv-rc-conf with the following command:
 
 `sudo sysv-rc-conf`
 
-Find "chrony" in the "service" column and toggle the service off for every RunLevel. Each column represents a RunLevel and an "X" indicates that the service is enabled at that RunLevel.
+Find "chrony" and "gpsd" in the "service" column and toggle the services off for every RunLevel. Each column represents a RunLevel and an "X" indicates that the service is enabled at that RunLevel.
 
 
 ### Complete Configuration Templates
