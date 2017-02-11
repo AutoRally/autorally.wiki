@@ -11,7 +11,7 @@ When preparing an AutoRally platform, there is some configuration that must be d
 ## Contents
 1. [Install Tools](#1-install-tools)
 2. [Configure IP addresses and ssh permissions](#2-configure-ip-addresses-and-ssh-permissions)
-3. [Clock synchronization setup (chrony)](#3-clock-synchronization-setup-chrony)
+3. [Clock synchronization setup (chrony and gpsd)](#3-clock-synchronization-setup-chrony-and-gpsd)
 4. [Set roscore to auto start](#4-set-roscore-to-auto-start)
 5. [Setup Compute Box Data Drive](#5-setup-compute-box-data-drive)
 6. [Change Power Button Behavior](#6-change-power-button-behavior)
@@ -62,7 +62,7 @@ Once you have static IP addresses assigned, follow these steps to enable ROS to 
 ## 3. Clock synchronization setup (chrony and gpsd)
 We use chrony to synchronize the clocks on all computers within a distributed ROS system. The robot acts as an NTP server, and all external machines synchronize their clocks to the robot's. The compute box on the robot synchronizes its clock to the reported GPS time coupled with the GPSs PPS signal using chrony and gpsd. GPS satellites are a stratum 0 clock, so the chrony server on the robot is configured as a stratum 1 clock.
 
-[Chrony](http://chrony.tuxfamily.org) and gpsd should already be installed.
+[Chrony](http://chrony.tuxfamily.org) and [gpsd](http://www.catb.org/gpsd) should already be installed.
 
 ### Disabling chronyd and gpsd default autostart 
 
