@@ -24,3 +24,15 @@ Software updates can re-enable GPSD autostart that will use an incorrect configu
 * You see `IMU rejected baud rate` on the command line, and no IMU diagnostic information appears in the OCS. You have to power cycle the IMU by powering down the compute box and disconnecting all power.
 
 * One IMU diagnostic topic (imu_filter) will always be red, but two of the three IMU diagnostic topics are red and complain about timestamps indicates an problem. First, verify the system clock is synchronized to GPS time (diagnostic topic for chrony on the compute box is green), then restart autorally.launch. You may have to restart a couple times to for the IMU to be happy. This has something to do with the GPS PPS and timestamp timing being fed into the IMU, but we haven't figured out what exactly.
+
+## 5. autorally_chassis
+
+* The autorally_chassis diagnostic topic will not be green unless the chassis is powered. Expected errors in this case are ESC data incomplete packets and PWM out of range.
+
+## 6. OCS
+
+* In the diagnostics view, if a topic has purple, that means one of the diagnostic messages with timing information is stale (haven't received one in at least 5 seconds). This is likely caused by a node crash or infrequent events. You can remove stale messages by double-clicking on each stale message, or clicking `Clear Stale Messages` button below the diagnostics view.
+
+* On startup, programs will may throw errors to diagnostics and the command line as startup node order is not guaranteed. Let the system settle for 10-15 seconds after startup, then clear stale messages.
+
+* On occasion, the OCS will segfault (currently once about every 4 hours of running, if you get meaningful output from the crash let us know), which will take the rest of autorally.launch down with it because the OCS is marked required in the launch file. Kill the remaining nodes with `ctrl-c` and relaunch autorally.launch.
