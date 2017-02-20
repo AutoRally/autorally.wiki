@@ -19,6 +19,8 @@ Software updates can re-enable GPSD autostart that will use an incorrect configu
 
 * Not dropping into any RTK fix mode. Verify that RTCM3 correction messages are being received by the XbeeNode at about 2.1Hz using the XbeeNode diagnostic topic. If not, restart the base station. If corrections are coming through, restart autorally core (autorally.launch) to restart gpsRover.
 
+* Not receiving communications from the GPS in the diagnostic topic. With autorally.launch shut down, open Cutecom and connect to /dev/arGPSroverPortB and check that you are receiving messages on this port. The data should be human readable with messages beginning with things like "GPGGA" or "GPGNS" followed by data. If you are not receiving data, check to see if the GPS is powered correctly by opening the GPS box and looking at the 4 lights on the GPS board. The red light should be on to indicate power, and the other 3 lights indicate the position fix status, which may or may not be lit. If all of the lights look OK, and still no data is being received, something is likely wrong in the wiring harness between the GPS board and serial to USB converters plugged into the motherboard.
+
 ## 4. IMU
 
 * You see `IMU rejected baud rate` on the command line, and no IMU diagnostic information appears in the OCS. You have to power cycle the IMU by powering down the compute box and disconnecting all power.
