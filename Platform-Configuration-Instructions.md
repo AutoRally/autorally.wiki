@@ -35,6 +35,9 @@ Install tools and software needed:
     sudo apt-get install chrony gpsd-clients cutecom lm-sensors acpi sysv-rc-conf
 
 Install latest version of [Arduino IDE](https://www.arduino.cc/en/Main/Software)
+Uninstall the modem manager:
+
+    sudo apt-get remove modemmanager
 
 ## 2. Configure IP addresses and ssh permissions
 For the ROS distributed launch system to work, your compute boxes and OCS laptops will need to have static IP addresses assigned and be on the same network. We suggest assigning in the 192.168.XXX.XXX range, but this is not a requirement.
