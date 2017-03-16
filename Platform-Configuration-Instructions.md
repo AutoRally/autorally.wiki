@@ -35,6 +35,7 @@ Install tools and software needed:
     sudo apt-get install chrony gpsd-clients cutecom lm-sensors acpi sysv-rc-conf
 
 Install latest version of [Arduino IDE](https://www.arduino.cc/en/Main/Software)
+
 Uninstall the modem manager:
 
     sudo apt-get remove modemmanager
