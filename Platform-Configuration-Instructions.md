@@ -551,7 +551,7 @@ The first command will launch the AutoRally OCS GUI and core software that runs 
 
 To perform a distributed launch (launch everything from an OCS laptop when the OCS and platform are on the same network) you launch use the terminal alias configured for your platform and then launch the same 3 .launch files. The setup script run by the alias sets up all needed environment variables if configured correctly.
 
-**You now have a full comfigured AutoRally platform ready to run!** The next step is to work through the [Operating Procedures](https://github.com/AutoRally/autorally_platform_instructions) for complete platform operation instructions.
+**You now have a full configured AutoRally platform ready to run!** The next step is to work through the [Operating Procedures](https://github.com/AutoRally/autorally_platform_instructions) for complete platform operation instructions.
 
 ## 19. Troubleshooting
 
