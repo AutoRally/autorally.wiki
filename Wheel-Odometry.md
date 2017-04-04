@@ -1,7 +1,7 @@
-#Introduction
+# Introduction
 The WheelOdometry node receives the servo status and wheel speeds to estimate the vehicle's linear velocities and yaw rate. This node provides significant information for the state estimator because it adds constraints to the vehicle's pose so that it can continue to run even when the IMU or GPS fluctuate. This node also outputs covariances for the linear velocities and yaw rate so that the state estimator can determine when the wheel odometry information is reliable. While the position and heading are published by this node, these values will drift over time because there is no correcting mechanism for these values.
 
-#How the WheelOdometry node works
+# How the WheelOdometry node works
 
 The node estimates the vehicle's steering angle based on the servo status using the following linear equation that was found using MATLAB, where STEERING_ALPHA is approximately -21 and STEERING_BETA is the offset when the servo value is 0 (STEERING_BETA should be 0 if vehicle's steering is calibrated):
 
@@ -12,7 +12,7 @@ The steering angle is important for later calculations. Servo values are negativ
 
 The following equations are used to calculate the vehicle's pose, X and Y velocities in a local reference frame, and yaw rate. Roll pitch, and Z position are assumed to be zero.
 
-###Variables  
+### Variables  
 _R_: turn radius  
 _V_: velocity  
 _φ_: angular distance  
@@ -29,7 +29,7 @@ _vx_: x velocity in local reference frame
 _vy_: y velocity in local reference frame  
 _vθ_: yaw rate  
 
-###Equations  
+### Equations  
 _R_ = _ℓ / sin(α)_ (when steering angle is not 0)  
 _φ_ = _V * dt / R_  
 _dx_ = _R * sin(φ)_    
@@ -47,19 +47,19 @@ _vθ_ = _dθ / dt_
 
 Because this node does not account for slip (e.g. the vehicle drifts), it does not accurately model the vehicle's motion when it makes aggressive maneuvers. The essential outputs are the X and Y velocities, and the yaw rate. However, this node does not provide an accurate Y velocity because it is unable to capture lateral motion, so we create error functions for the X velocity and yaw rate to be used in the covariance matrices.
 
-###X velocity  
+### X velocity  
 Error in X velocity occurs when the speeds of the front wheels differ from the speeds of the back wheels, so the function used to capture the error in X velocity is  
 _error = |FL - BL| + |FR - BR|_  
 where FL is the speed of the front left wheel, BL is the speed of the back left wheel, FR is the speed of the front right wheel, and BR is the speed of the back right wheel, all in meters per second.  
 
-###Yaw rate  
+### Yaw rate  
 This node determines when the vehicle is slipping by estimating what the velocity of the whole vehicle should be based on the front left wheel and steering angle, and again based on the front right wheel and steering angle. A larger difference between the two estimates signifies slippage of the vehicle. This process is shown below:  
 
 ![Wheel Odometry error](http://i64.tinypic.com/1z2f80m.png)  
 
 We then find the variance of the difference between this node's output and the ground truth across different error values. The state estimator using and IMU and GPS was used as the ground truth. Functions were then fit to the variance plot and used in the covariance matrices. 
 
-#How to use the WheelOdometry node
+# How to use the WheelOdometry node
 
 The WheelOdometry node can be found in the autorally_private_control package. The node can be launched using:  
 ```c++
