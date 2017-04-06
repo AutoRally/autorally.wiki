@@ -58,3 +58,4 @@ Software updates can re-enable GPSD autostart that will use an incorrect configu
 * After you change the permissions, do make install in the `gtsam/build` folder
 * `cd ~/catkin_ws` and do `catkin_make clean` then `catkin_make`
 
+* check the message `Built target imuGpsEstimator`
