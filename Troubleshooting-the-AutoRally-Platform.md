@@ -48,7 +48,10 @@ Software updates can re-enable GPSD autostart that will use an incorrect configu
 
 * In a terminal, `cd` to `gtsam/build` folder where you made, type `sudo nano install_manifest.txt`. You have to change permissions of all the files listed in install_manifest.txt file.
 
-* To change the permissions, install gksu package. Then open a new terminal and type `gksudo nautilus`. Now you can change the permissions of folders and files.
+* To change the permissions, install gksu package.
+* `sudo apt-get update`
+* `sudo apt-get install gksu`
+* Open a new terminal and type `gksudo nautilus`. Now you can change the permissions of folders and files.
 
 * Change Access: Read and write
 * Click Change Permissions for Enclosed Files...
