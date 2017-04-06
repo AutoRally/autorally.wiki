@@ -38,3 +38,13 @@ Software updates can re-enable GPSD autostart that will use an incorrect configu
 * On startup, programs will may throw errors to diagnostics and the command line as startup node order is not guaranteed. Let the system settle for 10-15 seconds after startup, then clear stale messages.
 
 * On occasion, the OCS will segfault (currently once about every 4 hours of running, if you get meaningful output from the crash let us know), which will take the rest of autorally.launch down with it because the OCS is marked required in the launch file. Kill the remaining nodes with `ctrl-c` and relaunch autorally.launch.
+
+## 7. imuGpsEstimator, GTSAM
+
+* When you installed GTSAM, but imuGpsEstimator does not compile, one possible reason can be a permission problem.
+
+* Open the install_manifest.txt file in terminal with sudo nano. Change permissions of all the files listed in install_manifest.txt.
+
+* Access: Read and write
+
+* Change Permissions for Enclosed Files... : Files-Read and write, Folders-Create and delete files
