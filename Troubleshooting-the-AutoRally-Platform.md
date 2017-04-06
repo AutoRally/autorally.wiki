@@ -50,7 +50,7 @@ Software updates can re-enable GPSD autostart that will use an incorrect configu
 
 * To change the permissions, install gksu package.
  `sudo apt-get update` and `sudo apt-get install gksu`
-* Open a new terminal and type `gksudo nautilus`. Now you can change the permissions of folders and files.
+* Open a new terminal and type `gksudo nautilus`. One window showing Desktop folder will pop up. Now you can change the permissions of folders and files in the window.
 
 * Change Access: Read and write
  Click Change Permissions for Enclosed Files...
