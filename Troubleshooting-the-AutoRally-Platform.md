@@ -45,6 +45,8 @@ Software updates can re-enable GPSD autostart that will use an incorrect configu
 
 * In gtsam/build folder, open the install_manifest.txt file in terminal with sudo nano. Change permissions of all the files listed in install_manifest.txt.
 
+* Open a terminal and type gksudo nautilus
+
 * Change Access: Read and write
 * Click Change Permissions for Enclosed Files...
 * Files: Read and write
