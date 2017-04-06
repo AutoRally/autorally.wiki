@@ -56,7 +56,7 @@ When you installed GTSAM, but imuGpsEstimator does not compile, one possible rea
 * Files: Read and write
 * Folders: Create and delete files
 
-* After you change the permissions, do make install in the `gtsam/build` folder
+* After you change the permissions, do make install in the `gtsam/build` folder.
 
 * `cd ~/catkin_ws` and do `catkin_make clean` then `catkin_make`.
-* check the message `Built target imuGpsEstimator`
+* Check the message `Built target imuGpsEstimator`
