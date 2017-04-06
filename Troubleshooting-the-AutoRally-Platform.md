@@ -53,9 +53,9 @@ Software updates can re-enable GPSD autostart that will use an incorrect configu
 * Open a new terminal and type `gksudo nautilus`. One window showing Desktop folder will pop up. Now you can change the permissions of folders and files in the window.
 
 * Change Access: Read and write
- Click Change Permissions for Enclosed Files...
- Files: Read and write
- Folders: Create and delete files
+* Click Change Permissions for Enclosed Files...
+* Files: Read and write
+* Folders: Create and delete files
 
 * After you change the permissions, do make install in the `gtsam/build` folder
  `cd ~/catkin_ws` and do `catkin_make clean` then `catkin_make`
