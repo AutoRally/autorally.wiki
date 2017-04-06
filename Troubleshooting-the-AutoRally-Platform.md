@@ -42,6 +42,7 @@ Software updates can re-enable GPSD autostart that will use an incorrect configu
 ## 7. imuGpsEstimator, GTSAM
 
 When you installed GTSAM, but imuGpsEstimator does not compile, one possible reason can be a permission problem.
+You cannot launch `stateEstimator.launch` file if the imuGpsEstimator is not compiled.
 * in ~/catkin_ws/src/autorally/autorally_core/src folder, open `cMakeLists.txt` and change (comment out) line 7 and 18.
 * `#if(GTSAM_FOUND)`
 * `#endif()`
