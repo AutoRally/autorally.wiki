@@ -43,7 +43,7 @@ Software updates can re-enable GPSD autostart that will use an incorrect configu
 
 * When you installed GTSAM, but imuGpsEstimator does not compile, one possible reason can be a permission problem.
 
-* In gtsam/build folder, open the install_manifest.txt file in terminal with sudo nano. Change permissions of all the files listed in install_manifest.txt.
+* In a terminal, `cd` to gtsam/build folder where you made, type `sudo nano install_manifest.txt`. Change permissions of all the files listed in install_manifest.txt.
 
 * Open a new terminal and type `gksudo nautilus`. Now you can change the permissions of folders and files.
 
