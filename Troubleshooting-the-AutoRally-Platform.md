@@ -45,6 +45,7 @@ Software updates can re-enable GPSD autostart that will use an incorrect configu
 
 * Open the install_manifest.txt file in terminal with sudo nano. Change permissions of all the files listed in install_manifest.txt.
 
-* Access: Read and write
-
-* Change Permissions for Enclosed Files... : Files-Read and write, Folders-Create and delete files
+* Change Access: Read and write
+* Click Change Permissions for Enclosed Files...
+* Files: Read and write
+* Folders: Create and delete files
