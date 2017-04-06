@@ -48,7 +48,7 @@ When you installed GTSAM, but imuGpsEstimator does not compile, one possible rea
 
 * In a terminal, `cd` to `gtsam/build` folder that you made, type `sudo nano install_manifest.txt`. You have to change permissions of all the files listed in `install_manifest.txt` file.
 
-* To change the permissions, install `gksu package`. In a terminal, type `sudo apt-get update` and `sudo apt-get install gksu` .Open a new terminal and type `gksudo nautilus`. One window showing Desktop folder will pop up. Now you can change the permissions of folders and files in the window.
+* To change the permissions, install `gksu package`. In a terminal, type `sudo apt-get update` and `sudo apt-get install gksu`. After the package is installed, type `gksudo nautilus`. One window showing Desktop folder will pop up. Now you can change the permissions of folders and files in the window.
 
 * Change Access: Read and write
 * Click Change Permissions for Enclosed Files...
