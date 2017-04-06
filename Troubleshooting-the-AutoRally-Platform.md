@@ -46,7 +46,7 @@ Software updates can re-enable GPSD autostart that will use an incorrect configu
 * #if(GTSAM_FOUND)
 * #endif()
 
-* In a terminal, `cd` to `gtsam/build` folder where you made, type `sudo nano install_manifest.txt`. You have to change permissions of all the files listed in install_manifest.txt file.
+* In a terminal, `cd` to `gtsam/build` folder that you made, type `sudo nano install_manifest.txt`. You have to change permissions of all the files listed in install_manifest.txt file.
 
 * To change the permissions, install gksu package.
  `sudo apt-get update` and `sudo apt-get install gksu`
