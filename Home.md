@@ -1,10 +1,10 @@
 Welcome to the Autorally wiki!
 
 * [Platform Configuration Instructions](https://github.com/AutoRally/autorally/wiki/Platform-Configuration-Instructions) for configuring a physical AutoRally platform
-* [Troubleshooting the AutoRally Platform](Troubleshooting the AutoRally Platform) for a physical platform.
+* [Troubleshooting the AutoRally Platform](https://github.com/AutoRally/autorally/wiki/Troubleshooting-the-AutoRally-Platform) for a physical platform.
 
 ### Tutorials
-* [Controlling the AutoRally Platform](Controlling the AutoRally Platform)
-* [State Estimator](State Estimator)
-* [Waypoint Following](Waypoint Following)
-* [Constant Speed](Constant Speed)
+* [Controlling the AutoRally Platform](https://github.com/AutoRally/autorally/wiki/Controlling-the-AutoRally-Platform)
+* [State Estimator](https://github.com/AutoRally/autorally/wiki/State-Estimator)
+* [Waypoint Following](https://github.com/AutoRally/autorally/wiki/Waypoint-Following)
+* [Constant Speed](https://github.com/AutoRally/autorally/wiki/Constant-Speed)
