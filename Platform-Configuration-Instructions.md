@@ -504,7 +504,7 @@ Finally, reboot the compute box.
 
 ## 17. Configure Platform-Agnostic Launch System
 
-Follow the instructions [here](Platform Agnostic Launch System) to configure the Platform-Agnostic Launch System using the serial number of the devices plugged into the compute box that were recorded during the compute box build.
+Follow the instructions [here](https://github.com/AutoRally/autorally/wiki/Platform-Agnostic-Launch-System) to configure the Platform-Agnostic Launch System using the serial number of the devices plugged into the compute box that were recorded during the compute box build.
 
 
 ## 18. Verification
