@@ -80,7 +80,7 @@ ROS distributed launches establish one machine as the "master" machine, where ro
 
 The template for these setup scripts is `autorally/autorally_util/setupEnvRemote.sh`. You should duplicate this file and replace "Remote" with the a unique string identifier for each compute box.
 
-In each of these files, replace `COMPUTE_BOX_HOSTNAME` with the hostname (or static IP address) of the compute box. This value will need to be replaced on lines _4_ and _5_.
+In each of these files, replace `COMPUTE_BOX_HOSTNAME` with the hostname (or static IP address) of the compute box. This value will need to be replaced on lines _4_ and _5_. Also replace `COMPUTE_BOX_USERNAME` with the name of the compute box user account, on line _6_.
 
 **Setup Aliases**
 
