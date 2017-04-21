@@ -61,9 +61,9 @@ We then find the variance of the difference between this node's output and the g
 
 # How to use the WheelOdometry node
 
-The WheelOdometry node can be found in the autorally_private_control package. The node can be launched using:  
+The WheelOdometry node can be found in the autorally_core package. The node can be launched using:  
 ```c++
-roslaunch autorally_private_control wheelOdometry.launch
+roslaunch autorally_core wheelOdometry.launch
 ```
 The WheelOdometry node has several launch parameters.   
 * vehicle_wheelbase: the distance between the front and rear axles  
