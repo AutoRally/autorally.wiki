@@ -2,9 +2,10 @@ This tutorial assumes you have CUDA and CNPY installed according to the README i
 
 # Introduction
 
-The model predictive path integral (MPPI) controller is a novel approach for autonomous vehicle control based on stochastic sampling of trajectories. The method is derivative free, and can handle complex non-linear dynamics and cost functions, which makes it ideal for performing aggressive maneuvers with the AutoRally vehicle. For a high level overview of the algorithm see the YouTube video: 
+The model predictive path integral (MPPI) controller is a novel approach for autonomous vehicle control based on stochastic sampling of trajectories. The method is derivative free, and can handle complex non-linear dynamics and cost functions, which makes it ideal for performing aggressive maneuvers with the AutoRally vehicle. For a high level overview of the algorithm, and our latest results see the YouTube videos: 
 
-https://youtu.be/1AR2-OHCxsQ. 
+https://youtu.be/1AR2-OHCxsQ
+https://youtu.be/f2at-cqaJMM 
 
 For a detailed overview see the related papers. If you use this code in your research please cite one of the related papers.
 
