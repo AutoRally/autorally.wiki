@@ -8,3 +8,4 @@ Welcome to the Autorally wiki!
 * [State Estimator](https://github.com/AutoRally/autorally/wiki/State-Estimator)
 * [Waypoint Following](https://github.com/AutoRally/autorally/wiki/Waypoint-Following)
 * [Constant Speed](https://github.com/AutoRally/autorally/wiki/Constant-Speed)
+* [MPPI Controller](https://github.com/AutoRally/autorally/wiki/Model-Predictive-Path-Integral-Controller-(MPPI))
