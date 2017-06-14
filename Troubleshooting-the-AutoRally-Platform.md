@@ -64,3 +64,8 @@ If `umask 0022` does not work, try below.
 
 * `cd ~/catkin_ws` and do `catkin_make clean` then `catkin_make`.
 * Check the message `Built target imuGpsEstimator`
+
+## 8. Xbee / GPS delay
+
+`cat /sys/bus/usb-serial/devices/ttyUSB0/latency_timer`
+should be 1
