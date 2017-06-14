@@ -69,3 +69,4 @@ If `umask 0022` does not work, try below.
 
 `cat /sys/bus/usb-serial/devices/ttyUSB0/latency_timer`
 should be 1
+ttyUSB0 part is arGPSroverPortA/B/D or XbeeNode
