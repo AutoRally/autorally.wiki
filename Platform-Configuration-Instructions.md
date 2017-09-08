@@ -32,7 +32,7 @@ When preparing an AutoRally platform, there is some configuration that must be d
 ## 1. Install Tools
 Install tools and software needed:
 
-    sudo apt-get install chrony gpsd-clients cutecom lm-sensors acpi sysv-rc-conf
+    sudo apt-get install chrony gpsd-clients cutecom lm-sensors acpi sysv-rc-conf libopencv-dev
 
 Install latest version of [Arduino IDE](https://www.arduino.cc/en/Main/Software)
 
