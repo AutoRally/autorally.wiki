@@ -41,7 +41,7 @@ You should change the initial X and Y locations of the vehicle (otherwise they w
   </group>
 ```
 
-### Parameters include 
+### Parameters For `singlePlatform.launch` 
 
 'vehicle_namespace` the namespace and the vehicle specific prefix
 
@@ -58,3 +58,22 @@ You should change the initial X and Y locations of the vehicle (otherwise they w
 `yaw`: initial yaw location of the robot in gazebo
 
 ## Configuration Of Gazebo
+### URDF Prefix
+
+Autorally uses multiple third party Gazebo plugins configured in the URDF file to convert topics into actuation and Gazebo sensors into topics. These all require a namespace to be configured for each vehicle in the URDF file. This was achieved by using a parameter called prefix that is passed into xacro when the URDF file is created. This is done in the `singlePlatform.launch` file by
+
+```
+<param name="robot_description" command="$(find xacro)/xacro $(find autorally_description)/urdf/autoRallyPlatform.urdf.xacro prefix:=$(arg namespace)"/>
+```
+Where the arg namespace is passed in as an argument to the launch file. The corresponding property show up in the xacro file as
+
+```
+<xacro:arg name="prefix" default=""/>
+```
+
+and is used when setting up the plugins. For example the GPS configuration contains the line 
+
+```
+<robotNamespace>$(arg prefix)</robotNamespace>
+```
+This is used internally in the plugin in order to give the correct prefix to the topic name.
