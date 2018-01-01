@@ -18,6 +18,8 @@ At this point the normal autorally control topics and sensor topic with the corr
 
 ## Launching More Than 2 Vehicles
 
+CAUTION: Each additional vehicle significantly increases load and decreases the real time factor.
+
 In order to launch more than 2 vehicles go into the `autoRallyTrackMultipleCarsGazeboSim.launch` file and add in the following code but replace CAR_NAME with your desired name.
 ```
 <group ns="$(arg namespace)/CAR_NAME">
@@ -39,6 +41,6 @@ You should change the initial X and Y locations of the vehicle (otherwise they w
   </group>
 ```
 
-
+When writing this guide 10 vehicles were successfully launched in simulation. 
 
 ## Configuration Setup
