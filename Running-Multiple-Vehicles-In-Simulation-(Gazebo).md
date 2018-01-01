@@ -1,0 +1,44 @@
+## Default Launch
+Running code with multiple vehicles in simulation requires complete namespace separation of topics published and subscribed to by gazebo along with an instance of each node for each vehicle. By default the namespace separation of the vehicles is /alpha/* and /beta/* with the option of adding the same prefix to both vehicles ex). autorally/alpha/* and autorally/beta/*. By default the following nodes are spawned from the autoRallyTrackMultipleCarsGazeboSim.launch file. An instance should exist for each vehicle.
+
+* WheelOdometry
+* autoRally_state_publisher
+* autorally_controller
+* controller_spawner
+* state_estimator
+* spawn_platform
+
+To launch the world
+
+```roslaunch autorally_gazebo autoRallyTrackMultipleCarsGazeboSim.launch ```
+
+You should see a lot of output and the gazebo gui will appear with both vehicles launched in the default Autorally world. If there are any of the nodes fail to launch try relaunching a couple times before further investigation. Both vehicles should look like this (TODO picture). If a vehicle chassis is right on top of the wheels it means that your controller is not functioning properly, try relaunching to resolve this issue. 
+
+At this point the normal autorally control topics and sensor topic with the correct prefix depending on namespace and vehicle should exist. 
+
+## Launching More Than 2 Vehicles
+
+In order to launch more than 2 vehicles go into the `autoRallyTrackMultipleCarsGazeboSim.launch` file and add in the following code but replace CAR_NAME with your desired name.
+```
+<group ns="$(arg namespace)/CAR_NAME">
+    <include file="$(find autorally_gazebo)/launch/singlePlatform.launch">
+      <arg name="namespace" value="$(arg namespace)/CAR_NAME" />
+    </include>
+  </group>
+``` 
+
+You should change the initial X and Y locations of the vehicle (otherwise they will spawn on top of each other). To do that you would pass in the arguments x, y, z, roll, pitch, yaw. For example this will spawn the vehicle at X = 0.6 and Y = -9.
+
+```
+<group ns="$(arg namespace)/CAR_NAME">
+    <include file="$(find autorally_gazebo)/launch/singlePlatform.launch">
+      <arg name="namespace" value="$(arg namespace)/CAR_NAME" />
+      <arg name="x" value="0.6" />
+      <arg name="y" value="-9" />
+    </include>
+  </group>
+```
+
+
+
+## Configuration Setup
