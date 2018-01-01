@@ -1,5 +1,5 @@
 ## Default Launch
-Running code with multiple vehicles in simulation requires complete namespace separation of topics published and subscribed to by gazebo along with an instance of each node for each vehicle. By default the namespace separation of the vehicles is /alpha/* and /beta/* with the option of adding the same prefix to both vehicles ex). autorally/alpha/* and autorally/beta/*. By default the following nodes are spawned from the autoRallyTrackMultipleCarsGazeboSim.launch file. An instance should exist for each vehicle.
+Running code with multiple vehicles in simulation requires complete namespace separation of topics published and subscribed to by gazebo along with an instance of each node for each vehicle. By default the namespace separation of the vehicles is `/alpha/*` and `/beta/*` with the option of adding the same prefix to both vehicles ex). `autorally/alpha/*` and `autorally/beta/*`. By default the following nodes are spawned from the `autoRallyTrackMultipleCarsGazeboSim.launch` file. An instance should exist for each vehicle.
 
 * WheelOdometry
 * autoRally_state_publisher
@@ -41,6 +41,20 @@ You should change the initial X and Y locations of the vehicle (otherwise they w
   </group>
 ```
 
-When writing this guide 10 vehicles were successfully launched in simulation. 
+### Parameters include 
 
-## Configuration Setup
+'vehicle_namespace` the namespace and the vehicle specific prefix
+
+`x`: initial X location of the robot in gazebo
+
+`y`: initial Y location of the robot in gazebo
+
+`z`: initial Z location of the robot in gazebo
+
+`roll`: initial roll location of the robot in gazebo
+
+`pitch`: initial pitch location of the robot in gazebo
+
+`yaw`: initial yaw location of the robot in gazebo
+
+## Configuration Of Gazebo
