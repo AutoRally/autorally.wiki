@@ -16,6 +16,32 @@ You should see a lot of output and the gazebo gui will appear with both vehicles
 
 At this point the normal autorally control topics and sensor topic with the correct prefix depending on namespace and vehicle should exist. 
 
+### Working With Controllers
+In order to properly namespace a controller add the following lines.
+```
+<launch>
+  <arg name="prefix" default="alpha"/>
+  <group ns="$(arg prefix)">
+    <!-- rest of launch file -->
+  </group>
+</launch>
+```
+Now you can append the following to your roslaunch command to change which car this controller is running on.
+
+```
+prefix:="VEHICLE_NAME"
+```
+
+If there are any remap commands in the launch file ensure that they do not have a preceding slash otherwise the namepsace will prevent the remap from successfully happening. For example
+
+```
+<!-- correct -->
+<remap from="waypointFollower/Speeds" to="wheelSpeeds"/>
+
+<!-- incorrect -->
+<remap from="/waypointFollower/Speeds" to="/wheelSpeeds"/>
+``` 
+
 ## Launching More Than 2 Vehicles
 
 CAUTION: Each additional vehicle significantly increases load and decreases the real time factor.
