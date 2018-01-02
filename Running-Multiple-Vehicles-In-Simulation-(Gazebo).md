@@ -12,9 +12,9 @@ To launch the world
 
 ```roslaunch autorally_gazebo autoRallyTrackMultipleCarsGazeboSim.launch ```
 
-You should see a lot of output and the gazebo gui will appear with both vehicles launched in the default Autorally world. If there are any of the nodes fail to launch try relaunching a couple times before further investigation. If a vehicle chassis is right on top of the wheels it means that your controller is not functioning properly, try relaunching to resolve this issue. 
+You should see a lot of output and the gazebo gui will appear with both vehicles launched in the default AutoRally world. If there are any of the nodes fail to launch try relaunching a couple times before further investigation. If a vehicle chassis is right on top of the wheels it means that your controller is not functioning properly, try relaunching to resolve this issue. 
 
-At this point the normal autorally control topics and sensor topic with the correct prefix depending on namespace and vehicle should exist. 
+At this point the normal AutoRally control topics and sensor topic with the correct prefix depending on namespace and vehicle should exist. 
 
 **CAUTION: The state estimator is launched by default but has not converged, ensure convergence before starting any code**
 
@@ -88,7 +88,7 @@ You should change the initial X and Y locations of the vehicle (otherwise they w
 ## Configuration Of Gazebo
 ### URDF Prefix
 
-Autorally uses multiple third party Gazebo plugins configured in the URDF file to convert topics into actuation and Gazebo sensors into topics. These all require a namespace to be configured for each vehicle in the URDF file. This was achieved by using a parameter called prefix that is passed into xacro when the URDF file is created. This is done in the `singlePlatform.launch` file by
+AutoRally uses multiple third party Gazebo plugins configured in the URDF file to convert topics into actuation and Gazebo sensors into topics. These all require a namespace to be configured for each vehicle in the URDF file. This was achieved by using a parameter called prefix that is passed into xacro when the URDF file is created. This is done in the `singlePlatform.launch` file by
 
 ```
 <param name="robot_description" command="$(find xacro)/xacro $(find autorally_description)/urdf/autoRallyPlatform.urdf.xacro prefix:=$(arg namespace)"/>
