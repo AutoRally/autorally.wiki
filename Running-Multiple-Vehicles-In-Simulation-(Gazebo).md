@@ -34,7 +34,7 @@ Now you can append the following to your roslaunch command to change which car t
 prefix:="VEHICLE_NAME"
 ```
 
-If there are any remap commands in the launch file ensure that they do not have a preceding slash otherwise the namepsace will prevent the remap from successfully happening. For example
+If there are any remap commands in the launch file ensure that they do not have a preceding slash otherwise the namepsace will prevent the remap from happening successfully. For example
 
 ```
 <!-- correct -->
