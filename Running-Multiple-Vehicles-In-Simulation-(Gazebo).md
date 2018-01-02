@@ -16,7 +16,7 @@ You should see a lot of output and the gazebo gui will appear with both vehicles
 
 At this point the normal autorally control topics and sensor topic with the correct prefix depending on namespace and vehicle should exist. 
 
-**CAUTION: The state estimator is launched by default but has not converged, ensure this before starting any code**
+**CAUTION: The state estimator is launched by default but has not converged, ensure convergence before starting any code**
 
 ### Working With Controllers
 In order to properly namespace a controller add the following lines.
