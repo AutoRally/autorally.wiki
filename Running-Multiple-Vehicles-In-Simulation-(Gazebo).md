@@ -1,5 +1,5 @@
 ## Default Launch
-Running code with multiple vehicles in simulation requires complete namespace separation of topics published and subscribed to by gazebo along with an instance of each node for each vehicle. By default the namespace separation of the vehicles is `/alpha/*` and `/beta/*` with the option of adding the same prefix to both vehicles ex). `autorally/alpha/*` and `autorally/beta/*`. By default the following nodes are spawned from the `autoRallyTrackMultipleCarsGazeboSim.launch` file. An instance should exist for each vehicle.
+Running code with multiple vehicles in simulation requires complete namespace separation of topics published and subscribed to by gazebo along with an instance of each node for each vehicle. This is because, by design, each physical AutoRally platform is designed to run as a self-contained ROS system with its own master. The multiple cars launch file pushes each vehicle into its own namespace: `/alpha/*` and `/beta/*` with the option of adding the same prefix to both vehicles ex). `autorally/alpha/*` and `autorally/beta/*`. By default the following nodes are spawned from the `autoRallyTrackMultipleCarsGazeboSim.launch` file. An instance should exist for each vehicle.
 
 * WheelOdometry
 * autoRally_state_publisher
@@ -10,7 +10,7 @@ Running code with multiple vehicles in simulation requires complete namespace se
 
 To launch the world
 
-    roslaunch autorally_gazebo autoRallyTrackMultipleCarsGazeboSim.launch
+```roslaunch autorally_gazebo autoRallyTrackMultipleCarsGazeboSim.launch```
 
 You should see a lot of output and the gazebo gui will appear with both vehicles launched in the default AutoRally world. If there are any of the nodes fail to launch try relaunching a couple times before further investigation. If a vehicle chassis is right on top of the wheels it means that your controller is not functioning properly, try relaunching to resolve this issue. 
 
