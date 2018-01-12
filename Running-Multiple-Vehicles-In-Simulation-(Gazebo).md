@@ -1,5 +1,5 @@
 ## Default Launch
-Running code with multiple vehicles in simulation requires complete namespace separation of topics published and subscribed to by gazebo along with an instance of each node for each vehicle. This is because, by design, each physical AutoRally platform is designed to run as a self-contained ROS system with its own master. The multiple cars launch file pushes each vehicle into its own namespace: `/alpha/*` and `/beta/*` with the option of adding the same prefix to both vehicles ex). `autorally/alpha/*` and `autorally/beta/*`. By default the following nodes are spawned from the `autoRallyTrackMultipleCarsGazeboSim.launch` file. An instance should exist for each vehicle.
+Running code with multiple vehicles in simulation requires complete namespace separation of topics published and subscribed to by gazebo along with an instance of each node for each vehicle. This is because, by design, each physical AutoRally platform is designed to run as a self-contained ROS system with its own master. The multiple cars launch file pushes each vehicle into its own namespace: `/alpha/*` and `/beta/*` with the option of adding the same prefix to both vehicles). By default the following nodes are spawned from the `autoRallyTrackMultipleCarsGazeboSim.launch` file. An instance should exist for each vehicle.
 
 * WheelOdometry
 * autoRally_state_publisher
@@ -14,12 +14,12 @@ To launch the world
 
 You should see a lot of output and the gazebo gui will appear with both vehicles launched in the default AutoRally world. If there are any of the nodes fail to launch try relaunching a couple times before further investigation. If a vehicle chassis is right on top of the wheels it means that your controller is not functioning properly, try relaunching to resolve this issue. 
 
-At this point the normal AutoRally control topics and sensor topic with the correct prefix depending on namespace and vehicle should exist. 
+At this point the normal AutoRally control topics and sensor topic with the correct namespace prefix should exist for each vehicle.
 
-**CAUTION: The state estimator is launched by default but has not converged, ensure convergence before starting any code**
+**CAUTION: The state estimator is launched by default for each vehicle, but has not converge. Ensure convergence before starting any code**
 
 ### Working With Controllers
-In order to properly namespace a controller add the following lines.
+Controllers and other code must also be pushed into the namespace of the vehicle they will control:
 ```
 <launch>
   <arg name="prefix" default="alpha"/>
@@ -46,9 +46,9 @@ If there are any remap commands in the launch file ensure that they do not have 
 
 ## Launching More Than 2 Vehicles
 
-CAUTION: Each additional vehicle significantly increases load and decreases the real time factor.
+**CAUTION: Each additional vehicle significantly increases load and decreases the real time factor.**
 
-In order to launch more than 2 vehicles go into the `autoRallyTrackMultipleCarsGazeboSim.launch` file and add in the following code but replace CAR_NAME with your desired name.
+In order to launch more than 2 vehicles go into the `autoRallyTrackMultipleCarsGazeboSim.launch` file and add in as many copies of the following code but replace CAR_NAME with your desired name. Each car must have a unique name.
 ```
 <group ns="$(arg namespace)/CAR_NAME">
     <include file="$(find autorally_gazebo)/launch/singlePlatform.launch">
