@@ -8,5 +8,4 @@ ISSUE 2:
 - If you have an issue with `rosdep update`, you may get a suggestion to run `rosdep fix-permissions`. If you do, then actually execute that line and the one suggested immediately after...
 
 Also remember to create the following alias in your ~/.bashrc:
-
 `alias Local="source ~/catkin_ws/src/autorally/autorally_util/setupEnvLocal.sh"`
