@@ -241,7 +241,7 @@ To setup access to the M4-ATX powersupply, you'll need to install the M4API from
 Install FlyCapture's dependencies with the following command:
 
 ```
-sudo apt-get install libglademm-2.4-1c2a libgtkmm-2.4-1c2a libatkmm-1.6-dev libcairomm-1.0-dev libglibmm-2.4-dev libgtkglext1-dev libgtkglextmm-x11-1.2-0 libgtkglextmm-x11-1.2-dev libgtkmm-2.4-dev libpangomm-1.4-dev libpangox-1.0-dev libsigc++-2.0-dev
+sudo apt-get install libgtkmm-2.4-1v5 libatkmm-1.6-dev libcairomm-1.0-dev libgtkglext1-dev libgtkglextmm-x11-1.2-0v5 libgtkglextmm-x11-1.2-dev libglademm-2.4-1v5 libglademm-2.4-1v5
 ```
 
 [Download](https://www.ptgrey.com/support/downloads) the latest version of FlyCapture, 64-bit for Ubuntu 14.04, and install by executing the provided install script.
