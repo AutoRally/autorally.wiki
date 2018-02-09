@@ -124,7 +124,7 @@ In our distributed launch setup, the compute box on the vehicle acts as the 'mas
 Edit the /etc/rc.local file, and change the first line to: `#!/bin/bash -e`. Then, at the bottom of the file (before the line `exit 0`), add the following lines, substituting the paths for the specific compute box.
 
 ```
-source /opt/ros/indigo/setup.bash
+source /opt/ros/<ROS_VERSION>/setup.bash
 source <path to catkin workspace>/devel/setup.bash
 roscore
 ```
