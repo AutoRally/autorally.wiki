@@ -6,7 +6,7 @@ This tutorial describes how to run the state estimator released for the AutoRall
 
 The `stateEstimator` node subscribes to GPS location and IMU measurements (linear acceleration and angular velocity) and produces an accurate, fast state estimate that includes vehicle position and velocity.  This estimate is then published, in real time, to the `/pose_estimate` topic for use by other processes and controllers on the vehicle.
 
-Conceptually, this combination is similar to a Kalman filter in an INS.  The IMU provides very high rate information about the change in velocity and orientation which must be integrated over time. Used in isolation for state estimation, an IMU-based estimate will quickly drift from reality because the sensors are effected by noise and a time-varying bias component. GPS provides long-term, drift-free position information, but is slow to update and provides no orientation information.
+Conceptually, this combination is similar to a Kalman filter in an INS.  The IMU provides very high rate information about the change in velocity and orientation which must be integrated over time. Used in isolation for state estimation, an IMU-based estimate will quickly drift from reality because the sensors are affected by noise and a time-varying bias component. GPS provides long-term, drift-free position information, but is slow to update and provides no orientation information.
 
 ## Operation
 
