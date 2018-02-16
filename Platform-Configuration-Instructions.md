@@ -129,12 +129,18 @@ source <path to catkin workspace>/devel/setup.bash
 roscore
 ```
 
-Restart and verify that roscore has started by running and verify that the output is as follows
+Restart and verify that roscore has started by running
 ```
 rostopic list
+```
+and seeing the output
+
+```
 /rosout
 /rosout_agg
 ```
+
+If you see `ERROR: Unable to communicate with master!` then roscore has failed to start.
 
 
 ## 5. Setup Compute Box Data Drive
