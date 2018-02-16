@@ -129,6 +129,14 @@ source <path to catkin workspace>/devel/setup.bash
 roscore
 ```
 
+Restart and verify that roscore has started by running and verify that the output is as follows
+```
+rostopic list
+/rosout
+/rosout_agg
+```
+
+
 ## 5. Setup Compute Box Data Drive
 ![alt text][note]  This step is only needed for AutoRally compute boxes if multiple drives are installed.
 
@@ -227,7 +235,7 @@ To setup access to the M4-ATX powersupply, you'll need to install the M4API from
 
 8. Confirm the settings were saved:
 
-    m4ctl -config VMIN_MIN_ON
+    m4ctl -config VIN_MIN_ON
 
 
 ![alt text][note]  It is suspected, though not thoroughly verified, that m4api will work with the ASUS Z87I-Deluxe motherboards _ONLY_ when plugged into the lowest port of the 4-port USB-3.0 tower. See highlight in the image below.
