@@ -335,7 +335,6 @@ To configure the base station, connect via your program of choice to ports on th
 
 Port A: arGPSBasePortA
 ```
-$JOFF
 $JBAUD,115200
 $JMODE,GPSONLY,NO
 $JMODE,GLOFIX,YES
@@ -353,7 +352,6 @@ $>JSHOW,GP,GNS,1.0,GSV,1.0,GST,1.0,GNGSA,1.0,GLGSV,1.0
 
 Port B: arGPSBasePortB
 ```
-$JOFF
 $JBAUD,115200
 $JMODE,base,yes
 $JASC,RTCM3,1
@@ -372,6 +370,7 @@ To configure the rover, connect a serial terminal program of choice to ports on 
 
 #### Port A: arGPSRoverPortA
 ```
+$JOFF
 $JBAUD,115200
 $JDIFF,BEACON
 $JASC,PSAT,RTKPROG,1
@@ -393,6 +392,7 @@ $>JSHOW,GP,GNS,20.0,GSV,1.0,GST,1.0,GNGSA,1.0,GLGSV,1.0
 
 #### Port B: arGPSRoverPortB
 ```
+$JOFF
 $JBAUD,115200
 $JASC,GPGGA,1
 $JASC,GPGLL,1
