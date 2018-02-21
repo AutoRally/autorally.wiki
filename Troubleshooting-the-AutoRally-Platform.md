@@ -68,5 +68,5 @@ If `umask 0022` does not work, try below.
 ## 8. Xbee / GPS delay
 
 * `cat /sys/bus/usb-serial/devices/ttyUSB0/latency_timer`
-should be 1
+should be 1.  If not, check that your 99-autoRally.rules for the line `ACTION=="add", SUBSYSTEM=="usb-serial", DRIVER=="ftdi_sio", ATTR{latency_timer}="1"`
 * ttyUSB0 part is arGPSroverPortA/B/D or XbeeNode
