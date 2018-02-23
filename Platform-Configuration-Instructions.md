@@ -45,13 +45,17 @@ For the ROS distributed launch system to work, your compute boxes and OCS laptop
 
 Once you have static IP addresses assigned, follow these steps to enable ROS to SSH between your devices without requiring login credentials.
 
-1. Add all other devices (compute boxes and OCS laptops) to `/etc/hosts` on each computer. Each entry should look like this:
+1. Ensure the the Ubuntu firewall is disabled:
+
+    sudo ufw disable
+
+2. Add all other devices (compute boxes and OCS laptops) to `/etc/hosts` on each computer. Each entry should look like this:
 
    ```192.168.<XXX>.<XXX> <hostname>```
-2. Create an SSH key for your computer, if you don't already have one:
+3. Create an SSH key for your computer, if you don't already have one:
 
    ```ssh-keygen -t rsa -C "<your_email@example.com>"```
-3. If you are setting up an AutoRally compute box, do the following for each OCS laptop
+4. If you are setting up an AutoRally compute box, do the following for each OCS laptop
    1. SSH into the OCS laptop:
 
       ```ssh <remote username>@<remote hostname>```
