@@ -5,6 +5,8 @@ If Chrony on a OCS computer or compute box is not looking for the correct source
 
 Software updates can re-enable Chrony autostart that will use an incorrect configuration file, so you may have to disable autostart according to Platform Configuration Instructions.
 
+After starting (autorally.launch), if an error of the form `[ERROR] [##########.######]: 506 Cannot talk to daemon` appears, chrony on the OCS machine has not started. See the [`Platform Configuration Instructions`](https://github.com/AutoRally/autorally/wiki/Platform-Configuration-Instructions).
+
 ## 2. GPSD
 
 If GPS has position fix, but Chrony does not see information from any PPS sources within a minute after starting GPSD, try:
