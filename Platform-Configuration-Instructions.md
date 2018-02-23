@@ -47,7 +47,7 @@ Once you have static IP addresses assigned, follow these steps to enable ROS to 
 
 1. Ensure the the Ubuntu firewall is disabled:
 
-    sudo ufw disable
+    ```sudo ufw disable```
 
 2. Add all other devices (compute boxes and OCS laptops) to `/etc/hosts` on each computer. Each entry should look like this:
 
