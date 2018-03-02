@@ -21,9 +21,9 @@ When preparing an AutoRally platform, there is some configuration that must be d
 10. [Setup Cameras](#10-setup-cameras)
 11. [Configure XBees](#11-configure-xbees)
 12. [Configure GPS](#12-configure-gps)
-13. [Configure Chassis Arduino](#13-configure-chassis-arduino)
-14. [Configure Compute Box Arduino](#14-configure-compute-box-arduino)
-15. [Configure RunStop Arduino](#15-configure-runstop-arduino)
+13. [Configure Chassis Microcontroller](#13-configure-chassis-microcontroller)
+14. [Configure Compute Box Microcontroller](#14-configure-compute-box-microcontroller)
+15. [Configure RunStop Microcontroller](#15-configure-runstop-microcontroller)
 16. [Configure GPU](#16-configure-gpu)
 17. [Configure Platform-Agnostic Launch System](#17-configure-platform-agnostic-launch-system)
 18. [Verification](#18-verification)
@@ -456,34 +456,45 @@ $>JSHOW,THISPORT,PORTB
 $>JSHOW,MODES,BASE,GLOFIX,SURETRACK
 ```
 
-## 13. Configure Chassis Arduino
-Connect the USB cable from the chassis electronics box to your computer
+## 13. Configure Chassis Microcontroller
+![alt text][note]  This step is only needed for an AutoRally chassis.
+
+Connect the USB cable from the chassis electronics box to your computer.
 
 Using the Arduino IDE:
 
-- Refer to the [Getting Started with the Arduino Due](https://www.arduino.cc/en/Guide/ArduinoDue) to install the Sam boards core in the Arduino IDE.
-- Install the [tc_lib library](https://github.com/antodom/tc_lib) in the Arduino IDE libraries folder (~/Arduino/libraries by default)
-- Select the Due board and the appropriate port.
-- Compile and upload the file `autorally_core/src/autorally_chassis/autorally_chassis/autorally_chassis.ino` to the chassis
+- If you are using an Arduino Due in the chassis: refer to the [Getting Started with the Arduino Due](https://www.arduino.cc/en/Guide/ArduinoDue) to install the Sam boards core in the Arduino IDE.
+* *  Install the [tc_lib library](https://github.com/antodom/tc_lib) in the Arduino IDE libraries folder (~/Arduino/libraries by default)
+* * Select the Due board and the appropriate port.
+* * Compile and upload the file `autorally_core/src/autorally_chassis/autorally_chassis/autorally_chassis.ino` to the chassis
+- If you are using an Teensy 3.6 in the chassis: refer to the [Teensyduino Software](https://www.pjrc.com/teensy/teensyduino.html) to install the Teensyduino add-on to the Arduino IDE.
+* * Select the Teensy 3.6 board and the appropriate port.
+* * Compile and upload the file `autorally_core/src/autorally_chassis/autorally_chassis_teensy/autorally_chassis_teensy.ino` to the chassis Teensy 3.6.
 
-## 14. Configure Compute Box Arduino
+## 14. Configure Compute Box Microcontroller
 ![alt text][note]  This step is only needed for AutoRally compute boxes.
 
+Using the Arduino IDE on the AutoRally compute box:
+
+- If your compute box contains an Arduino Micro:
+* * Select the Arduino Micro board and the appropriate port
+* * Compile and upload the file `autorally_core/src/camera_trigger/camera_trigger/camera_trigger.ino`.
+- If your compute box contains a Teensy-LC:
+* * Select the Teensy-LC board and the appropriate port
+* * Compile and upload the file `autorally_core/src/camera_trigger/camera_trigger_teensy/camera_trigger_teensy.ino` to the compute box Teensy-LC
+
+
+## 15. Configure Runstop Microcontroller
+Connect the microcontroller in the runstop box to your computer
+
 Using the Arduino IDE:
 
-- Select the Micro board and the appropriate port.
-- Compile and upload the file `autorally_core/src/camera_trigger/camera_trigger/camera_trigger.ino` to the Micro.
-
-
-
-## 15. Configure RunStop Arduino
-Connect the Arduino in the runstop box to your computer
-
-Using the Arduino IDE:
-
-- Select the Uno board and the appropriate port.
-- Compile and upload the file `autorally_core/src/RunStop/RunStop/RunStop.ino` to the runstop Arduino
-
+- If your Runstop box contains an Arduino Uno:
+* * Select the Uno board and the appropriate port
+* * Compile and upload the file `autorally_core/src/RunStop/RunStop/RunStop.ino` to the runstop Arduino Uno
+- If your Runstop box contains a Teensy-LC:
+* * Select the Teensy-LC board and the appropriate port
+* * Compile and upload the file `autorally_core/src/RunStop/RunStop_teensy/RunStop_teensy.ino` to the runstop Teensy-LC
 
 ## 16. Configure GPU
 ![alt text][note]  This step is only needed for AutoRally compute boxes with an Nvidia GPU.
