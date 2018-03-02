@@ -305,20 +305,22 @@ Cmnd_Alias ARCAMSET = /bin/chmod -R 777 /dev/bus/usb/
 * Click "Save" and close Startup Applications Preferences. You are done. Permissions will now be set when you log in.
 
 ## 11. Configure XBees
-1. Download and install [XCTU](http://www.digi.com/products/wireless-wired-embedded-solutions/zigbee-rf-modules/xctu) (This is a Windows tool.)
+1. Download and install [XCTU](http://www.digi.com/products/wireless-wired-embedded-solutions/zigbee-rf-modules/xctu)
 
-2. Connect each XBee to the computer and open the XBee's settings in XCTU.
+![alt text][note]  The rest of this step is for AutoRally compute boxes and if you are configuring a Runstop box.
+
+2. Connect all XBee radios to the computer and open the XBee's settings in XCTU.
 
 3. Configure the XBee's settings as follows.
 
-   **Xbee Coordinator settings** (sits on same machine as run stop box)
+   **Xbee Coordinator settings** (sits inside the Runstop box)
    * NI (Node Identifier) - XBEECOORDINATOR1
    * NO (Node Discovery Options) - 0
    * DD (Device Type Identifier) - 70000
    * BD (Baud Rate) - 230400 \[8\]
    * AP (Api Enable) - API Without Escapes \[1\]
 
-   **Xbee Node** (on robot)
+   **Xbee Node** (inside compute box)
    * CE (Routing/Messaging Mode) - Non-Routing Module \[2\]
    * NI (Node Identifier) - XBEEPLATFORM1
    * DD (Device Type Identifier) - 70000
