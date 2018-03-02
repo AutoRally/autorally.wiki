@@ -457,7 +457,7 @@ $>JSHOW,MODES,BASE,GLOFIX,SURETRACK
 ```
 
 ## 13. Configure Chassis Microcontroller
-![alt text][note]  This step is only needed for an AutoRally chassis, and should have been completed during the build.
+![alt text][note]  This step is only needed for an AutoRally chassis, and should have been completed during the chassis build.
 
 Connect the USB cable from the chassis electronics box to your computer.
 
