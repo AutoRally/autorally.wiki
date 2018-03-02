@@ -411,6 +411,12 @@ $JSAVE
 
 Do not disconnect after configuring Port B and issuing `$JSAVE`.
 
+To confirm the desired messages are being output, verify the response to `$JSHOW,GP` is:
+```
+$>JSHOW,GP,GGA,1.0,GLL,1.0,VTG,1.0,GSA,1.0,ZDA,1.0,GST,1.0
+```
+
+
 #### Port D: arGPSRoverPortD
 Port D will be configured from Port B.  Issue these commands while connected to Port B.
 ```
