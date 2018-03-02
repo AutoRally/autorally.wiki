@@ -464,8 +464,8 @@ Connect the USB cable from the chassis electronics box to your computer.
 Using the Arduino IDE:
 
 - If you are using an Arduino Due in the chassis: refer to the [Getting Started with the Arduino Due](https://www.arduino.cc/en/Guide/ArduinoDue) to install the Sam boards core in the Arduino IDE.
-* *  Install the [tc_lib library](https://github.com/antodom/tc_lib) in the Arduino IDE libraries folder (~/Arduino/libraries by default)
-* * Select the Due board and the appropriate port.
+    -  Install the [tc_lib library](https://github.com/antodom/tc_lib) in the Arduino IDE libraries folder (~/Arduino/libraries by default)
+    - Select the Due board and the appropriate port.
 * * Compile and upload the file `autorally_core/src/autorally_chassis/autorally_chassis/autorally_chassis.ino` to the chassis
 - If you are using an Teensy 3.6 in the chassis: refer to the [Teensyduino Software](https://www.pjrc.com/teensy/teensyduino.html) to install the Teensyduino add-on to the Arduino IDE.
 * * Select the Teensy 3.6 board and the appropriate port.
