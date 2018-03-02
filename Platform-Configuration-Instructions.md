@@ -429,7 +429,7 @@ $JMODE,GLOFIX,YES,PORTD
 $JMODE,GPSONLY,NO,PORTD
 $JSAVE
 ```
-Issue the command `$JSHOW` and verify that the output matches that shown below.
+Issue the command `$JSHOW` and verify that the output matches that shown below. Note: `$>JSHOW,POS` does not have to show the same values as below.
 ```
 $>JSHOW,BAUD,115200
 $>JSHOW,ASC,GPGGA,1.0
@@ -445,6 +445,8 @@ $>JSHOW,ASC,GPGSV,1.0,OTHER
 $>JSHOW,ASC,GPGST,1.0,OTHER
 $>JSHOW,ASC,GNGSA,1.0,OTHER
 $>JSHOW,ASC,GLGSV,1.0,OTHER
+$>JSHOW,ASC,RTKSTAT,1.0,OTHER
+$>JSHOW,ASC,RTKPROG,1.0,OTHER
 $>JSHOW,BAUD,115200,PORTD
 $>JSHOW,ASC,ROX,1,PORTD
 $>JSHOW,ASC,RTCM3,1,PORTD
