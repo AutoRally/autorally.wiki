@@ -46,6 +46,20 @@ USEC_INITIALIZED=4904433
 
 Here I can see device information such as vendor, product, and serial number. Most devices in the udev rules template only need you to fill in the serial number, listed in these results as `ID_SERIAL_SHORT`.
 
+#### You will have to add a udev rule for each of the following devices, using the saved serial numbers from the compute box build, or by re-querying them:
+* arGPSroverPortA
+* arGPSroverPortB
+* arGPSroverPortD
+* arGPSbasePortA
+* arGPSbasePortB
+* arXbeeNode
+* arXbeeCoordinator
+
+If you are using Teensy-LC for the compute box and runstop:
+* arComputeBoxArduino in the Teensy Section of the AutoRally rules file
+* arRunStop in the Teensy Section of the AutoRally rules file
+
+
 ### 2. Environment Variables
 
 When launching the platform, you will source a setup script which will setup the necessary environment variables used by AutoRally. These setup scripts all rely on the `setupEnvVariables.sh` script found in `autorally/autorally_util`.
