@@ -267,7 +267,7 @@ Install FlyCapture's dependencies with the following command:
 sudo apt-get install libgtkmm-2.4-1v5 libatkmm-1.6-dev libcairomm-1.0-dev libgtkglext1-dev libgtkglextmm-x11-1.2-0v5 libgtkglextmm-x11-1.2-dev libglademm-2.4-1v5 libglademm-2.4-1v5 libglademm-2.4-dev libglade2-dev
 ```
 
-[Download](https://www.ptgrey.com/support/downloads) the latest version of FlyCapture, 64-bit for Ubuntu 14.04, and install by executing the provided install script.
+[Download](https://www.ptgrey.com/support/downloads) the latest version of FlyCapture, 64-bit for your Ubuntu version, and install by executing the provided install script.
 
 **IMPORTANT:** During installation select 'no' if asked about making a symlink to any version of libraw1394, 'yes' to all others.
 
@@ -518,7 +518,7 @@ Install the NVIDIA driver
 sudo apt-get install nvidia-340
 ```
 
-Retrieve the CUDA repository package for Ubuntu 14.04 from the [CUDA download site] (https://developer.nvidia.com/cuda-downloads) and install it in the terminal.
+Retrieve the CUDA repository package for your Ubuntu version from the [CUDA download site] (https://developer.nvidia.com/cuda-downloads) and install it in the terminal.
 
 ```
 sudo dpkg -i cuda-repo-ubuntu1404_6.5-14_amd64.deb 
