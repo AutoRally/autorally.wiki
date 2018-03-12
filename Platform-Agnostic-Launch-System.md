@@ -57,7 +57,7 @@ The primary purpose of this script is to identify which chassis the compute box 
    
    In line _38_, replace `ARDUINO_DUE_SERIAL_NUMBER` with the serial number of your Arduino Due. (Refer to [1. Udev Rules](#1-udev-rules) for instructions on how to find this serial number.)
    
-   In line _40_, replace `CHASSIS_NAME` with a unique string identifier. (For example, we use "alpha" and "beta" to distinguish our two chassis.)
+   In line _40_, replace `CHASSIS_NAME` with a unique string identifier. (For example, we use "alpha" and "beta" to distinguish our chassis.)
    
    If you have a second chassis, uncomment lines _41_ through _43_ and insert the serial number and identifier for the second chassis.
    
@@ -66,13 +66,17 @@ The primary purpose of this script is to identify which chassis the compute box 
 * Camera Identifiers
    The ROS PointGrey Camera Driver identifies cameras by their serial number, so our launch system needs to know which cameras are connected and whether or not each camera is mounted on the left or right side of the car. We have simplified this process to two arrays in the script.
 
-   In line _53_, populate the array of serial numbers with the serial numbers for all cameras which are mounted on the right side of a platform. For example, a populated array might look like the following:
+   Populate the array of right camera serial numbers (`rightSerials`, likely line _53_), with the serial numbers for all cameras which are mounted on the right side of a platform(s). For example, a populated array might look like the following:
 
    ```
    rightSerials=("14092823" "15290005" "14092828")
    ```
 
-   In line _54_, populate the array of serial numbers with the serial numbers for all cameras which are mounted on the left side of a platform.
+   Populate the array of left camera serial numbers (`leftSerials`, likely line _54_), with the serial numbers for all cameras which are mounted on the left side of a platform(s).
+
+   ```
+   leftSerials=("14092523" "16290205" "14092877")
+   ```
 
 ### 3. Setup Scripts
 
