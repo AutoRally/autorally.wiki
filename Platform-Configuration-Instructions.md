@@ -129,7 +129,7 @@ Edit the /etc/rc.local file, and change the first line to: `#!/bin/bash -e`. The
 
 ```
 source /opt/ros/<ROS_VERSION>/setup.bash
-source <path to catkin workspace>/devel/setup.bash
+source [PATH_TO_CATKIN_WORKSPACE]/devel/setup.bash
 roscore
 ```
 
@@ -148,16 +148,21 @@ If you see `ERROR: Unable to communicate with master!` then roscore has failed t
 
 
 ## 5. Setup Compute Box Data Drive
-![alt text][note]  This step is only needed for AutoRally compute boxes if multiple drives are installed.
+![alt text][note]  This step is only needed for AutoRally compute boxes, and will create the folder where ROS logs will be stored.
 
+### If you have multiple drives installed, configure the secondary data drive:
 1. Use gparted to create a new MSDOS partition table on the drive with a single, primary ext4 partition.
 2. Add an entry to `/etc/fstab` to tell the OS to mount the data drive to `/media/data` when the machine starts, by running this command:
 
-   ```sudo echo "[partition path]    /media/data   ext4    defaults     0        2" >> /etc/fstab```
+   ```sudo echo "[PARTITION PATH]    /media/data   ext4    defaults     0        2" >> /etc/fstab```
 
 3. Give your user access to the data drive by running this command:
 
    ```sudo chown -R <username>:<username> /media/data```
+
+### If only have one driver, configure the data folder where ROS logs will be saved:
+
+    ```sudo mkdir /media/data```
 
 ## 6. Change Power Button Behavior
 
@@ -298,9 +303,9 @@ Cmnd_Alias ARCAMSET = /bin/chmod -R 777 /dev/bus/usb/
 * Write the file (Ctrl-O) and exit the editor (Ctrl-X).
 * Open the "Startup Applications" utility.
 * Select "Add".
-* Enter a meaningful name (ie. Camera Permissions), and paste the following line in the "Command:" field, replacing "muri" with your username, and ensuring that the path points to your cloned repo's location.
+* Enter a meaningful name (ie. Camera Permissions), and paste the following line in the "Command:" field, replacing "autorally" with your username, and ensuring that the path points to your cloned repo's location.
 ```
-<path to catkin workspace>/src/autorally/autorally_util/setCameraPermissions.sh
+[PATH_TO_CATKIN_WORKSPACE]/src/autorally/autorally_util/setCameraPermissions.sh
 ```
 * Click "Save" and close Startup Applications Preferences. You are done. Permissions will now be set when you log in.
 
