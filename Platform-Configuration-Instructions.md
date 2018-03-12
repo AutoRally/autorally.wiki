@@ -162,7 +162,7 @@ If you see `ERROR: Unable to communicate with master!` then roscore has failed t
 
 ### If only have one driver, configure the data folder where ROS logs will be saved:
 
-    ```sudo mkdir /media/data```
+    sudo mkdir /media/data
 
 ## 6. Change Power Button Behavior
 
