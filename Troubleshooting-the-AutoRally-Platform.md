@@ -75,3 +75,7 @@ should be 1.  If not, check that your 99-autoRally.rules for the line
 `ACTION=="add", SUBSYSTEM=="usb-serial", DRIVER=="ftdi_sio", ATTR{latency_timer}="1"`
 
 * ttyUSB0 part is arGPSroverPortA/B/D or XbeeNode
+
+## 9. USB and Serial Devices
+
+If you cannot talk to device, but it appears to power correctly, ensure that all data connections are correct.  In particular, serial devices are connected TX to RX and vice versa while USB devices are connected D+ to D+ and D- to D-.
