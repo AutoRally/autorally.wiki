@@ -4,9 +4,9 @@
 
 ## Introduction
 
-When preparing an AutoRally platform, there is some configuration that must be done on the compute box and operator control station (OCS) laptop so that all of the devices can communicate. The following instructions will guide you through this process. As noted at the beginning of each step, the first few steps are for both the compute box and the OCS laptop, and the later steps are only necessary for the the compute box.
+When preparing an AutoRally platform, there is some configuration that must be completed on the compute box and operator control station (OCS) laptop so that all of the devices can communicate. The following instructions will guide you through this process. Some steps are only required for the compute box or OCS, which is noted at the beginning of those steps.
 
-![alt text][note]  These instructions assume you have an AutoRally chassis and compute box constructed, and have completed the software setup instructions found in [`autorally/README.md`](https://github.com/AutoRally/autorally).
+![alt text][note]  These instructions assume you have an AutoRally chassis and compute box constructed, OCS laptop, and have completed the software setup instructions found in [`autorally/README.md`](https://github.com/AutoRally/autorally) on both the compute box and OCS machine.
 
 ## Contents
 1. [Install Tools](#1-install-tools)
