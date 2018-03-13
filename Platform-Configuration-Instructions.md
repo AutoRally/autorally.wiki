@@ -27,7 +27,6 @@ When preparing an AutoRally platform, there is some configuration that must be d
 16. [Configure GPU](#16-configure-gpu)
 17. [Configure Platform-Agnostic Launch System](#17-configure-platform-agnostic-launch-system)
 18. [Verification](#18-verification)
-19. [Troubleshooting](#19-troubleshooting)
 
 ## 1. Install Tools
 Install tools and software needed:
@@ -600,19 +599,3 @@ The first command will launch the AutoRally OCS GUI and core software that runs 
 To perform a distributed launch (launch everything from an OCS laptop when the OCS and platform are on the same network) you launch use the terminal alias configured for your platform and then launch the same 3 .launch files. The setup script run by the alias sets up all needed environment variables if configured correctly.
 
 **You now have a full configured AutoRally platform ready to run!** The next step is to work through the [Operating Procedures](https://github.com/AutoRally/autorally_platform_instructions) for complete platform operation instructions.
-
-## 19. Troubleshooting
-
-### GPS
-
-Three GPS cables were made during construction of the chassis and the compute box.  These are:
-
-1. The ribbon-cable to female HR-30 connector inside the GPS box on the chassis.
-2. The male-to-male HR-30 cable connecting the GPS box to the compute box.
-3. The GPS breakout cable inside the compute box.
-
-The HR-30 GPS connections are especially difficult to make correctly.  In particular, using the hand tools listed, even a well-made crimp will not shape the back of the pin correctly.  We found that it was necessary to shape the back of each pin -- male and female -- manually using pliers into a shape that was compact enough to fit into the holes on the HR-30 connectors.  A properly shaped pin will slide into the hole with a little resistance, will slide **completely** into the hole, and will result in a barely audible click when inserted correctly.  When inserted correctly no part of the back of the pin will be sticking out of the connector housing.  The Hemisphere GPS unit and the fan in the GPS box should both power on when the shore power cable is inserted into the compute box.
-
-### USB and Serial Devices
-
-Ensure that all data connections are correct.  In particular, serial devices are connected TX to RX and vice versa while USB devices are connected D+ to D+ and D- to D-.
