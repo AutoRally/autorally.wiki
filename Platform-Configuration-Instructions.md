@@ -517,17 +517,11 @@ Install the NVIDIA driver
 sudo apt-get install nvidia-340
 ```
 
-Retrieve the CUDA repository package for your Ubuntu version from the [CUDA download site] (https://developer.nvidia.com/cuda-downloads) and install it in the terminal.
-
-```
-sudo dpkg -i cuda-repo-ubuntu1404_6.5-14_amd64.deb 
-sudo apt-get update
-sudo apt-get install cuda
-```
+Retrieve the CUDA repository package for your Ubuntu version from the [CUDA download site](https://developer.nvidia.com/cuda-downloads) and install it in the terminal.  Install CUDA 9.1 for Linux, x86_64, Ubuntu, 16.04, deb (network).  Follow the instructions given in the CUDA install page.
 
 Add the path to the `~/.bashrc` file
 ```
-export CUDA_HOME=/usr/local/cuda-6.5 
+export CUDA_HOME=/usr/local/cuda 
 export LD_LIBRARY_PATH=${CUDA_HOME}/lib64:$LD_LIBRARY_PATH
  
 PATH=${CUDA_HOME}/bin:${PATH} 
