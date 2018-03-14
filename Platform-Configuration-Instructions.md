@@ -123,7 +123,7 @@ sudo chronyd -f [PATH_TO_CATKIN_WORKSPACE]/src/autorally/autorally_util/chronyCl
 
 Verify chrony is working by typing ```chronyc sources```. The output from a configured compute box is shown below. Note that the local time sources GPS, PPS1, and PPS0 are shown. On an OCS machine, the local time sources should be the hostname of all compute boxes.
 
-![alt text](doc/chrony_screenshot.png.png "Chrony Screenshot")
+![](https://github.com/AutoRally/autorally/blob/kinetic-devel/doc/chrony_screenshot.png)
 
 ## 4. Set roscore to auto start
 ![alt text][note]  This step is only needed for AutoRally compute boxes.
