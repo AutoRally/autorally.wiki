@@ -34,6 +34,7 @@ Install tools and software needed:
     sudo apt-get install chrony gpsd-clients cutecom lm-sensors acpi sysv-rc-conf indicator-multiload libopencv-dev
 
 Install latest version of [Arduino IDE](https://www.arduino.cc/en/Main/Software)
+
 Install latest version of [Nvidia Management Library Python bindings](https://pypi.python.org/pypi/nvidia-ml-py)
 
 Uninstall the modem manager:
