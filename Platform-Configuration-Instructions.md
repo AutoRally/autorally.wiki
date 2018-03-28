@@ -235,7 +235,7 @@ Scan system for sensors, answer yes to all questions
 `sudo sensors-detect`
 
 ### Double check sensors setup
-If you run the `sensors` command, you should see an entry for coretemp-isa-#### and an entry for nxt6791-isa-####
+If you run the `sensors` command, you should see an entry for coretemp-isa-#### and an entry like nxt6791-isa-#### or nct6793-isa-####
 
 ### Setup iwconfig permissions
 `iwconfig` only shows link quality measures to the root user. In order for our software to get this information automatically, we must allow `sudo iwconfig` to be run without requiring the sudoers password. To do this, add the following line to /etc/sudoers through the `sudo visudo` editor.
