@@ -87,6 +87,21 @@ Launch sysv-rc-conf with the following command:
 
 Find "chrony" and "gpsd" in the "service" column and toggle the services off for every RunLevel. Each column represents a RunLevel and an "X" indicates that the service is enabled at that RunLevel.
 
+##### For Ubuntu 16.04
+
+```
+sudo systemctl stop systemd-timesyncd
+sudo systemctl disable systemd-timesyncd
+sudo service chrony stop
+sudo update-rc.d -f chrony remove
+```
+
+Reboot and verify that chrony is disabled by running 
+
+```
+service --status-all
+```
+
 
 ### Complete Configuration Templates
 
