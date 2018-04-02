@@ -263,15 +263,18 @@ To setup access to the M4-ATX powersupply, you'll need to install the M4API from
 
         <username> ALL=(root) NOPASSWD: /usr/bin/m4ctl
 
+7. Add udev permissions for the power supply.
+
+        sudo sh -c "echo 'SUBSYSTEM=="usb", ATTRS{idVendor}=="04d8", ATTRS{idProduct}=="d001", MODE="0666"' >> /etc/udev/rules.d/40-m4ctl.rules"
+
 7. With the power supply USB connected to the computer, run the following command to configure the cutoff voltage of the power supply using the m4ctl software that was just installed:
 
-        m4ctl -config VIN_MIN_ON 18.5
-        m4ctl -config VIN_MIN_START 18.5
-        SUBSYSTEM=="usb", ATTRS{idVendor}=="04d8", ATTRS{idProduct}=="d001", MODE="0666"
+        sudo m4ctl -config VIN_MIN_ON 18.5
+        sudo m4ctl -config VIN_MIN_START 18.5
 
 8. Confirm the settings were saved:
 
-    m4ctl -config VIN_MIN_ON
+        sudo m4ctl -config VIN_MIN_ON
 
 
 ![alt text][note]  It is suspected, though not thoroughly verified, that m4api will work with the ASUS Z87I-Deluxe motherboards _ONLY_ when plugged into the lowest port of the 4-port USB-3.0 tower. See highlight in the image below.
