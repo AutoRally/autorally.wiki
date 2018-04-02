@@ -265,8 +265,9 @@ To setup access to the M4-ATX powersupply, you'll need to install the M4API from
 
 7. With the power supply USB connected to the computer, run the following command to configure the cutoff voltage of the power supply using the m4ctl software that was just installed:
 
-    m4ctl -config VIN_MIN_ON 18.5
-    m4ctl -config VIN_MIN_START 18.5
+        m4ctl -config VIN_MIN_ON 18.5
+        m4ctl -config VIN_MIN_START 18.5
+        SUBSYSTEM=="usb", ATTRS{idVendor}=="04d8", ATTRS{idProduct}=="d001", MODE="0666"
 
 8. Confirm the settings were saved:
 
