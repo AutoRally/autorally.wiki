@@ -69,12 +69,20 @@ If `umask 0022` does not work, try below.
 
 ## 8. Xbee / GPS delay
 
+If data seems to be delayed over XBee try:
+
 * `cat /sys/bus/usb-serial/devices/ttyUSB0/latency_timer`
 should be 1.  If not, check that your 99-autoRally.rules for the line 
 
 `ACTION=="add", SUBSYSTEM=="usb-serial", DRIVER=="ftdi_sio", ATTR{latency_timer}="1"`
 
-* ttyUSB0 part is arGPSroverPortA/B/D or XbeeNode
+* ttyUSB0 part is arGPSroverPortA/B/D or XbeeNode before udev assigns the alias
+
+In the OCS, a message **No data from RF** indicated that the XbeeNode on the compute box is not receiving any information from the XbeeCoordinator, which includes GPS RTK corrections and runstop information from the runstop box. To debug:
+- Are the runstop box and GPS base station plugged into the OCS laptop?
+- Is the base station launched?
+- Are the Xbee antennas on the compute box and runstop box tighened and undamaged?
+- Is something metal close to one of the antennas and blocking the signal?
 
 ## 9. USB and Serial Devices
 
