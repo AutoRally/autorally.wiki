@@ -53,22 +53,20 @@ Once you have static IP addresses assigned, follow these steps to enable ROS to 
 2. Add all other devices (compute boxes and OCS laptops) to `/etc/hosts` on each computer. Each entry should look like this:
 
    ```192.168.<XXX>.<XXX> <hostname>```
-3. Create an SSH key for your computer, if you don't already have one:
+3. For each computer (compute box and OCS laptop), create an SSH key, if it already doesn't have one:
 
    ```ssh-keygen -t rsa -C "<your_email@example.com>"```
 4. If you are setting up an AutoRally compute box, do the following for each OCS laptop
-   1. SSH into the OCS laptop:
-
-      ```ssh <remote username>@<remote hostname>```
-   2. Copy your key to that OCS laptop:
-
-      ```ssh-copy-id <your username>@<your hostname>```
-   3. SSH back into your compute box (from the OCS laptop, via the SSH connection you already have open):
-
-      ```ssh <your username>@<your hostname>```
-   4. Copy the OCS laptop's key to your compute box:
+   1. Copy the OCS laptop's key to your compute box:
 
       ```ssh-copy-id <remote username>@<remote hostname>```
+   2. SSH into the OCS laptop:
+
+      ```ssh <remote username>@<remote hostname>```
+   3. Copy your key to that OCS laptop:
+
+      ```ssh-copy-id <your username>@<your hostname>```
+      
 
 ## 3. Clock synchronization setup (chrony and gpsd)
 We use chrony to synchronize the clocks on all computers within a distributed ROS system. The robot acts as an NTP server, and all external machines synchronize their clocks to the robot's. The compute box on the robot synchronizes its clock to the reported GPS time coupled with the GPSs PPS signal using chrony and gpsd. GPS satellites are a stratum 0 clock, so the chrony server on the robot is configured as a stratum 1 clock.
