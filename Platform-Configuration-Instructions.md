@@ -446,17 +446,13 @@ Do not disconnect after configuring Port B and issuing `$JSAVE`.
 #### Port D: arGPSRoverPortD
 Port D will be configured from Port B.  Issue these commands while connected to Port B.
 ```
-$JBAUD,115200,PORTD
-$JMODE,BASE,YES,PORTD
+$JBAUD,9600,PORTD,SAVE
 $JASC,RTCM3,1,PORTD
 $JASC,PSAT,RTKPROG,1,PORTD
 $JASC,PSAT,RTKSTAT,1,PORTD
-$JRTK,5,1,PORTD
-$JMODE,GLOFIX,YES,PORTD
-$JMODE,GPSONLY,NO,PORTD
 $JSAVE
 ```
-Issue the command `$JSHOW` and verify that the output matches that shown below. Note: `$>JSHOW,POS` does not have to show the same values as below.
+Issue the command `$JSHOW` and verify that the output matches that shown below. Note: `$>JSHOW,POS` does not have to show the same values as below.  Note: the line `$>JSHOW,DIFF,BEACON,NONE` may show something other than `NONE` at the end
 ```
 $>JSHOW,BAUD,115200
 $>JSHOW,ASC,GPGGA,1.0
@@ -474,7 +470,7 @@ $>JSHOW,ASC,GNGSA,1.0,OTHER
 $>JSHOW,ASC,GLGSV,1.0,OTHER
 $>JSHOW,ASC,RTKSTAT,1.0,OTHER
 $>JSHOW,ASC,RTKPROG,1.0,OTHER
-$>JSHOW,BAUD,115200,PORTD
+$>JSHOW,BAUD,9600,PORTD
 $>JSHOW,ASC,ROX,1,PORTD
 $>JSHOW,ASC,RTCM3,1,PORTD
 $>JSHOW,DIFF,BEACON,NONE
@@ -487,7 +483,7 @@ $>JSHOW,SMOOTH,LONG900
 $>JSHOW,FREQ,1545.5300,600,AUTO
 $>JSHOW,AGE,2700
 $>JSHOW,THISPORT,PORTB
-$>JSHOW,MODES,BASE,GLOFIX,SURETRACK
+$>JSHOW,MODES,GLOFIX,SURETRACK
 ```
 
 ## 13. Configure Chassis Microcontroller
