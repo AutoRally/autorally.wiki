@@ -540,14 +540,14 @@ Using the Arduino IDE:
 - Install [Lord Microstrain MIPS Monitor and MIPS Iron Calibration tools](http://www.microstrain.com/software) in VM
 - Connect IMU to VM
     - Select `Devices->USB->Lord Microstrain Lord Inertial Sensor`
-- Configure Estimation Filter to use magnetometer
-    - In MIP Monitor select `Settings->Device`
+- Configure Estimation Filter to use magnetometer in MIP Monitor
+    - Select `Settings->Device`
     - Set `Estimation Filter->EF Aiding->Heading Aiding` to `Magnetometer`
     - Select `OK`
-- Save settings: 
+- Save settings in MIP Monitor:
     - `Settings->Save Current Settings...`
 
-- Calibrate IMU
+- Calibrate the IMU According to IMU Manual using the MIP Iron Calibration Tool
 
 
 ## 17. Configure GPU
