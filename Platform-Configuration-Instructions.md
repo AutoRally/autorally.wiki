@@ -530,7 +530,7 @@ Using the Arduino IDE:
     - Compile and upload the file `autorally_core/src/RunStop/RunStop_teensy/RunStop_teensy.ino` to the runstop Teensy-LC
 
 ## 16. Configure and Calibrate IMU
-![alt text][note]  This step is only for AutoRally compute boxes with a Lord Microstrain IMU.
+![alt text][note]  This step is only for AutoRally compute boxes with a Lord Microstrain IMU. The IMU has to be calibrated in place within to compute box, ideally out at your test site.
 
 - Install VM on compute box with Windows image, we recommend VirtualBox
     - Give vboxusers access to USB ports (replace $USER with your username):
