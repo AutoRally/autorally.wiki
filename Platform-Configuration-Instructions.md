@@ -24,9 +24,10 @@ When preparing an AutoRally platform, there is some configuration that must be c
 13. [Configure Chassis Microcontroller](#13-configure-chassis-microcontroller)
 14. [Configure Compute Box Microcontroller](#14-configure-compute-box-microcontroller)
 15. [Configure RunStop Microcontroller](#15-configure-runstop-microcontroller)
-16. [Configure GPU](#16-configure-gpu)
-17. [Configure Platform-Agnostic Launch System](#17-configure-platform-agnostic-launch-system)
-18. [Verification](#18-verification)
+16. [Configure and Calibrate IMU](#16-configure-and-calibrate-imu)
+17. [Configure GPU](#16-configure-gpu)
+18. [Configure Platform-Agnostic Launch System](#17-configure-platform-agnostic-launch-system)
+19. [Verification](#18-verification)
 
 ## 1. Install Tools
 Install tools and software needed:
@@ -546,7 +547,7 @@ Using the Arduino IDE:
 - Calibrate IMU
 
 
-## 16. Configure GPU
+## 17. Configure GPU
 ![alt text][note]  This step is only needed for AutoRally compute boxes with an Nvidia GPU.
 
 Install the NVIDIA driver
@@ -580,12 +581,12 @@ sudo apt-get install unity
 Finally, reboot the compute box.
 
 
-## 17. Configure Platform-Agnostic Launch System
+## 18. Configure Platform-Agnostic Launch System
 
 Follow the instructions [here](https://github.com/AutoRally/autorally/wiki/Platform-Agnostic-Launch-System) to configure the Platform-Agnostic Launch System using the serial number of the devices plugged into the compute box that were recorded during the compute box build.
 
 
-## 18. Verification
+## 19. Verification
 
 ### Cameras
 
