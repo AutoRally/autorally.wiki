@@ -533,10 +533,13 @@ Using the Arduino IDE:
 ![alt text][note]  This step is only for AutoRally compute boxes with a Lord Microstrain IMU.
 
 - Install VM on compute box with Windows image, we recommend VirtualBox
-    - Give vboxusers access to USB ports (replace $USER with your username): `sudo usermod -aG vboxusers $USER`
+    - Give vboxusers access to USB ports (replace $USER with your username):
+
+     `sudo usermod -aG vboxusers $USER`
+
 - Install [Lord Microstrain MIPS Monitor and MIPS Iron Calibration tools](http://www.microstrain.com/software) in VM
 - Connect IMU to VM
-    -Select `Devices->USB_>Lord Microstrain Lord Inertial Sensor`
+    - Select `Devices->USB->Lord Microstrain Lord Inertial Sensor`
 - Configure Estimation Filter to use magnetometer
     - In MIP Monitor select `Settings->Device`
     - Set `Estimation Filter->EF Aiding->Heading Aiding` to `Magnetometer`
