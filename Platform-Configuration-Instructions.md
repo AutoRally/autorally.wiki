@@ -528,6 +528,24 @@ Using the Arduino IDE:
     - Select the Teensy-LC board and the appropriate port
     - Compile and upload the file `autorally_core/src/RunStop/RunStop_teensy/RunStop_teensy.ino` to the runstop Teensy-LC
 
+## 16. Configure and Calibrate IMU
+![alt text][note]  This step is only for AutoRally compute boxes with a Lord Microstrain IMU.
+
+- Install VM on compute box with Windows image, we recommend VirtualBox
+    - Give vboxusers access to USB ports (replace $USER with your username): `sudo usermod -aG vboxusers $USER`
+- Install [Lord Microstrain MIPS Monitor and MIPS Iron Calibration tools](http://www.microstrain.com/software) in VM
+- Connect IMU to VM
+    -Select `Devices->USB_>Lord Microstrain Lord Inertial Sensor`
+- Configure Estimation Filter to use magnetometer
+    - In MIP Monitor select `Settings->Device`
+    - Set `Estimation Filter->EF Aiding->Heading Aiding` to `Magnetometer`
+    - Select `OK`
+- Save settings: 
+    - `Settings->Save Current Settings...`
+
+- Calibrate IMU
+
+
 ## 16. Configure GPU
 ![alt text][note]  This step is only needed for AutoRally compute boxes with an Nvidia GPU.
 
