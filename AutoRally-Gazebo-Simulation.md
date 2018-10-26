@@ -1,3 +1,55 @@
+# Introduction
+The AutoRally simulation environment uses Gazebo as the simulation environment. All of the configuration and code run in simulation is broken up into two package autorally_gazebo and autorally_description.
+
+## autorally_gazebo
+The directory nodes contains the code run only during simulation.
+
+#### autorally_controller.py
+Interfaces with the controllers that directly control actuation in gazebo.
+
+#### ground_truth_republisher.py
+Takes in the gazebo model states and publishes a ground truth state.
+
+## autorally_description
+Contains most of the configuration files for gazebo. The urdf folder contains the 4 important model folders
+
+#### models
+Contains the sdf configuration for the custom models used in simulation. 
+
+#### worlds
+Contains all of the .world files that represent the different gazebo worlds. World files are made up of models that are defined in models folder.
+
+#### cad
+Contains the actual .dae files that are used in the model folder
+
+#### textures
+Contains the images that are used to generate custom textures that are used in materials for the custom models
+
+# Tracks
+
+## Marietta Track
+TODO: include track image
+
+#### How to launch the world without a vehicle
+
+```roslaunch autorally_gazebo autoRallyTrackWorld.launch```
+
+#### How to launch the world with a single platform
+
+```roslaunch autorally_gazebo autoRallyTrackGazeboSim.launch```
+
+## CCRF Track
+TODO: include track image
+
+#### How to launch the world without a vehicle
+
+```roslaunch autorally_gazebo autoRallyTrackCCRFWorld.launch```
+
+#### How to launch the world with a single platform
+
+```roslaunch autorally_gazebo autoRallyTrackCCRFGazeboSim.launch```
+
+# Multiple Vehicles
 ## Default Launch
 Running code with multiple vehicles in simulation requires complete namespace separation of topics published and subscribed to by gazebo along with an instance of each node for each vehicle. This is because, by design, each physical AutoRally platform is designed to run as a self-contained ROS system with its own master. The multiple cars launch file pushes each vehicle into its own namespace: `/alpha/*` and `/beta/*` with the option of adding the same prefix to both vehicles). By default the following nodes are spawned from the `autoRallyTrackMultipleCarsGazeboSim.launch` file. An instance should exist for each vehicle.
 
