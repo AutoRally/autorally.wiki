@@ -25,9 +25,14 @@ Contains the actual .dae files that are used in the model folder
 #### textures
 Contains the images that are used to generate custom textures that are used in materials for the custom models
 
-# Tracks
+# Running The Simulation
 
-## Marietta Track
+## Tracks
+The repository has two different track that can be run 
+
+### Marietta Track
+There are two versions of the marietta track, one with just the track and one with other objects around the track.
+
 TODO: include track image
 
 #### How to launch the world without a vehicle
@@ -38,7 +43,16 @@ TODO: include track image
 
 ```roslaunch autorally_gazebo autoRallyTrackGazeboSim.launch```
 
-## CCRF Track
+#### How to change what world is used
+Go into the autoRallyTrackWorld.launch file and change the line 
+
+```<arg name="world_name" default="model://urdf/worlds/populated_marietta.world"/>```
+
+to
+
+```<arg name="world_name" default="model://urdf/worlds/empty_sky_AR.world"/>```
+
+### CCRF Track
 TODO: include track image
 
 #### How to launch the world without a vehicle
