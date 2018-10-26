@@ -27,6 +27,10 @@ Contains the images that are used to generate custom textures that are used in m
 
 # Running The Simulation
 
+## General Notes
+
+Instead of running the state estimator a ground truth state is published by the simulation environment by default. The pose is relative to /odom and is publsihed on the topic /ground_truth/state
+
 ## Tracks
 The repository has two different track that can be run 
 
