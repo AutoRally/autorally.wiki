@@ -1,3 +1,5 @@
+[note]: note_icon.png "Note"
+
 # Introduction
 The AutoRally simulation environment uses Gazebo as the simulation environment. All of the configuration and code run in simulation is broken up into two package autorally_gazebo and autorally_description.
 
