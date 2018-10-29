@@ -34,6 +34,11 @@ Contains the images that are used to generate custom textures that are used in m
 Instead of running the state estimator a ground truth state is published by the simulation environment by default. The pose is relative to /odom and is publsihed on the topic 
 ```/ground_truth/state```
 
+### Running The State Estimator
+
+
+![alt text][note] By default the state estimator is not launched by the simulation environment. If you would like to use the state estimator in simulation launch it before moving the vehicle.
+
 ## Tracks
 The repository has two different track that can be run 
 
