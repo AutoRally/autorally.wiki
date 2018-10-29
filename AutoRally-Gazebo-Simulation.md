@@ -60,6 +60,8 @@ to
 ### CCRF Track
 TODO: include track image
 
+![alt text][note] The ccrf track boundary has collisions disabled.
+
 #### How to launch the world without a vehicle
 
 ```roslaunch autorally_gazebo autoRallyTrackCCRFWorld.launch```
