@@ -9,4 +9,4 @@ Welcome to the Autorally wiki!
 * [Waypoint Following](https://github.com/AutoRally/autorally/wiki/Waypoint-Following)
 * [Constant Speed](https://github.com/AutoRally/autorally/wiki/Constant-Speed)
 * [MPPI Controller](https://github.com/AutoRally/autorally/wiki/Model-Predictive-Path-Integral-Controller-(MPPI))
-* [Running Multiple Platforms In Simulation](https://github.com/AutoRally/autorally/wiki/Running-Multiple-Vehicles-In-Simulation-(Gazebo))
+* [Running Vehicles in Simulation](https://github.com/AutoRally/autorally/wiki/AutoRally-Gazebo-Simulation)
