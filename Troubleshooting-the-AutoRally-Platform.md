@@ -87,3 +87,7 @@ In the OCS, a message **No data from RF** indicated that the XbeeNode on the com
 ## 9. USB and Serial Devices
 
 If you cannot talk to device, but it appears to power correctly, ensure that all data connections are correct.  In particular, serial devices are connected TX to RX and vice versa while USB devices are connected D+ to D+ and D- to D-.
+
+## 10. ROS Node Crashes
+
+If ROS nodes are crashing and there are no informative errors (this may happen if roslaunch script ends up remotely launching a node on another computer), run `rqt_console`. The console should have informative errors posted.
