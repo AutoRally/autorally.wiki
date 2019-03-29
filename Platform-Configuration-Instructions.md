@@ -281,7 +281,7 @@ To setup access to the M4-ATX powersupply, you'll need to install the M4API from
 ![](m4api-usb.JPG)
 
 ## 10. Setup Cameras
-![alt text][note]  This step is for AutoRally compute boxes with USB3.0 cameras.
+![alt text][note]  This step is for AutoRally compute boxes with USB3.0 cameras. If the platform is to use a Point Grey Flea 3 camera, install the FlyCapture2 SDK. If the platform is to use a FLIR Blackfly S camera, install the Spinnaker SDK. 
 
 #### Install FlyCapture
 Install FlyCapture's dependencies with the following command:
@@ -295,6 +295,19 @@ sudo apt-get install libgtkmm-2.4-1v5 libatkmm-1.6-dev libcairomm-1.0-dev libgtk
 **IMPORTANT:** During installation select 'no' if asked about making a symlink to any version of libraw1394, 'yes' to all others.
 
 You should now be able to connect a PointGrey camera into the machine and view it by running `flycap`.
+
+#### Install Spinnaker
+
+[Download](https://www.ptgrey.com/support/downloads) the latest version of Spinnaker (selecting "Blackfly S" as the product family) for your version of Ubuntu. Extract the archive, and refer to the README sections 1.1 and 3 to install Spinnaker and its dependencies.
+
+You should now be able to connect a FLIR camera and view a feed by running `spinview`.
+
+Until [this PR](https://github.com/ros-drivers/flir_camera_driver/pull/16) is merged, a fork of ROS's flir_camera_driver must be used.
+
+```
+cd ~/catkin_ws/src
+git clone https://github.com/ebretl/flir_camera_driver.git
+```
 
 #### Expand allowable USB packet size
 _From PointGrey's Technical Application Note, [Using Linux with USB 3.0](https://www.ptgrey.com/tan/10685)_
