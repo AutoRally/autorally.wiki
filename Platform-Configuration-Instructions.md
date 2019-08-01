@@ -32,7 +32,12 @@ When preparing an AutoRally platform, there is some configuration that must be c
 ## 1. Install Tools
 Install tools and software needed:
 
-    sudo apt-get install chrony gpsd-clients cutecom lm-sensors acpi sysv-rc-conf indicator-multiload libopencv-dev
+    sudo apt install chrony gpsd-clients cutecom lm-sensors acpi indicator-multiload libopencv-dev
+
+If using Ubuntu 16.04, also run:
+
+    sudo apt install sysv-rc-conf
+
 
 Install latest version of [Arduino IDE](https://www.arduino.cc/en/Main/Software) and [Teensyduino Software](https://www.pjrc.com/teensy/teensyduino.html). You may have to put the Teensyduino installer in the arduino software folder (i.e. arduino-1.8.5/ not the Arduino/ folder in home) for it install successfully.
 
@@ -40,7 +45,7 @@ Install latest version of [Nvidia Management Library Python bindings](https://py
 
 Uninstall the modem manager:
 
-    sudo apt-get remove modemmanager
+    sudo apt remove modemmanager
 
 ## 2. Configure IP addresses and ssh permissions
 For the ROS distributed launch system to work, your compute boxes and OCS laptops will need to have static IP addresses assigned and be on the same network. We suggest assigning in the 192.168.XXX.XXX range, but this is not a requirement.
