@@ -34,11 +34,6 @@ Install tools and software needed:
 
     sudo apt install chrony gpsd-clients cutecom lm-sensors acpi indicator-multiload libopencv-dev
 
-If using Ubuntu 16.04, also run:
-
-    sudo apt install sysv-rc-conf
-
-
 Install latest version of [Arduino IDE](https://www.arduino.cc/en/Main/Software) and [Teensyduino Software](https://www.pjrc.com/teensy/teensyduino.html). You may have to put the Teensyduino installer in the arduino software folder (i.e. arduino-1.8.5/ not the Arduino/ folder in home) for it install successfully.
 
 Install latest version of [Nvidia Management Library Python bindings](https://pypi.python.org/pypi/nvidia-ml-py)
@@ -85,13 +80,11 @@ By default, chronyd and gpsd will start automatically on boot. This must first b
 
 
 #### Disable autostart
-Launch sysv-rc-conf with the following command:
+Disable `chrony` and `gpsd` on startup:
 
-`sudo sysv-rc-conf`
+`sudo systemctl disable chrony gpsd`
 
-Find "chrony" and "gpsd" in the "service" column and toggle the services off for every RunLevel. Each column represents a RunLevel and an "X" indicates that the service is enabled at that RunLevel.
-
-##### For Ubuntu 16.04
+Then run
 
 ```
 sudo systemctl stop systemd-timesyncd
