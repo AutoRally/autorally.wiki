@@ -147,7 +147,7 @@ Edit the /etc/rc.local file, and change the first line to: `#!/bin/bash -e`. The
 ```
 source /opt/ros/<ROS_VERSION>/setup.bash
 source [PATH_TO_CATKIN_WORKSPACE]/devel/setup.bash
-roscore
+roscore&
 ```
 
 Restart and verify that roscore has started by running
