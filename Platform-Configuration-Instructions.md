@@ -36,6 +36,8 @@ Install tools and software needed:
 
 Install latest version of [Arduino IDE](https://www.arduino.cc/en/Main/Software) and [Teensyduino Software](https://www.pjrc.com/teensy/teensyduino.html). You may have to put the Teensyduino installer in the arduino software folder (i.e. arduino-1.8.5/ not the Arduino/ folder in home) for it install successfully.
 
+Note: you can also install the arduino IDE with ```sudo apt install arduino```
+
 Install latest version of [Nvidia Management Library Python bindings](https://pypi.python.org/pypi/nvidia-ml-py)
 
 Uninstall the modem manager:
