@@ -120,15 +120,15 @@ In `autorally/autorally_util/`, you will find two chrony configuration templates
 ### Configure chrony to start using the appropriate .conf file on startup
 
 #### Compute Box (chronyServer.conf)
-Add the following lines to /etc/rc.local. Make sure to update the location of the chronyServer.conf file where required.
+Copy `[PATH_TO_CATKIN_WORKSPACE]/src/autorally/autorally_util/chronyServer.conf` to `/etc/chrony/chronyServer.conf`. Add the following line to `/etc/rc.local`:
 ```
-sudo chronyd -f [PATH_TO_CATKIN_WORKSPACE]/src/autorally/autorally_util/chronyServer.conf -r
+sudo chronyd -f /etc/chrony/chronyServer.conf
 ```
 
 #### Operator Control Station (OCS) Laptop (chronyClient.conf)
-Add the following lines to /etc/rc.local. Make sure to update the location of the chronyClient.conf file where required.
+Copy `[PATH_TO_CATKIN_WORKSPACE]/src/autorally/autorally_util/chronyClient.conf` to `/etc/chrony/chronyClient.conf`. Add the following line to `/etc/rc.local`:
 ```
-sudo chronyd -f [PATH_TO_CATKIN_WORKSPACE]/src/autorally/autorally_util/chronyClient.conf -r
+sudo chronyd -f /etc/chrony/chronyClient.conf -r
 ```
 
 ![alt text][note]  You will need to restart the computer to start chrony with the new configuration.
