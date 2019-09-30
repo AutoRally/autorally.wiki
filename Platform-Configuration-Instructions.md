@@ -196,7 +196,7 @@ Run the following command to change the power button's behavior to shutdown the 
 ### Enable automatic login.
 ![alt text][note]  This step is only needed for AutoRally compute boxes.
 1. Open System Settings
-2. Click the User Accounts button
+2. For 16.04, click the User Accounts button. For 18.04, click Details, then Users.
 3. Click the Unlock button and enter your password when requested.
 4. Turn ON automatic login
 
