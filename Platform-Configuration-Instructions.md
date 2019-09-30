@@ -202,9 +202,13 @@ Run the following command to change the power button's behavior to shutdown the 
 
 ### Disable lock screen password prompt.
 1. Open System Settings
+For 16.04:
 2. Click the Brightness and Lock button
 3. Turn Lock off
 4. Uncheck "Require my password when waking from suspend."
+For 18.04:
+2. Click Privacy, then Screen Lock.
+3. Turn Automatic Screen Lock off.
 
 ## 8. Setup on-board sensors
 
