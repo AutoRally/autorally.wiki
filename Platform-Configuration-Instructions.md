@@ -169,7 +169,7 @@ Copy the AutoRally udev rules to the udev folder:
 
    ```sudo cp [PATH_TO_CATKIN_WORKSPACE]/src/autorally/autorally_util/99-autoRally.rules /etc/udev/rules.d/```
 
-## 5. Setup Compute Box Data Drive
+## 6. Setup Compute Box Data Drive
 ![alt text][note]  This step is only needed for AutoRally compute boxes, and will create the folder where ROS logs will be stored.
 
 ### If you have multiple drives installed, configure the secondary data drive:
@@ -186,7 +186,7 @@ Copy the AutoRally udev rules to the udev folder:
 
     sudo mkdir /media/data
 
-## 6. Change Power Button Behavior
+## 7. Change Power Button Behavior
 
 ![alt text][note]  This step is only needed for AutoRally compute boxes.
 
@@ -194,7 +194,7 @@ Run the following command to change the power button's behavior to shutdown the 
 
 `gsettings set org.gnome.settings-daemon.plugins.power button-power shutdown`
 
-## 7. Disable Login and Lock Screen Password Prompts
+## 8. Disable Login and Lock Screen Password Prompts
 
 ![alt text][note]  This step is only needed for AutoRally compute boxes.
 
@@ -217,7 +217,7 @@ For 18.04:
 2. Click Privacy, then Screen Lock.
 3. Turn Automatic Screen Lock off.
 
-## 8. Setup on-board sensors
+## 9. Setup on-board sensors
 
 ![alt text][note]  This step is only needed for AutoRally compute boxes.
 
@@ -250,7 +250,7 @@ If you run the `sensors` command, you should see an entry for coretemp-isa-#### 
 
 `<username> ALL=(root) NOPASSWD: /sbin/iwconfig`
 
-## 9. Install M4api and Configure Cutoff Voltage
+## 10. Install M4api and Configure Cutoff Voltage
 
 ![alt text][note]  This step is only needed for AutoRally compute boxes with the Mini-Box M4-ATX power supply.
 
@@ -289,7 +289,7 @@ To setup access to the M4-ATX powersupply, you'll need to install the M4API from
 
 ![](m4api-usb.JPG)
 
-## 10. Setup Cameras
+## 11. Setup Cameras
 ![alt text][note]  This step is for AutoRally compute boxes with USB3.0 cameras. If the platform is to use a Point Grey Flea 3 camera, install the FlyCapture2 SDK. If the platform is to use a FLIR Blackfly S camera, install the Spinnaker SDK. 
 
 #### Install FlyCapture
@@ -354,7 +354,7 @@ Cmnd_Alias ARCAMSET = /bin/chmod -R 777 /dev/bus/usb/
 ```
 * Click "Save" and close Startup Applications Preferences. You are done. Permissions will now be set when you log in.
 
-## 11. Configure XBees
+## 12. Configure XBees
 1. Download and install [XCTU](http://www.digi.com/products/wireless-wired-embedded-solutions/zigbee-rf-modules/xctu)
 
 ![alt text][note]  The rest of this step is for AutoRally compute boxes and if you are configuring a Runstop box.
@@ -379,7 +379,7 @@ Cmnd_Alias ARCAMSET = /bin/chmod -R 777 /dev/bus/usb/
 
    ![alt text][note]  Each XBee needs to have a unique Node Identifier (NI) (ie. XBEECOORDINATOR1, XBEECOORDINATOR2, XBEEPLATFORM1, XBEEPLATFORM2, etc...)
 
-## 12. Configure GPS
+## 13. Configure GPS
 Configuration instructions for the hemisphere Hemisphere R320 base station and Eclipse P303 rover.
 
 ### RTK Base Station
@@ -509,7 +509,7 @@ $>JSHOW,THISPORT,PORTB
 $>JSHOW,MODES,GLOFIX,SURETRACK
 ```
 
-## 13. Configure Chassis Microcontroller
+## 14. Configure Chassis Microcontroller
 ![alt text][note]  This step is only needed for an AutoRally chassis, and should have been completed during the chassis build.
 
 Connect the USB cable from the chassis electronics box to your computer.
@@ -524,7 +524,7 @@ Using the Arduino IDE:
     - Select the Teensy 3.6 board and the appropriate port.
     - Compile and upload the file `autorally_core/src/autorally_chassis/autorally_chassis_teensy/autorally_chassis_teensy.ino` to the chassis Teensy 3.6.
 
-## 14. Configure Compute Box Microcontroller
+## 15. Configure Compute Box Microcontroller
 ![alt text][note] This step is only needed for AutoRally compute boxes, and should have been completed during the build.
 
 Using the Arduino IDE on the AutoRally compute box:
@@ -537,7 +537,7 @@ Using the Arduino IDE on the AutoRally compute box:
     - Compile and upload the file `autorally_core/src/camera_trigger/camera_trigger_teensy/camera_trigger_teensy.ino` to the compute box Teensy-LC
 
 
-## 15. Configure Runstop Microcontroller
+## 16. Configure Runstop Microcontroller
 ![alt text][note]  This step should have been completed during the compute box build.
 
 Connect the microcontroller in the runstop box to your computer
@@ -551,7 +551,7 @@ Using the Arduino IDE:
     - Select the Teensy-LC board and the appropriate port
     - Compile and upload the file `autorally_core/src/RunStop/RunStop_teensy/RunStop_teensy.ino` to the runstop Teensy-LC
 
-## 16. Configure and Calibrate IMU
+## 17. Configure and Calibrate IMU
 ![alt text][note]  This step is only for AutoRally compute boxes with a Lord Microstrain IMU. The IMU has to be calibrated in place within to compute box, ideally out at your test site.
 
 - Install VM on compute box with Windows image, we recommend VirtualBox
@@ -572,7 +572,7 @@ Using the Arduino IDE:
 - Calibrate the IMU According to IMU Manual using the MIP Iron Calibration Tool
 
 
-## 17. Configure GPU
+## 18. Configure GPU
 ![alt text][note]  This step is only needed for AutoRally compute boxes with an Nvidia GPU.
 
 If not already done with the software setup instructions in [`autorally/README.md`](https://github.com/AutoRally/autorally), retrieve the CUDA repository package for your Ubuntu version from the [CUDA download site](https://developer.nvidia.com/cuda-downloads) and install it in the terminal.  Install CUDA 10.0 for Linux, x86_64, Ubuntu, 16.04 or 18.04, deb (network).  Follow the instructions given in the CUDA install page.
@@ -597,16 +597,16 @@ If instead you are using 18.04, remove CUDA using `sudo apt purge nvidia* cuda*`
 Finally, reboot the compute box.
 
 
-## 18. Configure Platform-Agnostic Launch System
+## 19. Configure Platform-Agnostic Launch System
 
 Follow the instructions [here](https://github.com/AutoRally/autorally/wiki/Platform-Agnostic-Launch-System) to configure the Platform-Agnostic Launch System using the serial number of the devices plugged into the compute box that were recorded during the compute box build.
 
 
-## 19. Verification
+## 20. Verification
 
 ### Cameras
 
-The alias `Local` was configured in [17. Configure Platform-Agnostic Launch System](#17-configure-platform-agnostic-launch-system).  Type `Local` and verify that the cameras are connected and that the left and right cameras are correctly detected.
+The alias `Local` was configured in [19. Configure Platform-Agnostic Launch System](#19-configure-platform-agnostic-launch-system).  Type `Local` and verify that the cameras are connected and that the left and right cameras are correctly detected.
 You should see the messages
 
 ```
