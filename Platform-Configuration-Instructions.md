@@ -13,21 +13,22 @@ When preparing an AutoRally platform, there is some configuration that must be c
 2. [Configure IP addresses and ssh permissions](#2-configure-ip-addresses-and-ssh-permissions)
 3. [Clock synchronization setup (chrony and gpsd)](#3-clock-synchronization-setup-chrony-and-gpsd)
 4. [Set roscore to auto start](#4-set-roscore-to-auto-start)
-5. [Setup Compute Box Data Drive](#5-setup-compute-box-data-drive)
-6. [Change Power Button Behavior](#6-change-power-button-behavior)
-7. [Disable Login and Lock Screen Password Prompts](#7-disable-login-and-lockscreen-password-prompts)
-8. [Setup on-board sensors](#8-setup-on-board-sensors)
-9. [Install M4api and Configure Cutoff Voltage](#9-install-m4api-and-configure-cutoff-voltage)
-10. [Setup Cameras](#10-setup-cameras)
-11. [Configure XBees](#11-configure-xbees)
-12. [Configure GPS](#12-configure-gps)
-13. [Configure Chassis Microcontroller](#13-configure-chassis-microcontroller)
-14. [Configure Compute Box Microcontroller](#14-configure-compute-box-microcontroller)
-15. [Configure RunStop Microcontroller](#15-configure-runstop-microcontroller)
-16. [Configure and Calibrate IMU](#16-configure-and-calibrate-imu)
-17. [Configure GPU](#16-configure-gpu)
-18. [Configure Platform-Agnostic Launch System](#17-configure-platform-agnostic-launch-system)
-19. [Verification](#18-verification)
+5. [Set AutoRally udev rules](#5-set-autorally-udev-rules)
+6. [Setup Compute Box Data Drive](#5-setup-compute-box-data-drive)
+7. [Change Power Button Behavior](#7-change-power-button-behavior)
+8. [Disable Login and Lock Screen Password Prompts](#8-disable-login-and-lock-screen-password-prompts)
+9. [Setup on-board sensors](#9-setup-on-board-sensors)
+10. [Install M4api and Configure Cutoff Voltage](#10-install-m4api-and-configure-cutoff-voltage)
+11. [Setup Cameras](#11-setup-cameras)
+12. [Configure XBees](#12-configure-xbees)
+13. [Configure GPS](#13-configure-gps)
+14. [Configure Chassis Microcontroller](#14-configure-chassis-microcontroller)
+15. [Configure Compute Box Microcontroller](#15-configure-compute-box-microcontroller)
+16. [Configure Runstop Microcontroller](#16-configure-runstop-microcontroller)
+17. [Configure and Calibrate IMU](#17-configure-and-calibrate-imu)
+18. [Configure GPU](#18-configure-gpu)
+19. [Configure Platform-Agnostic Launch System](#19-configure-platform-agnostic-launch-system)
+20. [Verification](#20-verification)
 
 ## 1. Install Tools
 Install tools and software needed:
@@ -122,7 +123,7 @@ In `autorally/autorally_util/`, you will find two chrony configuration templates
 #### Compute Box (chronyServer.conf)
 Copy `[PATH_TO_CATKIN_WORKSPACE]/src/autorally/autorally_util/chronyServer.conf` to `/etc/chrony/chronyServer.conf`. Add the following line to `/etc/rc.local`:
 ```
-sudo chronyd -f /etc/chrony/chronyServer.conf
+sudo chronyd -f /etc/chrony/chronyServer.conf -r
 ```
 
 #### Operator Control Station (OCS) Laptop (chronyClient.conf)
@@ -163,7 +164,7 @@ and seeing the output
 
 If you see `ERROR: Unable to communicate with master!` then roscore has failed to start.
 
-## 5. Set AutoRally udev rules (TODO: fix numbering)
+## 5. Set AutoRally udev rules
 Copy the AutoRally udev rules to the udev folder:
 
    ```sudo cp [PATH_TO_CATKIN_WORKSPACE]/src/autorally/autorally_util/99-autoRally.rules /etc/udev/rules.d/```
@@ -574,25 +575,15 @@ Using the Arduino IDE:
 ## 17. Configure GPU
 ![alt text][note]  This step is only needed for AutoRally compute boxes with an Nvidia GPU.
 
-Install the NVIDIA driver
-```
-sudo apt-get install nvidia-340
-```
+If not already done with the software setup instructions in [`autorally/README.md`](https://github.com/AutoRally/autorally), retrieve the CUDA repository package for your Ubuntu version from the [CUDA download site](https://developer.nvidia.com/cuda-downloads) and install it in the terminal.  Install CUDA 10.0 for Linux, x86_64, Ubuntu, 16.04 or 18.04, deb (network).  Follow the instructions given in the CUDA install page.
 
-Retrieve the CUDA repository package for your Ubuntu version from the [CUDA download site](https://developer.nvidia.com/cuda-downloads) and install it in the terminal.  Install CUDA 9.1 for Linux, x86_64, Ubuntu, 16.04, deb (network).  Follow the instructions given in the CUDA install page.
+Then follow the instructions in Nvidia's [environment setup section](https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html#environment-setup) to set the environment variables `PATH` and `LD_LIBRARY_PATH`.
 
-Add the path to the `~/.bashrc` file
-```
-export CUDA_HOME=/usr/local/cuda 
-export LD_LIBRARY_PATH=${CUDA_HOME}/lib64:$LD_LIBRARY_PATH
- 
-PATH=${CUDA_HOME}/bin:${PATH} 
-export PATH
-```
+Restart the computer now and make sure everything works when the HDMI cable is plugged into the NVIDIA GPU.
 
-Restart the computer now and make sure everything works when the hdmi cable is plugged into the NVIDIA GPU.
+Afterwards, in the motherboard BIOS, switch the graphics adapter to integrated graphics.
 
-Switch the hdmi cable to i-GPU. If you get a black screen with a ‘x’ cursor, then run these commands:
+If you get a black screen with a ‘x’ cursor, then run these commands (for 16.04):
 ```
 sudo apt-get install ppa-purge
 sudo ppa-purge ppa:unity-team/staging
@@ -601,6 +592,7 @@ sudo apt-get update
 sudo apt-get install --reinstall ubuntu-desktop
 sudo apt-get install unity
 ```
+If instead you are using 18.04, remove CUDA using `sudo apt purge nvidia* cuda*` and then reinstall CUDA.
 
 Finally, reboot the compute box.
 
@@ -622,7 +614,7 @@ AR_RIGHTCAM_CONNECTED=true
 AR_LEFTCAM_CONNECTED=true
 ```
 
-You should also see the expected serial numbers for the left and right cameras.  If these are incorrect or any of the expected messages are not shown, verify that Step [10. Setup Cameras](#10-setup-cameras) and Step [17. Configure Platform-Agnostic Launch System](#17-configure-platform-agnostic-launch-system) were followed correctly.
+You should also see the expected serial numbers for the left and right cameras.  If these are incorrect or any of the expected messages are not shown, verify that Step [11. Setup Cameras](#11-setup-cameras) and Step [19. Configure Platform-Agnostic Launch System](#19-configure-platform-agnostic-launch-system) were followed correctly.
 
 ### Configured Devices
 
