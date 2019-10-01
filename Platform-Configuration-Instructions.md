@@ -644,6 +644,6 @@ Open three terminals, source the proper configuration file (just type in `Local`
 
 The first command will launch the AutoRally OCS GUI and core software that runs on the platform. Some of the items listed in the GUI will be shown in red, indicating errors. This is normal for some nodes, particularly during indoor testing. For example, GPS (rover) will have no signal, and the IMU will complain about time synchronization.  Similarly, the chassis node will be red  when the chassis not powered because it can't communicate with the ESC and it can't read the RC servo signals.
 
-To perform a distributed launch (launch everything from an OCS laptop when the OCS and platform are on the same network) you launch use the terminal alias configured for your platform and then launch the same 3 .launch files. The setup script run by the alias sets up all needed environment variables if configured correctly.
+To perform a distributed launch (launch everything from an OCS laptop when the OCS and platform are on the same network) you launch use the terminal alias configured for your platform and then launch the same 3 `.launch` files. The setup script run by the alias sets up all needed environment variables if configured correctly.
 
 **You now have a full configured AutoRally platform ready to run!** The next step is to work through the [Operating Procedures](https://github.com/AutoRally/autorally_platform_instructions) for complete platform operation instructions.
