@@ -6,6 +6,8 @@
 
 When preparing an AutoRally platform, there is some configuration that must be completed on the compute box and operator control station (OCS) laptop so that all of the devices can communicate. The following instructions will guide you through this process. Some steps are only required for the compute box or OCS, which is noted at the beginning of those steps.
 
+![alt text][note] Due to distributed launch issues, we do not recommend that you use conda or pip environments on the compute box.
+
 ![alt text][note]  These instructions assume you have an AutoRally chassis and compute box constructed, OCS laptop, and have completed the software setup instructions found in [`autorally/README.md`](https://github.com/AutoRally/autorally) on both the compute box and OCS machine.
 
 ## Contents
@@ -37,7 +39,7 @@ Install tools and software needed:
 
 Install latest version of [Arduino IDE](https://www.arduino.cc/en/Main/Software) and [Teensyduino Software](https://www.pjrc.com/teensy/teensyduino.html). You may have to put the Teensyduino installer in the arduino software folder (i.e. arduino-1.8.5/ not the Arduino/ folder in home) for it install successfully.
 
-Install latest version of [Nvidia Management Library Python bindings](https://pypi.python.org/pypi/nvidia-ml-py)
+Install latest version of [Nvidia Management Library Python bindings](https://pypi.python.org/pypi/nvidia-ml-py).
 
 Uninstall the modem manager:
 
