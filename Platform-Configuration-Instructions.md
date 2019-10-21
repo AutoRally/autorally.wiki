@@ -107,7 +107,7 @@ service --status-all
 sudo ln -s /etc/apparmor.d/usr.sbin.chronyd /etc/apparmor.d/disable/
 sudo apparmor_parser -R /etc/apparmor.d/usr.sbin.chronyd
 ```
-Verify the chrony profile is not longer under "enforced" by running 
+Verify the chrony profile is no longer under "enforced" by running 
 ```
 sudo apparmor_status
 ```
