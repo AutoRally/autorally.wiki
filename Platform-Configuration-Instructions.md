@@ -102,6 +102,15 @@ Reboot and verify that chrony is disabled by running
 service --status-all
 ```
 
+### Disable `apparmor` Chrony Profile
+```
+sudo ln -s /etc/apparmor.d/usr.sbin.chronyd /etc/apparmor.d/disable/
+sudo apparmor_parser -R /etc/apparmor.d/usr.sbin.chronyd
+```
+Verify the chrony profile is not longer under "enforced" by running 
+```
+sudo apparmor_status
+```
 
 ### Complete Configuration Templates
 
