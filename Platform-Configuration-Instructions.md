@@ -178,7 +178,10 @@ If you see `ERROR: Unable to communicate with master!` then roscore has failed t
 ## 5. Set AutoRally udev rules
 Copy the AutoRally udev rules to the udev folder:
 
-   ```sudo cp [PATH_TO_CATKIN_WORKSPACE]/src/autorally/autorally_util/99-autoRally.rules /etc/udev/rules.d/```
+   ```
+   sudo cp [PATH_TO_CATKIN_WORKSPACE]/src/autorally/autorally_util/99-autoRally.rules \
+   /etc/udev/rules.d/
+   ```
 
 ## 6. Setup Compute Box Data Drive
 ![alt text][note]  This step is only needed for AutoRally compute boxes, and will create the folder where ROS logs will be stored.
