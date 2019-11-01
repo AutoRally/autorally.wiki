@@ -103,6 +103,7 @@ service --status-all
 ```
 
 ### Disable `apparmor` Chrony Profile
+The `apparmor` module blocks `chrony` from performing time synchronization, so we disable `chrony`'s profile from it:
 ```
 sudo ln -s /etc/apparmor.d/usr.sbin.chronyd /etc/apparmor.d/disable/
 sudo apparmor_parser -R /etc/apparmor.d/usr.sbin.chronyd
