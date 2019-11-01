@@ -16,7 +16,7 @@ When preparing an AutoRally platform, there is some configuration that must be c
 3. [Clock synchronization setup (chrony and gpsd)](#3-clock-synchronization-setup-chrony-and-gpsd)
 4. [Set roscore to auto start](#4-set-roscore-to-auto-start)
 5. [Set AutoRally udev rules](#5-set-autorally-udev-rules)
-6. [Setup Compute Box Data Drive](#5-setup-compute-box-data-drive)
+6. [Setup Compute Box Data Drive](#6-setup-compute-box-data-drive)
 7. [Change Power Button Behavior](#7-change-power-button-behavior)
 8. [Disable Login and Lock Screen Password Prompts](#8-disable-login-and-lock-screen-password-prompts)
 9. [Setup on-board sensors](#9-setup-on-board-sensors)
