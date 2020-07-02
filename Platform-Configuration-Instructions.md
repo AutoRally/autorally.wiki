@@ -99,7 +99,13 @@ sudo update-rc.d -f chrony remove
 Reboot and verify that chrony is disabled by running 
 
 ```
-service --status-all
+service --status-all | grep chrony
+```
+
+You should see the following in the output
+
+```
+ [ - ]  chrony
 ```
 
 ### Disable `apparmor` Chrony Profile
