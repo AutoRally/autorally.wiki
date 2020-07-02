@@ -169,20 +169,7 @@ source [PATH_TO_CATKIN_WORKSPACE]/devel/setup.bash
 roscore&
 ```
 
-Restart and verify that roscore has started by running
-```
-rostopic list
-```
-and seeing the output
-
-```
-/rosout
-/rosout_agg
-```
-
-If you see `ERROR: Unable to communicate with master!` then roscore has failed to start.
-
-Example rc.local file
+Like this, the first line takes over std out to create a log file if you typo anything at /tmp/rc.local.log
 
 ```
 #!/bin/bash -e
@@ -205,6 +192,21 @@ roscore&
 
 exit 0
 ```
+
+Restart and verify that roscore has started by running
+```
+rostopic list
+```
+and seeing the output
+
+```
+/rosout
+/rosout_agg
+```
+
+If you see `ERROR: Unable to communicate with master!` then roscore has failed to start.
+
+Example rc.local file
 
 ## 5. Set AutoRally udev rules
 Copy the AutoRally udev rules to the udev folder:
